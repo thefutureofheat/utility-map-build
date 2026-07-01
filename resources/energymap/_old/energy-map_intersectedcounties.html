@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Energy Service Territories</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      background: #0f1117;
+      border-bottom: 1px solid #1e2433;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; }
+    .dot.loading { animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .app { display: flex; flex: 1; overflow: hidden; }
+
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: #131720;
+      border-right: 1px solid #1e2433;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      padding: 20px;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .sidebar-section h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .layer-item input[type="checkbox"] { display: none; }
+
+    .toggle-track {
+      width: 32px; height: 18px;
+      border-radius: 9px;
+      background: #1e2433;
+      border: 1px solid #2d3748;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .toggle-thumb {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #475569;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .layer-item input:checked + .toggle-track {
+      background: var(--layer-color);
+      border-color: var(--layer-color);
+    }
+
+    .layer-item input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(14px);
+      background: white;
+    }
+
+    .layer-label { display: flex; flex-direction: column; gap: 2px; }
+    .layer-name { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+    .layer-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: #334155; }
+    .layer-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; margin-left: auto; }
+
+    /* Info panel */
+    .info-panel { padding: 20px; flex: 1; overflow-y: auto; }
+
+    .info-panel h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .info-empty { font-size: 12px; color: #334155; line-height: 1.6; }
+    .info-content { display: none; }
+    .info-content.active { display: block; }
+
+    .info-name { font-size: 15px; font-weight: 500; color: #e2e8f0; margin-bottom: 6px; }
+
+    .info-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .info-section {
+      margin-bottom: 14px;
+    }
+
+    .info-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .utility-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .utility-pill {
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 4px 8px;
+      background: #1e2433;
+      border-radius: 3px;
+      line-height: 1.4;
+    }
+
+    .utility-none {
+      font-size: 11px;
+      color: #334155;
+      font-style: italic;
+    }
+
+    .info-props { display: flex; flex-direction: column; }
+
+    .info-prop {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .info-prop:last-child { border-bottom: none; }
+    .prop-key { font-family: 'DM Mono', monospace; font-size: 11px; color: #475569; }
+    .prop-val { font-size: 12px; color: #94a3b8; text-align: right; }
+
+    #map { flex: 1; background: #1a1f2e; position: relative; }
+
+    #splash {
+      position: absolute; inset: 0;
+      background: #0f1117;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 2000; gap: 12px;
+    }
+    #splash.hidden { display: none; }
+
+    .spinner {
+      width: 28px; height: 28px;
+      border: 2px solid #1e2433;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .splash-text { font-family: 'DM Mono', monospace; font-size: 12px; color: #475569; }
+
+    .leaflet-control-zoom { border: none !important; }
+    .leaflet-control-zoom a {
+      background: #131720 !important; color: #94a3b8 !important;
+      border: 1px solid #1e2433 !important;
+    }
+    .leaflet-control-zoom a:hover { background: #1e2433 !important; color: #e2e8f0 !important; }
+    .leaflet-control-attribution {
+      background: rgba(15,17,23,0.8) !important;
+      color: #334155 !important; font-size: 10px !important;
+    }
+    .leaflet-control-attribution a { color: #475569 !important; }
+
+    .hover-tooltip {
+      background: #131720; border: 1px solid #1e2433;
+      border-radius: 4px; padding: 6px 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 12px;
+      color: #e2e8f0; pointer-events: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="dot loading" id="dot"></div>
+  <h1>Energy Service Territories</h1>
+</header>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h2>Layers</h2>
+
+      <label class="layer-item" style="--layer-color: #10b981">
+        <input type="checkbox" id="toggle-counties" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Counties</span>
+          <span class="layer-meta" id="count-counties">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#10b981;opacity:0.7"></div>
+      </label>
+
+      <label class="layer-item" style="--layer-color: #3b82f6">
+        <input type="checkbox" id="toggle-elec" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Electric</span>
+          <span class="layer-meta" id="count-elec">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#3b82f6;opacity:0.7"></div>
+      </label>
+
+      <label class="layer-item" style="--layer-color: #f59e0b">
+        <input type="checkbox" id="toggle-gas" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Gas</span>
+          <span class="layer-meta" id="count-gas">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#f59e0b;opacity:0.7"></div>
+      </label>
+    </div>
+
+    <div class="info-panel">
+      <h2>Selected Feature</h2>
+      <p class="info-empty" id="info-empty">Click any territory to see details.</p>
+      <div class="info-content" id="info-content">
+        <div class="info-name" id="info-name"></div>
+        <div class="info-tag" id="info-tag"></div>
+        <div class="info-props" id="info-props"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="map">
+    <div id="splash">
+      <div class="spinner"></div>
+      <div class="splash-text" id="splash-text">Loading layers…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// MAP
+// ─────────────────────────────────────────────
+
+const map = L.map('map', { zoomControl: true }).setView([38.5, -96], 5);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+// ─────────────────────────────────────────────
+// STYLES
+// ─────────────────────────────────────────────
+
+const base   = c => ({ color: c, weight: 1,   fillColor: c, fillOpacity: 0.12 });
+const hover  = c => ({ color: c, weight: 1.8, fillColor: c, fillOpacity: 0.25 });
+const active = c => ({ color: c, weight: 2.5, fillColor: c, fillOpacity: 0.40 });
+
+// ─────────────────────────────────────────────
+// INFO PANEL
+// ─────────────────────────────────────────────
+
+let selected = null, selectedGL = null, selectedColor = null;
+
+function showCountyInfo(props) {
+  document.getElementById('info-empty').style.display = 'none';
+  document.getElementById('info-content').classList.add('active');
+
+  // County name + state
+  const name = [props.NAME, props.STATE_NAME].filter(Boolean).join(', ');
+  document.getElementById('info-name').textContent = name || 'Unnamed County';
+
+  const tag = document.getElementById('info-tag');
+  tag.textContent      = 'County';
+  tag.style.background = '#10b981';
+
+  const propsEl = document.getElementById('info-props');
+  propsEl.innerHTML = '';
+
+  // Electric utilities section
+  const elecSection = document.createElement('div');
+  elecSection.className = 'info-section';
+  elecSection.innerHTML = `<div class="info-section-label" style="color:#3b82f6">⚡ Electric Utilities</div>`;
+  const elecList = document.createElement('div');
+  elecList.className = 'utility-list';
+  const elecUtilities = (props.electric_utilities || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (elecUtilities.length) {
+    elecUtilities.forEach(u => {
+      const pill = document.createElement('div');
+      pill.className = 'utility-pill';
+      pill.textContent = u;
+      elecList.appendChild(pill);
+    });
+  } else {
+    elecList.innerHTML = '<div class="utility-none">None found</div>';
+  }
+  elecSection.appendChild(elecList);
+  propsEl.appendChild(elecSection);
+
+  // Gas utilities section
+  const gasSection = document.createElement('div');
+  gasSection.className = 'info-section';
+  gasSection.innerHTML = `<div class="info-section-label" style="color:#f59e0b">🔥 Gas Utilities</div>`;
+  const gasList = document.createElement('div');
+  gasList.className = 'utility-list';
+  const gasUtilities = (props.gas_utilities || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (gasUtilities.length) {
+    gasUtilities.forEach(u => {
+      const pill = document.createElement('div');
+      pill.className = 'utility-pill';
+      pill.textContent = u;
+      gasList.appendChild(pill);
+    });
+  } else {
+    gasList.innerHTML = '<div class="utility-none">None found</div>';
+  }
+  gasSection.appendChild(gasList);
+  propsEl.appendChild(gasSection);
+}
+
+function showGenericInfo(props, label, color) {
+  document.getElementById('info-empty').style.display = 'none';
+  document.getElementById('info-content').classList.add('active');
+  document.getElementById('info-name').textContent = props.NAME || props.name || 'Unnamed';
+
+  const tag = document.getElementById('info-tag');
+  tag.textContent      = label;
+  tag.style.background = color;
+
+  const propsEl = document.getElementById('info-props');
+  propsEl.innerHTML = '';
+
+  [['State', props.STATE], ['Type', props.TYPE]].forEach(([k, v]) => {
+    if (!v || v === 'Null') return;
+    const d = document.createElement('div');
+    d.className = 'info-prop';
+    d.innerHTML = `<span class="prop-key">${k}</span><span class="prop-val">${v}</span>`;
+    propsEl.appendChild(d);
+  });
+}
+
+function clearInfo() {
+  document.getElementById('info-empty').style.display = 'block';
+  document.getElementById('info-content').classList.remove('active');
+}
+
+function deselect() {
+  if (selected && selectedGL) selectedGL.resetStyle(selected);
+  selected = selectedGL = selectedColor = null;
+  clearInfo();
+}
+
+// ─────────────────────────────────────────────
+// LAYER BUILDERS
+// ─────────────────────────────────────────────
+
+function buildCountyLayer(data) {
+  const color = '#10b981';
+  const gl = L.geoJSON(data, {
+    style: base(color),
+    onEachFeature(feature, fl) {
+      const p = feature.properties;
+      const name = [p.NAME, p.STATE_NAME].filter(Boolean).join(', ');
+      fl.bindTooltip(name || 'County', { className: 'hover-tooltip', sticky: true });
+
+      fl.on('mouseover', function() { if (this !== selected) this.setStyle(hover(color)); });
+      fl.on('mouseout',  function() { if (this !== selected) gl.resetStyle(this); });
+      fl.on('click', function(e) {
+        L.DomEvent.stopPropagation(e);
+        if (selected && selectedGL) selectedGL.resetStyle(selected);
+        selected = this; selectedGL = gl; selectedColor = color;
+        this.setStyle(active(color));
+        showCountyInfo(p);
+      });
+    }
+  });
+  return gl;
+}
+
+function buildUtilityLayer(data, color, label) {
+  const gl = L.geoJSON(data, {
+    style: base(color),
+    onEachFeature(feature, fl) {
+      const name = feature.properties.NAME || 'Unnamed';
+      fl.bindTooltip(name, { className: 'hover-tooltip', sticky: true });
+
+      fl.on('mouseover', function() { if (this !== selected) this.setStyle(hover(color)); });
+      fl.on('mouseout',  function() { if (this !== selected) gl.resetStyle(this); });
+      fl.on('click', function(e) {
+        L.DomEvent.stopPropagation(e);
+        if (selected && selectedGL) selectedGL.resetStyle(selected);
+        selected = this; selectedGL = gl; selectedColor = color;
+        this.setStyle(active(color));
+        showGenericInfo(feature.properties, label, color);
+      });
+    }
+  });
+  return gl;
+}
+
+// ─────────────────────────────────────────────
+// LOAD
+// ─────────────────────────────────────────────
+
+const leafletLayers = {};
+
+async function loadFile(id, file, buildFn) {
+  const countEl = document.getElementById(`count-${id}`);
+  try {
+    const res = await fetch(file);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    countEl.textContent = `${(data.features?.length ?? 0).toLocaleString()} features`;
+    const gl = buildFn(data);
+    leafletLayers[id] = gl;
+    gl.addTo(map);
+  } catch (err) {
+    countEl.textContent = 'Failed to load';
+    countEl.style.color = '#f87171';
+    console.error(`[${id}]`, err);
+  }
+}
+
+// Toggles
+['counties', 'elec', 'gas'].forEach(id => {
+  document.getElementById(`toggle-${id}`).addEventListener('change', function() {
+    const gl = leafletLayers[id];
+    if (!gl) return;
+    this.checked ? gl.addTo(map) : map.removeLayer(gl);
+  });
+});
+
+map.on('click', deselect);
+
+// Init — counties load first so they sit beneath utility layers
+(async () => {
+  document.getElementById('splash-text').textContent = 'Loading layers…';
+
+  await loadFile('counties', 'counties_with_utilities.geojson',
+    data => buildCountyLayer(data));
+
+  await Promise.all([
+    loadFile('elec', 'electric_territories.geojson',
+      data => buildUtilityLayer(data, '#3b82f6', 'Electric Territory')),
+    loadFile('gas', 'gas_territories.geojson',
+      data => buildUtilityLayer(data, '#f59e0b', 'Gas Territory')),
+  ]);
+
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('dot').classList.remove('loading');
+})();
+</script>
+</body>
+</html>

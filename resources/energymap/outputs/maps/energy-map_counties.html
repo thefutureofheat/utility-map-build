@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>County Energy Heat Map</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      background: #0f1117;
+      border-bottom: 1px solid #1e2433;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; }
+    .dot.loading { animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .app { display: flex; flex: 1; overflow: hidden; }
+
+    .sidebar {
+      width: 33vw;
+      min-width: 340px;
+      max-width: 560px;
+      flex-shrink: 0;
+      background: #131720;
+      border-right: 1px solid #1e2433;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      padding: 20px;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .sidebar-section h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    /* Toggle rows */
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .layer-item input[type="checkbox"] { display: none; }
+
+    .toggle-track {
+      width: 32px; height: 18px;
+      border-radius: 9px;
+      background: #1e2433;
+      border: 1px solid #2d3748;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .toggle-thumb {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #475569;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .layer-item input:checked + .toggle-track {
+      background: var(--layer-color);
+      border-color: var(--layer-color);
+    }
+
+    .layer-item input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(14px);
+      background: white;
+    }
+
+    .layer-label { display: flex; flex-direction: column; gap: 2px; }
+    .layer-name  { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+    .layer-meta  { font-family: 'DM Mono', monospace; font-size: 10px; color: #334155; }
+    .layer-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; margin-left: auto; }
+
+    /* Choropleth controls */
+    .choropleth-controls {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choropleth-controls.visible { display: flex; }
+
+    .fuel-select {
+      width: 100%;
+      background: #1e2433;
+      border: 1px solid #2d3748;
+      border-radius: 4px;
+      color: #e2e8f0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+    .fuel-select:focus { border-color: #475569; }
+
+    /* Dark theme for select optgroups/options */
+    .fuel-select optgroup { background: #1e2433; color: #475569; font-weight: 500; }
+    .fuel-select option   { background: #1e2433; color: #e2e8f0; }
+
+    /* Legend */
+    .choropleth-legend {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .choropleth-legend.visible { display: flex; }
+
+    .legend-gradient {
+      height: 10px;
+      border-radius: 3px;
+      width: 100%;
+    }
+
+    .legend-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* Info panel */
+    .info-panel { padding: 16px 20px; flex: 1; }
+
+    .info-panel h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .info-empty { font-size: 12px; color: #334155; line-height: 1.6; }
+    .info-content { display: none; }
+    .info-content.active { display: block; }
+
+    .info-name { font-size: 15px; font-weight: 500; color: #e2e8f0; margin-bottom: 6px; }
+
+    .info-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .info-section { margin-bottom: 16px; }
+
+    .info-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .fuel-bars { display: flex; flex-direction: column; gap: 6px; }
+
+    .fuel-row { display: flex; align-items: center; gap: 8px; }
+
+    .fuel-label {
+      font-size: 11px;
+      color: #64748b;
+      width: 90px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fuel-bar-wrap {
+      flex: 1; height: 8px;
+      background: #1e2433;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .fuel-bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+
+    .fuel-pct {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #475569;
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .utility-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .utility-pill {
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 4px 8px;
+      background: #1e2433;
+      border-radius: 3px;
+      line-height: 1.4;
+    }
+
+    .utility-none { font-size: 11px; color: #334155; font-style: italic; }
+
+    .info-props { display: flex; flex-direction: column; }
+
+    .info-prop {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .info-prop:last-child { border-bottom: none; }
+    .prop-key { font-family: 'DM Mono', monospace; font-size: 11px; color: #475569; }
+    .prop-val { font-size: 12px; color: #94a3b8; text-align: right; }
+
+    .info-divider { border: none; border-top: 1px solid #1e2433; margin: 12px 0; }
+
+    #map { flex: 1; background: #1a1f2e; position: relative; }
+
+    #splash {
+      position: absolute; inset: 0;
+      background: #0f1117;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 2000; gap: 12px;
+    }
+    #splash.hidden { display: none; }
+
+    .spinner {
+      width: 28px; height: 28px;
+      border: 2px solid #1e2433;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-text { font-family: 'DM Mono', monospace; font-size: 12px; color: #475569; }
+
+    .leaflet-control-zoom { border: none !important; }
+    .leaflet-control-zoom a {
+      background: #131720 !important; color: #94a3b8 !important;
+      border: 1px solid #1e2433 !important;
+    }
+    .leaflet-control-zoom a:hover { background: #1e2433 !important; color: #e2e8f0 !important; }
+    .leaflet-control-attribution {
+      background: rgba(15,17,23,0.8) !important;
+      color: #334155 !important; font-size: 10px !important;
+    }
+    .leaflet-control-attribution a { color: #475569 !important; }
+
+    .hover-tooltip {
+      background: #131720; border: 1px solid #1e2433;
+      border-radius: 4px; padding: 6px 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 12px;
+      color: #e2e8f0; pointer-events: none; white-space: nowrap;
+    }
+
+    /* Two-column section grid for county info panel */
+    .info-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .info-cols .info-section { margin-bottom: 0; }
+
+    /* Compact prop rows for wide panel */
+    .info-prop {
+      padding: 4px 0;
+    }
+    .prop-key { font-size: 10px; }
+    .prop-val  { font-size: 11px; }
+
+    /* ResStock energy grid: 2×N table of fuel × end-use */
+    .energy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      margin-top: 4px;
+    }
+    .energy-cell {
+      background: #1a2030;
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    .energy-cell-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: #475569;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .energy-cell-val {
+      font-size: 12px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+    .energy-cell-unit {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: #334155;
+      margin-left: 2px;
+    }
+    .energy-section-header {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+      margin: 8px 0 4px;
+      grid-column: 1 / -1;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #1e2433;
+    }
+    .resstock-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: #334155;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="dot loading" id="dot"></div>
+  <h1>County Energy Heat Map</h1>
+</header>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h2>Layers</h2>
+
+      <!-- Counties / Heat Map (combined, on by default) -->
+      <label class="layer-item" style="--layer-color: #10b981" id="label-counties">
+        <input type="checkbox" id="toggle-counties" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Counties / Heat Map</span>
+          <span class="layer-meta" id="count-counties">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#10b981;opacity:0.7"></div>
+      </label>
+
+      <!-- Heat map controls (data picker + legend) -->
+      <div class="choropleth-controls visible" id="choropleth-controls">
+        <select class="fuel-select" id="fuel-select">
+          <option value="">— County outlines only —</option>
+          <optgroup label="Heating Fuel">
+            <option value="pct_electricity">Electricity</option>
+            <option value="pct_utility_gas">Utility Gas</option>
+            <option value="pct_bottled_gas">Bottled / LP Gas</option>
+            <option value="pct_any_gas">Any Gas (combined)</option>
+            <option value="pct_fuel_oil">Fuel Oil</option>
+            <option value="pct_wood">Wood</option>
+            <option value="pct_other_fuel">Other Fuel</option>
+            <option value="pct_no_fuel">No Fuel</option>
+          </optgroup>
+          <optgroup label="Climate">
+            <option value="hdd_30yr">Heating Degree Days (HDD)</option>
+            <option value="cdd_30yr">Cooling Degree Days (CDD)</option>
+            <option value="design_temp_heat">Heating Design Temp (99%)</option>
+            <option value="design_temp_cool">Cooling Design Temp (1%)</option>
+          </optgroup>
+          <optgroup label="Building Stock &amp; Energy (ResStock/EULP)">
+            <option value="rs_avg_sqft">Avg Floor Area</option>
+            <option value="rs_heating_load">Heating Energy (Annual)</option>
+            <option value="rs_cooling_load">Cooling Energy (Annual)</option>
+            <option value="rs_peak_htg">Peak Heating Capacity</option>
+            <option value="rs_peak_clg">Peak Cooling Capacity</option>
+            <option value="rs_electricity">Electricity Use (Total)</option>
+            <option value="rs_natural_gas">Natural Gas Use (Total)</option>
+            <option value="rs_propane">Propane Use (Total)</option>
+            <option value="rs_fuel_oil">Fuel Oil Use (Total)</option>
+          </optgroup>
+        </select>
+
+        <div class="choropleth-legend" id="choropleth-legend">
+          <div class="legend-gradient" id="legend-gradient"></div>
+          <div class="legend-labels">
+            <span id="legend-min">0%</span>
+            <span id="legend-mid"></span>
+            <span id="legend-max"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <h2>Selected Feature</h2>
+      <p class="info-empty" id="info-empty">Click any county to see details.</p>
+      <div class="info-content" id="info-content">
+        <div class="info-name" id="info-name"></div>
+        <div class="info-tag"  id="info-tag"></div>
+        <div id="info-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="map">
+    <div id="splash">
+      <div class="spinner"></div>
+      <div class="splash-text" id="splash-text">Loading layers…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// MAP
+// ─────────────────────────────────────────────
+
+const map = L.map('map', { zoomControl: true }).setView([38.5, -96], 5);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+// ─────────────────────────────────────────────
+// STYLES
+// ─────────────────────────────────────────────
+
+const base   = c => ({ color: c, weight: 1,   fillColor: c, fillOpacity: 0.12 });
+const hover  = c => ({ color: c, weight: 1.8, fillColor: c, fillOpacity: 0.25 });
+const active = c => ({ color: c, weight: 2.5, fillColor: c, fillOpacity: 0.40 });
+
+// ─────────────────────────────────────────────
+// DATA CONFIG
+// ─────────────────────────────────────────────
+
+const FUELS = [
+  { field: 'pct_electricity',  label: 'Electric',             color: '#3b82f6', choroplethColor: '#818cf8', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_utility_gas',  label: 'Utility Gas',          color: '#f59e0b', choroplethColor: '#fbbf24', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_bottled_gas',  label: 'Bottled Gas',          color: '#fb923c', choroplethColor: '#fb923c', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_any_gas',      label: 'Any Gas',              color: '#f59e0b', choroplethColor: '#fbbf24', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_fuel_oil',     label: 'Fuel Oil',             color: '#a78bfa', choroplethColor: '#a78bfa', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_wood',         label: 'Wood',                 color: '#86efac', choroplethColor: '#4ade80', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_other_fuel',   label: 'Other',                color: '#94a3b8', choroplethColor: '#94a3b8', unitLabel: '%',  group: 'fuel'    },
+  { field: 'pct_no_fuel',      label: 'No Fuel',              color: '#334155', choroplethColor: '#64748b', unitLabel: '%',  group: 'fuel'    },
+  // Climate metrics
+  { field: 'hdd_30yr',         label: 'HDD',                  color: '#60a5fa', choroplethColor: '#60a5fa', unitLabel: ' DD', group: 'climate' },
+  { field: 'cdd_30yr',         label: 'CDD',                  color: '#f97316', choroplethColor: '#f97316', unitLabel: ' DD', group: 'climate' },
+  { field: 'design_temp_heat', label: 'Heat Design (99%)',    color: '#818cf8', choroplethColor: '#818cf8', unitLabel: '°F',  group: 'climate', invert: true },
+  { field: 'design_temp_cool', label: 'Cool Design (1%)',     color: '#fbbf24', choroplethColor: '#fbbf24', unitLabel: '°F',  group: 'climate' },
+  // ResStock / EULP modeled building stock metrics
+  { field: 'rs_avg_sqft',      rsField: 'avg_sqft',                   label: 'Avg Floor Area',          choroplethColor: '#a78bfa', unitLabel: ' ft²',   group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' ft²'    },
+  { field: 'rs_heating_load',  rsField: 'avg_heating_load_kbtu',      label: 'Heating Energy (Annual)', choroplethColor: '#818cf8', unitLabel: ' kBtu',  group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kBtu'   },
+  { field: 'rs_cooling_load',  rsField: 'avg_cooling_load_kbtu',      label: 'Cooling Energy (Annual)', choroplethColor: '#f97316', unitLabel: ' kBtu',  group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kBtu'   },
+  { field: 'rs_peak_htg',      rsField: 'avg_heating_capacity_btuh',  label: 'Peak Heating Capacity',   choroplethColor: '#60a5fa', unitLabel: ' kBTUh', group: 'resstock', fmt: v => (v / 1000).toFixed(1) + ' kBTUh', scale: 1/1000 },
+  { field: 'rs_peak_clg',      rsField: 'avg_cooling_capacity_btuh',  label: 'Peak Cooling Capacity',   choroplethColor: '#fb923c', unitLabel: ' kBTUh', group: 'resstock', fmt: v => (v / 1000).toFixed(1) + ' kBTUh', scale: 1/1000 },
+  { field: 'rs_electricity',   rsField: 'avg_electricity_kwh',        label: 'Electricity Use (Total)', choroplethColor: '#3b82f6', unitLabel: ' kWh',   group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kWh'    },
+  { field: 'rs_natural_gas',   rsField: 'avg_natural_gas_kwh',        label: 'Natural Gas Use (Total)', choroplethColor: '#fbbf24', unitLabel: ' kWh',   group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kWh'    },
+  { field: 'rs_propane',       rsField: 'avg_propane_kwh',            label: 'Propane Use (Total)',      choroplethColor: '#fb923c', unitLabel: ' kWh',   group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kWh'    },
+  { field: 'rs_fuel_oil',      rsField: 'avg_fuel_oil_kwh',           label: 'Fuel Oil Use (Total)',     choroplethColor: '#a78bfa', unitLabel: ' kWh',   group: 'resstock', fmt: v => Math.round(v).toLocaleString() + ' kWh'    },
+];
+
+const FUEL_MAP = Object.fromEntries(FUELS.map(f => [f.field, f]));
+
+// ─────────────────────────────────────────────
+// CHOROPLETH COLOR SCALE
+// ─────────────────────────────────────────────
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return [r, g, b];
+}
+
+function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+
+function choroplethColor(val, maxVal, accentHex, invert) {
+  if (val == null || isNaN(val)) return '#1a1f2e';
+  let t = Math.min(val / maxVal, 1);
+  if (invert) t = 1 - t;
+  const from = [30, 36, 51];
+  const to   = hexToRgb(accentHex);
+  return `rgb(${lerp(from[0],to[0],t)},${lerp(from[1],to[1],t)},${lerp(from[2],to[2],t)})`;
+}
+
+// ─────────────────────────────────────────────
+// INFO PANEL
+// ─────────────────────────────────────────────
+
+let selected = null, selectedGL = null;
+let resstockData = {};
+
+function showCountyInfo(props) {
+  document.getElementById('info-empty').style.display = 'none';
+  document.getElementById('info-content').classList.add('active');
+
+  const name = [props.NAME, props.STATE_NAME].filter(Boolean).join(', ');
+  document.getElementById('info-name').textContent = name || 'Unnamed County';
+
+  const tag = document.getElementById('info-tag');
+  tag.textContent = 'County';
+  tag.style.background = '#10b981';
+
+  const body = document.getElementById('info-body');
+  body.innerHTML = '';
+
+  function makeSection(labelHtml, color) {
+    const s = document.createElement('div');
+    s.className = 'info-section';
+    s.innerHTML = `<div class="info-section-label" style="color:${color}">${labelHtml}</div>`;
+    return s;
+  }
+
+  function makeProp(k, v) {
+    const d = document.createElement('div');
+    d.className = 'info-prop';
+    d.innerHTML = `<span class="prop-key">${k}</span><span class="prop-val">${v}</span>`;
+    return d;
+  }
+
+  function fmtDD(v)   { const n = parseFloat(v); return isNaN(n) ? 'N/A' : `${Math.round(n).toLocaleString()} DD`; }
+  function fmtF(v)    { const n = parseFloat(v); return isNaN(n) ? 'N/A' : `${n.toFixed(1)}°F`; }
+  function fmtKbtu(v) { const n = parseFloat(v); return isNaN(n) || n == null ? '—' : Math.round(n).toLocaleString(); }
+
+  // ── Row 1: Heating Fuel (left) + Utilities (right) ────────
+  const row1 = document.createElement('div');
+  row1.className = 'info-cols';
+
+  // Heating Fuel
+  const fuelSection = makeSection('🏠 Heating Fuel (ACS)', '#94a3b8');
+  const fuelFields = FUELS.filter(f => f.group === 'fuel');
+  const hasFuelData = fuelFields.some(f => props[f.field] != null);
+  if (hasFuelData) {
+    const bars = document.createElement('div');
+    bars.className = 'fuel-bars';
+    fuelFields.filter(f => f.field !== 'pct_any_gas').forEach(({ field, label, color }) => {
+      const pct = parseFloat(props[field]) || 0;
+      if (pct < 0.5) return;
+      const row = document.createElement('div');
+      row.className = 'fuel-row';
+      row.innerHTML = `
+        <div class="fuel-label">${label}</div>
+        <div class="fuel-bar-wrap">
+          <div class="fuel-bar-fill" style="width:${pct}%; background:${color}"></div>
+        </div>
+        <div class="fuel-pct">${pct.toFixed(0)}%</div>
+      `;
+      bars.appendChild(row);
+    });
+    const units = props.total_housing_units;
+    if (units) {
+      const note = document.createElement('div');
+      note.style.cssText = 'font-size:9px; color:#334155; margin-top:5px; font-family: DM Mono, monospace;';
+      note.textContent = `${Number(units).toLocaleString()} units · ACS 2022`;
+      bars.appendChild(note);
+    }
+    fuelSection.appendChild(bars);
+  } else {
+    fuelSection.innerHTML += '<div class="utility-none">No ACS data</div>';
+  }
+  row1.appendChild(fuelSection);
+
+  // Utilities (embedded in county GeoJSON properties)
+  const utilSection = makeSection('⚡🔥 Utilities', '#94a3b8');
+  const elecLabel = document.createElement('div');
+  elecLabel.style.cssText = 'font-family:DM Mono,monospace;font-size:9px;color:#3b82f6;margin-bottom:3px;';
+  elecLabel.textContent = 'ELECTRIC';
+  utilSection.appendChild(elecLabel);
+  const elecList = document.createElement('div');
+  elecList.className = 'utility-list';
+  (props.electric_utilities || '').split(' | ').filter(Boolean).forEach(u => {
+    const p = document.createElement('div'); p.className = 'utility-pill'; p.textContent = u;
+    elecList.appendChild(p);
+  });
+  if (!elecList.children.length) elecList.innerHTML = '<div class="utility-none">None found</div>';
+  utilSection.appendChild(elecList);
+
+  const gasLabel = document.createElement('div');
+  gasLabel.style.cssText = 'font-family:DM Mono,monospace;font-size:9px;color:#f59e0b;margin-top:8px;margin-bottom:3px;';
+  gasLabel.textContent = 'GAS';
+  utilSection.appendChild(gasLabel);
+  const gasList = document.createElement('div');
+  gasList.className = 'utility-list';
+  (props.gas_utilities || '').split(' | ').filter(Boolean).forEach(u => {
+    const p = document.createElement('div'); p.className = 'utility-pill'; p.textContent = u;
+    gasList.appendChild(p);
+  });
+  if (!gasList.children.length) gasList.innerHTML = '<div class="utility-none">None found</div>';
+  utilSection.appendChild(gasList);
+  row1.appendChild(utilSection);
+
+  body.appendChild(row1);
+
+  // ── Row 2: Climate (left) + Building Stock (right) ────────
+  body.appendChild(Object.assign(document.createElement('hr'), { className: 'info-divider' }));
+
+  const row2 = document.createElement('div');
+  row2.className = 'info-cols';
+
+  // Climate
+  const climSection = makeSection('🌡 Climate', '#22d3ee');
+  const climProps = document.createElement('div');
+  climProps.className = 'info-props';
+  [
+    ['HDD',          fmtDD(props.hdd_30yr)],
+    ['CDD',          fmtDD(props.cdd_30yr)],
+    ['Heat design',  fmtF(props.design_temp_heat)],
+    ['Cool design',  fmtF(props.design_temp_cool)],
+  ].forEach(([k, v]) => climProps.appendChild(makeProp(k, v)));
+  climSection.appendChild(climProps);
+  row2.appendChild(climSection);
+
+  // Building stock + energy
+  const fips = props.GEOID ? String(props.GEOID).padStart(5, '0') : null;
+  const rs = fips ? resstockData[fips] : null;
+  const rsSection = makeSection('🏗 Building Stock &amp; Energy', '#a78bfa');
+  if (rs) {
+    const rsProps = document.createElement('div');
+    rsProps.className = 'info-props';
+
+    function fmtKbtuh(v) {
+      const n = parseFloat(v);
+      return isNaN(n) || n == null ? '—' : `${(n / 1000).toFixed(1)} kBTUh`;
+    }
+
+    [
+      ['Avg size',                rs.avg_sqft != null ? `${Math.round(rs.avg_sqft).toLocaleString()} ft²` : '—'],
+      ['Heating Energy (Annual)', rs.avg_heating_load_kbtu != null ? `${fmtKbtu(rs.avg_heating_load_kbtu)} kBtu/yr` : '—'],
+      ['Cooling Energy (Annual)', rs.avg_cooling_load_kbtu != null ? `${fmtKbtu(rs.avg_cooling_load_kbtu)} kBtu/yr` : '—'],
+      ['Peak htg',                fmtKbtuh(rs.avg_heating_capacity_btuh)],
+      ['Peak clg',                fmtKbtuh(rs.avg_cooling_capacity_btuh)],
+      ['Samples',                 rs.n_samples != null ? rs.n_samples.toLocaleString() : '—'],
+    ].forEach(([k, v]) => rsProps.appendChild(makeProp(k, v)));
+    rsSection.appendChild(rsProps);
+
+    const grid = document.createElement('div');
+    grid.className = 'energy-grid';
+    grid.style.marginTop = '8px';
+
+    function cell(label, val) {
+      const c = document.createElement('div');
+      c.className = 'energy-cell';
+      const v = val != null ? Math.round(val).toLocaleString() : '—';
+      c.innerHTML = `<div class="energy-cell-label">${label}</div>`
+                  + `<div class="energy-cell-val">${v}<span class="energy-cell-unit">${v !== '—' ? ' kWh/yr' : ''}</span></div>`;
+      grid.appendChild(c);
+    }
+
+    cell('Electricity', rs.avg_electricity_kwh);
+    cell('Natural Gas',  rs.avg_natural_gas_kwh);
+    cell('Propane',      rs.avg_propane_kwh);
+    cell('Fuel Oil',     rs.avg_fuel_oil_kwh);
+    rsSection.appendChild(grid);
+
+    const note = document.createElement('div');
+    note.className = 'resstock-note';
+    const unitsStr = rs.total_units_represented ? rs.total_units_represented.toLocaleString() : '—';
+    note.innerHTML = `${unitsStr} units · Modeled — `
+      + `<a href="https://resstock.nrel.gov/" target="_blank" rel="noopener" `
+      + `style="color:#6366f1;text-decoration:none;">ResStock/EULP</a> 2025`;
+    rsSection.appendChild(note);
+  } else {
+    rsSection.innerHTML += '<div class="utility-none">No ResStock data</div>';
+  }
+  row2.appendChild(rsSection);
+  body.appendChild(row2);
+}
+
+function clearInfo() {
+  document.getElementById('info-empty').style.display = 'block';
+  document.getElementById('info-content').classList.remove('active');
+}
+
+function deselect() {
+  if (selected && selectedGL) selectedGL.resetStyle(selected);
+  selected = selectedGL = null;
+  clearInfo();
+}
+
+// ─────────────────────────────────────────────
+// CHOROPLETH LAYER
+// ─────────────────────────────────────────────
+
+let countiesData    = null;
+let choroplethLayer = null;
+let currentField    = '';
+
+function buildChoroplethLayer(field) {
+  if (!countiesData) return null;
+
+  const cfg       = FUEL_MAP[field];
+  const accent    = cfg ? cfg.choroplethColor : '#818cf8';
+  const unitLabel = cfg?.unitLabel ?? '%';
+  const invert    = cfg?.invert    ?? false;
+  const isRS      = cfg?.group === 'resstock';
+  const rsField   = cfg?.rsField;
+  const fmtFn     = cfg?.fmt ?? (v => `${v.toFixed(0)}${unitLabel}`);
+  const scaleVal  = cfg?.scale ?? 1;
+
+  const vals = countiesData.features
+    .map(f => {
+      if (isRS) {
+        const fips = f.properties.GEOID ? String(f.properties.GEOID).padStart(5, '0') : null;
+        const rs   = fips ? resstockData[fips] : null;
+        return rs ? parseFloat(rs[rsField]) * scaleVal : NaN;
+      }
+      return parseFloat(f.properties[field]);
+    })
+    .filter(v => !isNaN(v) && v != null)
+    .sort((a, b) => a - b);
+  const p95idx = Math.floor(vals.length * 0.95);
+  const maxVal = vals[p95idx] || 100;
+
+  document.getElementById('legend-gradient').style.background =
+    invert
+      ? `linear-gradient(to right, ${accent}, #1e2433)`
+      : `linear-gradient(to right, #1e2433, ${accent})`;
+
+  const fmtLegend = isRS
+    ? (v => fmtFn(v / scaleVal))
+    : (v => `${Math.round(v)}${unitLabel}`);
+
+  document.getElementById('legend-min').textContent = invert ? fmtLegend(maxVal) : `0${unitLabel}`;
+  document.getElementById('legend-mid').textContent = fmtLegend(maxVal / 2);
+  document.getElementById('legend-max').textContent = invert ? `0${unitLabel}` : `≥${fmtLegend(maxVal)}`;
+
+  document.getElementById('choropleth-legend').classList.add('visible');
+
+  const gl = L.geoJSON(countiesData, {
+    style(feature) {
+      let val;
+      if (isRS) {
+        const fips = feature.properties.GEOID ? String(feature.properties.GEOID).padStart(5, '0') : null;
+        const rs   = fips ? resstockData[fips] : null;
+        val = rs ? parseFloat(rs[rsField]) * scaleVal : NaN;
+      } else {
+        val = parseFloat(feature.properties[field]);
+      }
+      const fill = choroplethColor(val, maxVal, accent, invert);
+      return { color: '#2d3748', weight: 0.5, fillColor: fill, fillOpacity: 0.85 };
+    },
+    onEachFeature(feature, fl) {
+      const p    = feature.properties;
+      const name = [p.NAME, p.STATE_NAME].filter(Boolean).join(', ');
+      let valStr;
+      if (isRS) {
+        const fips = p.GEOID ? String(p.GEOID).padStart(5, '0') : null;
+        const rs   = fips ? resstockData[fips] : null;
+        const raw  = rs ? parseFloat(rs[rsField]) : NaN;
+        valStr = isNaN(raw) ? 'N/A' : fmtFn(raw);
+      } else {
+        const val = parseFloat(p[field]);
+        valStr = isNaN(val) ? 'N/A' : `${val.toFixed(0)}${unitLabel}`;
+      }
+      fl.bindTooltip(`${name} — ${valStr}`, { className: 'hover-tooltip', sticky: true });
+
+      fl.on('mouseover', function() {
+        if (this !== selected) this.setStyle({ weight: 1.5, color: '#94a3b8' });
+      });
+      fl.on('mouseout', function() {
+        if (this !== selected) gl.resetStyle(this);
+      });
+      fl.on('click', function(e) {
+        L.DomEvent.stopPropagation(e);
+        if (selected && selectedGL) selectedGL.resetStyle(selected);
+        selected = this; selectedGL = gl;
+        this.setStyle({ weight: 2, color: '#e2e8f0' });
+        showCountyInfo(p);
+      });
+    }
+  });
+
+  return gl;
+}
+
+function refreshChoropleth() {
+  const field  = document.getElementById('fuel-select').value;
+  const isOn   = document.getElementById('toggle-counties').checked;
+  const flatGL = leafletLayers['counties'];
+
+  if (choroplethLayer) { map.removeLayer(choroplethLayer); choroplethLayer = null; }
+
+  if (!isOn || !countiesData) {
+    if (flatGL && map.hasLayer(flatGL)) map.removeLayer(flatGL);
+    document.getElementById('choropleth-legend').classList.remove('visible');
+    return;
+  }
+
+  if (!field) {
+    if (flatGL && !map.hasLayer(flatGL)) flatGL.addTo(map);
+    document.getElementById('choropleth-legend').classList.remove('visible');
+    return;
+  }
+
+  if (flatGL && map.hasLayer(flatGL)) map.removeLayer(flatGL);
+  currentField    = field;
+  choroplethLayer = buildChoroplethLayer(currentField);
+  choroplethLayer.addTo(map);
+}
+
+// ─────────────────────────────────────────────
+// COUNTY LAYER BUILDER
+// ─────────────────────────────────────────────
+
+function buildCountyLayer(data) {
+  countiesData = data;
+  const color  = '#10b981';
+  const gl = L.geoJSON(data, {
+    style: base(color),
+    onEachFeature(feature, fl) {
+      const p    = feature.properties;
+      const name = [p.NAME, p.STATE_NAME].filter(Boolean).join(', ');
+      fl.bindTooltip(name || 'County', { className: 'hover-tooltip', sticky: true });
+
+      fl.on('mouseover', function() { if (this !== selected) this.setStyle(hover(color)); });
+      fl.on('mouseout',  function() { if (this !== selected) gl.resetStyle(this); });
+      fl.on('click', function(e) {
+        L.DomEvent.stopPropagation(e);
+        if (selected && selectedGL) selectedGL.resetStyle(selected);
+        selected = this; selectedGL = gl;
+        this.setStyle(active(color));
+        showCountyInfo(p);
+      });
+    }
+  });
+  return gl;
+}
+
+// ─────────────────────────────────────────────
+// TOGGLE LOGIC
+// ─────────────────────────────────────────────
+
+const leafletLayers = {};
+
+document.getElementById('toggle-counties').addEventListener('change', refreshChoropleth);
+document.getElementById('fuel-select').addEventListener('change', refreshChoropleth);
+
+map.on('click', deselect);
+
+// ─────────────────────────────────────────────
+// LOAD
+// ─────────────────────────────────────────────
+
+async function loadFile(id, file, buildFn, { addToMap = true } = {}) {
+  const countEl = document.getElementById(`count-${id}`);
+  try {
+    const res  = await fetch(file);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (countEl) countEl.textContent = `${(data.features?.length ?? 0).toLocaleString()} features`;
+    const gl = buildFn(data);
+    leafletLayers[id] = gl;
+    if (addToMap) gl.addTo(map);
+  } catch (err) {
+    if (countEl) { countEl.textContent = 'Failed to load'; countEl.style.color = '#f87171'; }
+    console.error(`[${id}]`, err);
+  }
+}
+
+(async () => {
+  document.getElementById('splash-text').textContent = 'Loading…';
+
+  try {
+    const rsRes = await fetch('../../data/processed/resstock_county_summary.json');
+    if (rsRes.ok) resstockData = await rsRes.json();
+  } catch(e) { console.warn('[resstock] Failed to load:', e); }
+
+  await loadFile('counties', '../../data/processed/counties_with_utilities_v2.geojson', data => buildCountyLayer(data), { addToMap: false });
+  refreshChoropleth();
+
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('dot').classList.remove('loading');
+})();
+</script>
+</body>
+</html>

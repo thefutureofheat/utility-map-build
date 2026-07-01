@@ -1,0 +1,58 @@
+LINE,Description
+3,Natural Gas Pump Price
+5,Customer Choice: Residential (Eligible)
+6,Customer Choice: Residential (Participating)
+7,Customer Choice: Commercial (Eligible)
+8,Customer Choice: Commercial (Participating)
+9,Sales/Acquisitions? (1=Yes 0=No)
+10,Distribution Territory Counties
+110,Production
+120,Synthetic Production
+210,Underground Storage Withdrawals
+220,LNG Storage Withdrawals
+230,Above Ground Storage Withdrawals
+300,Receipts from State or US border
+400,Receipts at Citygate
+410,Receipts at Citygate Delivered to Sales Customers
+420,Receipts at Citygate Delivered to Transportation Customers
+500,Other Receipts
+600,Supplemental Gaseous Fuels
+700,Total Supply
+800,LNG Inventory at end of Year
+810,LNG Facility Year End Capacity
+820,Marine Terminal Facility Year End
+900,Heat Content of Delivered Gas (BTU/cf)
+1010,Residential Sales
+1020,Commercial Sales
+1030,Industrial Sales
+1040,Electric Power Sales
+1050,Vehicle Fuel Sales
+1060,Other Sales
+1110,Residential Transport
+1120,Commercial Transport
+1130,Industrial Transport
+1140,Electric Power Transport
+1150,Vehicle Fuel Transport
+1160,Other Transport
+1210,Facility Space Heat
+1216,Other
+1220,New Pipeline Fill
+1230,Pipeline dist/storage compressor use
+1240,Vaporization/liquefaction/LNG fuel
+1250,Vehicle fuel used in company fleet
+1260,Other
+1310,Underground Storage Injections
+1320,LNG Storage Injections
+1330,Above Ground Storage Injections
+1400,Deliveries out of State
+1500,Lease Use
+1600,Returns for Repress./Reinjection
+1700,Losses from Leaks
+1810,Disposition to Distribution Companies
+1820,Disposition to Other Pipelines
+1830,Disposition to Storage Operators
+1840,Disposition to Other
+1900,Total Disposition
+2000,Unaccounted For
+3014,Alternative Fuel Fleet? (1=Yes 0=No)
+3017,Alternative Fuel Vehicles in Use? (1=Yes 0=No) [Part 3 item not listed in user guide appendix]

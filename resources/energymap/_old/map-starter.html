@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Service Territories</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      background: #0f1117;
+      border-bottom: 1px solid #1e2433;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    header .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+
+    header .dot.loading { animation: pulse 0.8s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    .app {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: #131720;
+      border-right: 1px solid #1e2433;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      padding: 20px;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .sidebar-section h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .layer-item input[type="checkbox"] { display: none; }
+
+    .toggle-track {
+      width: 32px; height: 18px;
+      border-radius: 9px;
+      background: #1e2433;
+      border: 1px solid #2d3748;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .toggle-thumb {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #475569;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .layer-item input:checked + .toggle-track {
+      background: var(--layer-color);
+      border-color: var(--layer-color);
+    }
+
+    .layer-item input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(14px);
+      background: white;
+    }
+
+    .layer-item.loading .layer-name::after {
+      content: ' …';
+      color: #475569;
+      font-size: 11px;
+    }
+
+    .layer-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .layer-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .layer-desc {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .layer-count {
+      font-size: 10px;
+      font-family: 'DM Mono', monospace;
+      color: #334155;
+    }
+
+    .layer-swatch {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .info-panel {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .info-panel h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .info-empty {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .info-content { display: none; }
+    .info-content.active { display: block; }
+
+    .info-jurisdiction {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .info-layer-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .info-props { display: flex; flex-direction: column; }
+
+    .info-prop {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e2433;
+    }
+
+    .info-prop:last-child { border-bottom: none; }
+
+    .prop-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    .prop-val {
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: right;
+    }
+
+    #map {
+      flex: 1;
+      background: #1a1f2e;
+      position: relative;
+    }
+
+    /* Splash shown while files are loading */
+    #splash {
+      position: absolute;
+      inset: 0;
+      background: #0f1117;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      gap: 12px;
+    }
+
+    #splash.hidden { display: none; }
+
+    .splash-spinner {
+      width: 28px; height: 28px;
+      border: 2px solid #1e2433;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .splash-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .error-banner {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1215;
+      border: 1px solid #7f1d1d;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #fca5a5;
+      z-index: 1000;
+      max-width: 480px;
+      text-align: center;
+      display: none;
+    }
+
+    .leaflet-control-zoom { border: none !important; }
+    .leaflet-control-zoom a {
+      background: #131720 !important;
+      color: #94a3b8 !important;
+      border: 1px solid #1e2433 !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background: #1e2433 !important;
+      color: #e2e8f0 !important;
+    }
+    .leaflet-control-attribution {
+      background: rgba(15,17,23,0.8) !important;
+      color: #334155 !important;
+      font-size: 10px !important;
+    }
+    .leaflet-control-attribution a { color: #475569 !important; }
+
+    .hover-tooltip {
+      background: #131720;
+      border: 1px solid #1e2433;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: #e2e8f0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="dot loading" id="header-dot"></div>
+  <h1>Energy Service Territories</h1>
+</header>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h2>Layers</h2>
+
+      <label class="layer-item loading" id="item-a" style="--layer-color: #3b82f6">
+        <input type="checkbox" id="toggle-a" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Electric Territories</span>
+          <span class="layer-desc layer-count" id="count-a">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#3b82f6;opacity:0.7"></div>
+      </label>
+
+      <label class="layer-item loading" id="item-b" style="--layer-color: #f59e0b">
+        <input type="checkbox" id="toggle-b" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Gas Territories</span>
+          <span class="layer-desc layer-count" id="count-b">Loading…</span>
+        </div>
+        <div class="layer-swatch" style="background:#f59e0b;opacity:0.7"></div>
+      </label>
+
+      <label class="layer-item" id="item-c" style="--layer-color: #10b981">
+        <input type="checkbox" id="toggle-c" checked />
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <div class="layer-label">
+          <span class="layer-name">Layer C</span>
+          <span class="layer-desc">Your layer here</span>
+        </div>
+        <div class="layer-swatch" style="background:#10b981;opacity:0.7"></div>
+      </label>
+    </div>
+
+    <div class="info-panel">
+      <h2>Selected Feature</h2>
+      <p class="info-empty" id="info-empty">Click any feature on the map to see its properties here.</p>
+      <div class="info-content" id="info-content">
+        <div class="info-jurisdiction" id="info-name">—</div>
+        <div class="info-layer-tag" id="info-tag">Layer</div>
+        <div class="info-props" id="info-props"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="map">
+    <div id="splash">
+      <div class="splash-spinner"></div>
+      <div class="splash-text" id="splash-text">Loading data files…</div>
+    </div>
+    <div class="error-banner" id="error-banner"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// CONFIG — point these at your local GeoJSON files
+// ─────────────────────────────────────────────
+
+const FILES = {
+  a: 'electric_territories.geojson',
+  b: 'gas_territories.geojson',
+};
+
+const LAYER_CONFIG = {
+  a: { color: '#3b82f6', label: 'Electric Territories' },
+  b: { color: '#f59e0b', label: 'Gas Territories'      },
+  c: { color: '#10b981', label: 'Layer C'              },
+};
+
+// ─────────────────────────────────────────────
+// MAP
+// ─────────────────────────────────────────────
+
+const map = L.map('map', { zoomControl: true }).setView([38.5, -96], 5);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+  subdomains: 'abcd',
+  maxZoom: 19
+}).addTo(map);
+
+// ─────────────────────────────────────────────
+// STYLE HELPERS
+// ─────────────────────────────────────────────
+
+function baseStyle(color)   { return { color, weight: 1,   opacity: 0.8, fillColor: color, fillOpacity: 0.12 }; }
+function activeStyle(color) { return { color, weight: 2.5, opacity: 1.0, fillColor: color, fillOpacity: 0.35 }; }
+function hoverStyle()       { return { fillOpacity: 0.26, weight: 1.8 }; }
+
+// ─────────────────────────────────────────────
+// INFO PANEL
+// ─────────────────────────────────────────────
+
+let activeFeatureLayer = null;
+let activeLayerKey     = null;
+const leafletLayers    = {};
+
+function showInfo(props, layerKey) {
+  const cfg = LAYER_CONFIG[layerKey];
+  document.getElementById('info-empty').style.display = 'none';
+  document.getElementById('info-content').classList.add('active');
+  document.getElementById('info-name').textContent = props.NAME || props.name || 'Unnamed Feature';
+
+  const tag = document.getElementById('info-tag');
+  tag.textContent      = cfg.label;
+  tag.style.background = cfg.color;
+
+  const propsEl = document.getElementById('info-props');
+  propsEl.innerHTML = '';
+
+  [['State', props.STATE || props.state], ['Type', props.TYPE || props.type]].forEach(([k, v]) => {
+    if (!v || v === 'Null') return;
+    const div = document.createElement('div');
+    div.className = 'info-prop';
+    div.innerHTML = `<span class="prop-key">${k}</span><span class="prop-val">${v}</span>`;
+    propsEl.appendChild(div);
+  });
+}
+
+function clearInfo() {
+  activeFeatureLayer = null;
+  activeLayerKey     = null;
+  document.getElementById('info-empty').style.display = 'block';
+  document.getElementById('info-content').classList.remove('active');
+}
+
+function resetActiveStyle() {
+  if (!activeFeatureLayer || !activeLayerKey) return;
+  const color = LAYER_CONFIG[activeLayerKey].color;
+  try { leafletLayers[activeLayerKey].resetStyle(activeFeatureLayer); }
+  catch (_) { activeFeatureLayer.setStyle(baseStyle(color)); }
+}
+
+// ─────────────────────────────────────────────
+// LAYER LOADER
+// ─────────────────────────────────────────────
+
+function buildLayer(geojson, key) {
+  const color = LAYER_CONFIG[key].color;
+
+  const gl = L.geoJSON(geojson, {
+    style: baseStyle(color),
+    onEachFeature(feature, fl) {
+      const name = feature.properties.NAME || feature.properties.name || 'Unnamed';
+      fl.bindTooltip(name, { className: 'hover-tooltip', sticky: true });
+
+      fl.on('mouseover', function() {
+        if (this !== activeFeatureLayer) this.setStyle(hoverStyle());
+      });
+      fl.on('mouseout', function() {
+        if (this !== activeFeatureLayer) gl.resetStyle(this);
+      });
+      fl.on('click', function(e) {
+        resetActiveStyle();
+        activeFeatureLayer = this;
+        activeLayerKey     = key;
+        this.setStyle(activeStyle(color));
+        showInfo(feature.properties, key);
+        L.DomEvent.stopPropagation(e);
+      });
+    }
+  });
+
+  return gl;
+}
+
+async function loadFile(key) {
+  const filename = FILES[key];
+  const countEl  = document.getElementById(`count-${key}`);
+  const itemEl   = document.getElementById(`item-${key}`);
+
+  try {
+    const res  = await fetch(filename);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const gl = buildLayer(data, key);
+    leafletLayers[key] = gl;
+    gl.addTo(map);
+
+    const n = data.features.length;
+    countEl.textContent = `${n.toLocaleString()} features`;
+    itemEl.classList.remove('loading');
+
+    return true;
+
+  } catch (err) {
+    countEl.textContent = 'Failed to load';
+    itemEl.classList.remove('loading');
+    console.error(`[${key}] load error:`, err);
+    return false;
+  }
+}
+
+// ─────────────────────────────────────────────
+// TOGGLES
+// ─────────────────────────────────────────────
+
+['a', 'b', 'c'].forEach(key => {
+  document.getElementById(`toggle-${key}`).addEventListener('change', function() {
+    const layer = leafletLayers[key];
+    if (!layer) return;
+    this.checked ? layer.addTo(map) : map.removeLayer(layer);
+  });
+});
+
+// Layer C placeholder — wire it up when you have data
+const PLACEHOLDER_C = { type: 'FeatureCollection', features: [] };
+leafletLayers.c = L.geoJSON(PLACEHOLDER_C, { style: baseStyle(LAYER_CONFIG.c.color) }).addTo(map);
+
+map.on('click', () => { resetActiveStyle(); clearInfo(); });
+
+// ─────────────────────────────────────────────
+// INIT — load both files in parallel
+// ─────────────────────────────────────────────
+
+(async () => {
+  const splashText = document.getElementById('splash-text');
+  const splash     = document.getElementById('splash');
+  const dot        = document.getElementById('header-dot');
+  const errorEl    = document.getElementById('error-banner');
+
+  splashText.textContent = 'Loading electric & gas territories…';
+
+  const [okA, okB] = await Promise.all([loadFile('a'), loadFile('b')]);
+
+  splash.classList.add('hidden');
+  dot.classList.remove('loading');
+
+  if (!okA || !okB) {
+    const missing = [!okA && 'electric_territories.geojson', !okB && 'gas_territories.geojson']
+      .filter(Boolean).join(' and ');
+    errorEl.style.display = 'block';
+    errorEl.textContent   = `Could not load ${missing}. Make sure the file(s) are in the same folder as this HTML file and you're running a local server (python3 -m http.server).`;
+  }
+})();
+</script>
+</body>
+</html>

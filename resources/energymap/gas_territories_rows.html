@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gas Territories — Row Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f0f0; }
+    #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+
+    #sidebar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 280px; height: 100%;
+      background: white;
+      z-index: 1000;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+      display: flex; flex-direction: column;
+      padding: 20px 16px; gap: 14px;
+      overflow-y: auto;
+    }
+    #sidebar h2 { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.4; }
+    .subtitle { font-size: 11px; color: #666; line-height: 1.5; }
+    .divider { border: none; border-top: 1px solid #eee; }
+
+    .control-group label {
+      display: block; font-size: 12px; font-weight: 600; color: #444;
+      margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    #search-input {
+      width: 100%; padding: 8px 10px;
+      border: 1px solid #d0d0d0; border-radius: 5px;
+      font-size: 13px; background: #fafafa;
+    }
+    #search-input:focus { outline: none; border-color: #888; }
+
+    #info-panel {
+      background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 6px;
+      padding: 12px; font-size: 12px; line-height: 1.6; min-height: 80px;
+    }
+    #info-panel .placeholder { color: #999; font-style: italic; }
+    #info-panel .op-name { font-weight: 700; font-size: 13px; color: #1a1a1a; margin-bottom: 2px; }
+    #info-panel .row-badge {
+      display: inline-block; background: #333; color: white;
+      font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    #info-panel .stat-row { color: #444; margin-bottom: 2px; }
+    #info-panel .meta { color: #888; font-size: 11px; }
+
+    /* Sibling rows panel */
+    #siblings-panel { display: none; }
+    #siblings-panel .sib-title {
+      font-size: 11px; font-weight: 600; color: #555;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px;
+    }
+    .sib-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 8px; border-radius: 4px; cursor: pointer;
+      font-size: 12px; border: 1px solid transparent;
+      margin-bottom: 3px;
+    }
+    .sib-row:hover { background: #f0f0f0; }
+    .sib-row.active { border-color: #999; background: #f5f5f5; }
+    .sib-swatch { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+    .sib-label { flex: 1; }
+    .sib-count { font-size: 10px; color: #999; }
+
+    .legend-section label {
+      display: block; font-size: 12px; font-weight: 600; color: #444;
+      margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .legend-items { display: flex; flex-direction: column; gap: 4px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #555; }
+    .legend-swatch { width: 18px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
+
+    .source-note { font-size: 10px; color: #aaa; line-height: 1.5; margin-top: auto; padding-top: 8px; }
+
+    #loading {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      z-index: 2000; background: white; padding: 20px 32px; border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15); font-size: 14px; color: #555;
+    }
+  </style>
+</head>
+<body>
+<div id="loading">Loading gas territories...</div>
+
+<div id="sidebar">
+  <div>
+    <h2>Gas Territories — Row Explorer</h2>
+    <p class="subtitle">Each color represents one row in the source GeoJSON. Utilities with multiple rows are shown in distinct colors. Hover to inspect; click a sibling row to highlight it.</p>
+  </div>
+  <hr class="divider">
+  <div class="control-group">
+    <label>Search utility</label>
+    <input id="search-input" type="text" placeholder="e.g. Atmos, Pacific Gas…">
+  </div>
+  <hr class="divider">
+  <div id="info-panel">
+    <div class="placeholder">Hover over a territory to see details.</div>
+  </div>
+  <div id="siblings-panel">
+    <hr class="divider" style="margin-bottom:14px">
+    <div class="sib-title">All rows for this utility</div>
+    <div id="siblings-list"></div>
+  </div>
+  <hr class="divider">
+  <div class="legend-section">
+    <label>Color coding</label>
+    <div class="legend-items">
+      <div class="legend-item"><div class="legend-swatch" style="background:#4e79a7"></div>Unique utility (1 row)</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#f28e2b"></div>Duplicate row #1</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#e15759"></div>Duplicate row #2</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#76b7b2"></div>Duplicate row #3+</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#ccc;border-color:#aaa"></div>Highlighted (search)</div>
+    </div>
+  </div>
+  <p class="source-note">Source: EIA gas utility service territories.</p>
+</div>
+
+<div id="map"></div>
+
+<script>
+// Palette for duplicate rows within the same utility
+const DUP_COLORS = [
+  "#f28e2b","#e15759","#76b7b2","#59a14f","#edc948",
+  "#b07aa1","#ff9da7","#9c755f","#bab0ac","#d37295"
+];
+const UNIQUE_COLOR = "#4e79a7";
+
+const map = L.map("map", { center: [38.5, -93], zoom: 5 });
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+  maxZoom: 19
+}).addTo(map);
+
+let geojsonLayer;
+let allLayers = [];  // [{layer, feature, rowIndex, siblingIndex, color, key}]
+let keyToLayers = {};  // name+state → [layerEntry]
+
+fetch("http://localhost:8000/data/base/gas_territories.geojson")
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById("loading").style.display = "none";
+
+    // Count rows per name+state key
+    const keyCounts = {};
+    data.features.forEach(f => {
+      const k = (f.properties.NAME || "") + "||" + (f.properties.STATE || "");
+      keyCounts[k] = (keyCounts[k] || 0) + 1;
+    });
+
+    // Assign sibling index per key
+    const keysSeen = {};
+    data.features.forEach((f, i) => {
+      const k = (f.properties.NAME || "") + "||" + (f.properties.STATE || "");
+      keysSeen[k] = (keysSeen[k] || 0);
+      f._rowIndex = i;
+      f._key = k;
+      f._siblingIndex = keysSeen[k];
+      f._totalSiblings = keyCounts[k];
+      keysSeen[k]++;
+    });
+
+    function colorForFeature(f) {
+      if (f._totalSiblings === 1) return UNIQUE_COLOR;
+      return DUP_COLORS[f._siblingIndex % DUP_COLORS.length];
+    }
+
+    geojsonLayer = L.geoJSON(data, {
+      style: f => ({
+        fillColor: colorForFeature(f),
+        weight: 0.6,
+        color: "#555",
+        fillOpacity: f._totalSiblings > 1 ? 0.7 : 0.45,
+      }),
+      onEachFeature: (feature, layer) => {
+        const entry = {
+          layer, feature,
+          rowIndex: feature._rowIndex,
+          siblingIndex: feature._siblingIndex,
+          totalSiblings: feature._totalSiblings,
+          color: colorForFeature(feature),
+          key: feature._key,
+        };
+        allLayers.push(entry);
+        if (!keyToLayers[feature._key]) keyToLayers[feature._key] = [];
+        keyToLayers[feature._key].push(entry);
+
+        layer.on({
+          mouseover: e => { highlightLayer(e.target, entry); },
+          mouseout:  e => { resetLayer(e.target, entry); },
+        });
+      }
+    }).addTo(map);
+
+    // Put duplicates on top so they're easier to click
+    allLayers.filter(e => e.totalSiblings > 1).forEach(e => e.layer.bringToFront());
+
+    setupSearch();
+  })
+  .catch(err => {
+    document.getElementById("loading").textContent = "Error loading data: " + err.message;
+  });
+
+let hoveredEntry = null;
+
+function highlightLayer(layer, entry) {
+  layer.setStyle({ weight: 2.5, color: "#111", fillOpacity: 0.9 });
+  layer.bringToFront();
+  hoveredEntry = entry;
+  updateInfo(entry);
+}
+
+function resetLayer(layer, entry) {
+  if (geojsonLayer) geojsonLayer.resetStyle(layer);
+  hoveredEntry = null;
+  updateInfo(null);
+}
+
+const infoPanel = document.getElementById("info-panel");
+const siblingsPanel = document.getElementById("siblings-panel");
+const siblingsList = document.getElementById("siblings-list");
+
+function updateInfo(entry) {
+  if (!entry) {
+    infoPanel.innerHTML = '<div class="placeholder">Hover over a territory to see details.</div>';
+    siblingsPanel.style.display = "none";
+    return;
+  }
+  const p = entry.feature.properties;
+  const geom = entry.feature.geometry;
+  const nPolys = geom.type === "MultiPolygon" ? geom.coordinates.length : 1;
+
+  infoPanel.innerHTML = `
+    <div class="op-name">${p.NAME || "Unknown"}</div>
+    <span class="row-badge">Row ${entry.rowIndex} &nbsp;·&nbsp; sibling ${entry.siblingIndex + 1} of ${entry.totalSiblings}</span>
+    <div class="stat-row">${p.STATE || "—"} &nbsp;·&nbsp; ${p.TYPE || "—"}</div>
+    <div class="meta">${geom.type} &nbsp;·&nbsp; ${nPolys} polygon${nPolys !== 1 ? "s" : ""}</div>
+  `;
+
+  if (entry.totalSiblings > 1) {
+    siblingsPanel.style.display = "block";
+    const siblings = keyToLayers[entry.key];
+    siblingsList.innerHTML = siblings.map((sib, i) => {
+      const g = sib.feature.geometry;
+      const np = g.type === "MultiPolygon" ? g.coordinates.length : 1;
+      return `<div class="sib-row${sib === entry ? " active" : ""}" data-key="${entry.key}" data-idx="${i}">
+        <div class="sib-swatch" style="background:${sib.color}"></div>
+        <div class="sib-label">Row ${sib.rowIndex}</div>
+        <div class="sib-count">${g.type === "MultiPolygon" ? "Multi" : "Poly"} · ${np} poly${np !== 1 ? "s" : ""}</div>
+      </div>`;
+    }).join("");
+
+    siblingsList.querySelectorAll(".sib-row").forEach(el => {
+      el.addEventListener("click", () => {
+        const idx = parseInt(el.dataset.idx);
+        const sib = keyToLayers[entry.key][idx];
+        map.fitBounds(sib.layer.getBounds(), { padding: [40, 40] });
+        highlightLayer(sib.layer, sib);
+      });
+    });
+  } else {
+    siblingsPanel.style.display = "none";
+  }
+}
+
+// Search
+function setupSearch() {
+  const input = document.getElementById("search-input");
+  let highlightedLayers = [];
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+
+    // Reset previous highlights
+    highlightedLayers.forEach(e => {
+      if (geojsonLayer) geojsonLayer.resetStyle(e.layer);
+    });
+    highlightedLayers = [];
+
+    if (!q) return;
+
+    const matches = allLayers.filter(e =>
+      (e.feature.properties.NAME || "").toLowerCase().includes(q) ||
+      (e.feature.properties.STATE || "").toLowerCase().includes(q)
+    );
+
+    if (matches.length === 0) return;
+
+    matches.forEach(e => {
+      e.layer.setStyle({ fillColor: "#ff0", weight: 2, color: "#333", fillOpacity: 0.85 });
+      e.layer.bringToFront();
+      highlightedLayers.push(e);
+    });
+
+    // Zoom to matches
+    const group = L.featureGroup(matches.map(e => e.layer));
+    map.fitBounds(group.getBounds(), { padding: [40, 40] });
+  });
+}
+</script>
+</body>
+</html>

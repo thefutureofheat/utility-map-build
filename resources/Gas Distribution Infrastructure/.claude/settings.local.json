@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 install:*)",
+      "Bash(python3 -m venv /tmp/gasenv)",
+      "Bash(/tmp/gasenv/bin/pip install:*)",
+      "Bash(python3:*)",
+      "WebSearch",
+      "Bash(/tmp/gasenv/bin/python3 -c \"from sklearn.isotonic import IsotonicRegression; print\\(''sklearn ok''\\)\")",
+      "mcp__scheduled-tasks__list_scheduled_tasks",
+      "Bash(ls \"/Users/noahrauschkolb/Documents/Claude/Gas Distribution Infrastructure/\"*.png \"/Users/noahrauschkolb/Documents/Claude/Gas Distribution Infrastructure/\"*.gif)",
+      "Bash(__NEW_LINE_6dd96d69c23bec9b__ sed:*)"
+    ]
+  }
+}

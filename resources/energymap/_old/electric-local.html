@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Electric Territories</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    body { margin: 0; font-family: monospace; background: #111; color: #ccc; }
+    #map { height: calc(100vh - 36px); }
+    #status {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 12px;
+      background: #0f1117;
+      border-bottom: 1px solid #1e2433;
+    }
+    #status span { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <div id="status"><span id="msg">Loading electric_territories.geojson…</span></div>
+  <div id="map"></div>
+
+<script>
+const map = L.map('map').setView([38.5, -96], 5);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; CARTO &copy; OpenStreetMap',
+  subdomains: 'abcd'
+}).addTo(map);
+
+const msg = document.getElementById('msg');
+
+fetch('electric_territories.geojson')
+  .then(r => {
+    if (!r.ok) throw new Error(`HTTP ${r.status} — is electric_territories.geojson in the same folder?`);
+    return r.json();
+  })
+  .then(data => {
+    const n = data.features?.length ?? 0;
+    msg.textContent = `${n.toLocaleString()} features loaded — click a territory for details`;
+
+    L.geoJSON(data, {
+      style: { color: '#3b82f6', weight: 1, fillColor: '#3b82f6', fillOpacity: 0.15 },
+      onEachFeature(f, fl) {
+        fl.bindTooltip(f.properties.NAME || 'Unnamed', { sticky: true });
+        fl.on('click', () => {
+          const p = f.properties;
+          msg.textContent = `${p.NAME || '—'}  |  ${p.STATE || '—'}  |  ${p.TYPE || '—'}`;
+        });
+      }
+    }).addTo(map);
+  })
+  .catch(err => {
+    msg.style.color = '#f87171';
+    msg.textContent = `Error: ${err.message}`;
+  });
+</script>
+</body>
+</html>

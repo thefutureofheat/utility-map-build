@@ -1,0 +1,62 @@
+db_code,form_line,part,section,description,notes
+0003,3.0 (historical),4,Supply,Receipts at state lines - historical aggregate,Pre-2015 variant of line 0300; same concept; use 0300 for cross-year comparisons
+0005,3C,3,Company Characteristics,Residential customers eligible for customer choice program,Part 3C; equals total residential in fully open-access states (CA/NY)
+0006,3C,3,Company Characteristics,Residential customers participating in customer choice program,Part 3C
+0007,3C,3,Company Characteristics,Commercial customers eligible for customer choice program,Part 3C
+0008,3C,3,Company Characteristics,Commercial customers participating in customer choice program,Part 3C
+0009,Flag,6,Administrative,Estimate or tax flag indicator,Encodes form footnote flags: E = data are an estimate; F = taxes not included in revenue
+0010,3E,3,Company Characteristics,Distribution territory - county FIPS codes,Part 3E; one row per county served; VALUE = county FIPS
+0110,1.1,4,Supply,Natural gas production - wellhead,Gross production after lease separation; producers only
+0120,1.2,4,Supply,Synthetic natural gas (SNG) or renewable natural gas (RNG) production,Includes biogas from landfills and digesters
+0210,2.1,4,Supply,Underground storage withdrawals,Must have corresponding disposition entry on line 18.2
+0220,2.2,4,Supply,LNG storage withdrawals / regasification,
+0230,2.3 (historical),4,Supply,LNG storage withdrawals - historical sub-category,Pre-2010 variant; discontinued; see 0220
+0300,3.0,4,Supply,Receipts at state lines (imports from other states or countries),One row per source company; VALUE = volume (Mcf)
+0400,4.0 (historical),4,Supply,Purchased gas received - historical aggregate,Pre-2010 aggregate of 0410 + 0420; discontinued when sub-lines were split
+0410,4.1,4,Supply,Purchased gas received in distribution service area,Total volume physically received for sale and delivery to consumers
+0420,4.2,4,Supply,Gas received for transportation (third-party / marketer gas),Volumes received for delivery to transportation customers
+0500,5.0,4,Supply,Other receipts within the report state,Any supply not captured in lines 1.0 through 4.0
+0600,6.0,4,Supply,Supplemental gaseous fuel supplies,Propane-air / coke oven / refinery / biomass / manufactured gas etc.
+0700,7.0,4,Supply,Total supply within report state,Sum of lines 1.0 through 6.0
+0800,8.0 (historical),5,LNG Storage,LNG storage inventory - historical aggregate (December 31),Pre-2010 aggregate of 0810 + 0820; discontinued when sub-lines were split
+0810,8.1,5,LNG Storage,LNG storage inventory - peaking and distribution facilities (December 31),Capacity in MMcf/day
+0820,8.2,5,LNG Storage,LNG storage inventory - marine terminals (December 31),
+0900,9.0,6,Disposition,Heat content of gas delivered to consumers (Btu/cf),Average annual Btu content; typically 900 to 1200 Btu/cf; NOT a customer count
+1000,10.0,6,Disposition - Sales,Deliveries of gas the respondent OWNS to end-use consumers (header),Aggregates sub-lines 10.1 through 10.6
+1010,10.1,6,Disposition - Sales,Sales consumers - Residential,Master-metered apartments / mobile homes / single-family / multi-family individually metered
+1020,10.2,6,Disposition - Sales,Sales consumers - Commercial,Businesses / governments / institutions / religious organizations
+1030,10.3,6,Disposition - Sales,Sales consumers - Industrial,Manufacturing / mining / agriculture / forestry / construction (NAICS 11-33 ex. 22)
+1040,10.4,6,Disposition - Sales,Sales consumers - Electric power,NAICS 22 electric generators and combined heat and power (CHP) plants
+1050,10.5,6,Disposition - Sales,Sales consumers - Vehicle fuel (CNG/LNG retail),Excludes company-fleet fuel (see line 12.5)
+1060,10.6,6,Disposition - Sales,Sales consumers - Other / specify type,Use when sector cannot be determined
+1100,11.0,6,Disposition - Transported,Deliveries of gas the respondent does NOT OWN to end-use consumers (header),Transportation customers buy gas from a third party; pipelines not required to report revenue
+1110,11.1,6,Disposition - Transported,Transported consumers - Residential,
+1120,11.2,6,Disposition - Transported,Transported consumers - Commercial,
+1130,11.3,6,Disposition - Transported,Transported consumers - Industrial,
+1140,11.4,6,Disposition - Transported,Transported consumers - Electric power,
+1150,11.5,6,Disposition - Transported,Transported consumers - Vehicle fuel (CNG/LNG retail),
+1160,11.6,6,Disposition - Transported,Transported consumers - Other / specify type,
+1200,12.0,6,Disposition - Company Use,Natural gas consumed in company operations (header),
+1210,12.1,6,Disposition - Company Use,Company operations - Space heat of own facilities,
+1220,12.2,6,Disposition - Company Use,Company operations - New pipeline fill,
+1230,12.3,6,Disposition - Company Use,Company operations - Pipeline / distribution / storage compressor use,
+1240,12.4,6,Disposition - Company Use,Company operations - Vaporization and liquefaction,
+1250,12.5,6,Disposition - Company Use,Company operations - Vehicle fuel (company-owned fleet),Excluded from lines 10.5 and 11.5
+1260,12.6,6,Disposition - Company Use,Company operations - Other / specify type,
+1300,13.0,6,Disposition - Storage,Storage additions (header),Storage operators only
+1310,13.1,6,Disposition - Storage,Underground storage additions,Must have corresponding supply entry on line 5.0
+1320,13.2,6,Disposition - Storage,LNG storage additions (liquefaction),
+1330,13.3 (historical),6,Disposition - Storage,LNG storage - historical sub-category,Pre-2010 variant; discontinued
+1400,14.0,6,Disposition - Interstate,Deliveries to other states or countries (exports),One row per destination company and state/country
+1500,15.0,6,Disposition - Lease,Lease use,Gas used in well / field / lease operations; producers only
+1600,16.0,6,Disposition - Reinjection,Returned to oil or gas reservoirs (repressuring / reinjection),Producers only
+1700,17.0,6,Disposition - Losses,Losses from leaks / damage / accidents / migration / blowdown,Known and estimated distribution losses
+1800,18.0,6,Disposition - Other,Other disposition within report state (header),Any disposition not covered by lines 10.0 through 17.0
+1810,18.1,6,Disposition - Other,Other disposition - To distribution companies,
+1820,18.2,6,Disposition - Other,Other disposition - To other pipelines,Also used for net underground storage balancing entry (see line 2.1)
+1830,18.3,6,Disposition - Other,Other disposition - To storage operators,
+1840,18.4,6,Disposition - Other,Other disposition - Other / specify type,
+1900,19.0,6,Disposition,Total disposition within report state,Sum of lines 10.0 through 18.0
+2000,20.0,6,Disposition,Difference between supply and disposition (line 7.0 minus line 19.0),Positive = supply exceeds accounted-for disposition; negative = opposite
+3014,3B,3,Company Characteristics,Vehicles powered by natural gas - number of vehicles in company fleet,Part 3B item 3; VALUE = vehicle count
+3017,3C / Admin,3,Company Characteristics,Customer choice program participation flag,Part 3C checkbox; VALUE = 1 indicates company has an active customer choice program

@@ -1,0 +1,78 @@
+HOW TO OPEN THE GAS INFRASTRUCTURE MAPS
+========================================
+
+Two maps are available:
+
+  vintage_map_v3.html  — pipe age & material choropleth (PHMSA data only)
+  eia_phmsa_map.html   — full utility map: pipe age, materials, sales data
+                         (EIA Form 176 + PHMSA, with switchable color modes)
+
+Both maps load large data files (~60 MB) from a local server. You cannot
+open them by double-clicking — you must run the server first.
+
+
+REQUIREMENTS
+------------
+- Python 3 must be installed. To check, open a terminal and run:
+    python3 --version
+  If not installed, download it from https://www.python.org/downloads/
+
+
+STEP 1 — Open a terminal
+-------------------------
+Mac:   open Spotlight (Cmd+Space), type "Terminal", press Enter
+Windows: press Win+R, type "cmd", press Enter
+
+
+STEP 2 — Navigate to the energymap folder
+------------------------------------------
+In the terminal, type the following and press Enter:
+
+    cd "path/to/Intern & Fellow Projects/Kiera/resources/energymap"
+
+Replace "path/to/" with the actual path to the shared drive on your machine.
+(On Mac with Google Drive, it is typically something like:
+  /Users/yourname/Library/CloudStorage/GoogleDrive-.../Shared drives/Intern & Fellow Projects/Kiera/resources/energymap
+On Windows it may appear as a mapped drive letter, e.g. G:\Shared drives\...)
+
+
+STEP 3 — Start the server
+---------------------------
+Run:
+
+    python3 serve.py
+
+You should see:
+    Serving energymap at http://localhost:8000
+    Press Ctrl+C to stop.
+
+Leave this terminal window open. The server must stay running while you use
+the map.
+
+
+STEP 4 — Open the map
+-----------------------
+Open your web browser and go to:
+
+    http://localhost:8000
+
+Then navigate to the map file, or open it directly:
+
+    vintage_map_v3.html
+
+Alternatively, open the file from the Kiera folder directly in your browser
+(File > Open) — it will load data from the running server automatically.
+
+
+STEP 5 — Stop the server when done
+------------------------------------
+Go back to the terminal and press Ctrl+C.
+
+
+TROUBLESHOOTING
+---------------
+- "python3: command not found" — try "python" instead of "python3"
+- Map shows "Error loading data" — make sure the server is still running and
+  you opened the correct port (8000)
+- Port already in use — run: python3 serve.py 8080
+  Then access the map at http://localhost:8080

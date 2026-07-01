@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gas Distribution Pipe Average Age by Utility (2024, PHMSA)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f0f0; }
+    #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+
+    #sidebar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 280px;
+      height: 100%;
+      background: white;
+      z-index: 1000;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    #sidebar h2 { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.4; }
+    #sidebar .subtitle { font-size: 11px; color: #666; line-height: 1.5; }
+
+    .legend-section label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .legend-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+    .legend-bar-segment { flex: 1; }
+    .legend-ticks { display: flex; justify-content: space-between; font-size: 10px; color: #666; margin-bottom: 4px; }
+
+    .legend-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #555; margin-top: 6px; }
+    .legend-swatch { width: 18px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
+
+    #info-panel {
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      min-height: 80px;
+    }
+    #info-panel .placeholder { color: #999; font-style: italic; }
+    #info-panel .op-name { font-weight: 700; font-size: 13px; color: #1a1a1a; margin-bottom: 2px; }
+    #info-panel .phmsa-name { font-size: 11px; color: #555; margin-bottom: 4px; font-style: italic; }
+    #info-panel .age-big { font-size: 22px; font-weight: 700; color: #8B0000; line-height: 1.1; }
+    #info-panel .age-label { font-size: 11px; color: #666; margin-bottom: 8px; }
+    #info-panel .stat-row { color: #444; }
+    #info-panel .meta { color: #888; font-size: 11px; margin-top: 4px; }
+
+    #histogram-wrap { margin-top: 10px; }
+    #histogram-wrap .hist-title {
+      font-size: 11px; font-weight: 600; color: #555;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    .hist-row { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 10px; color: #555; }
+    .hist-label { width: 52px; flex-shrink: 0; text-align: right; }
+    .hist-bar-wrap { flex: 1; background: #eee; border-radius: 2px; height: 10px; }
+    .hist-bar { height: 10px; border-radius: 2px; background: #e34a33; transition: width 0.2s; }
+    .hist-pct { width: 30px; flex-shrink: 0; text-align: right; color: #888; }
+
+    .divider { border: none; border-top: 1px solid #eee; }
+    .source-note { font-size: 10px; color: #aaa; line-height: 1.5; margin-top: auto; padding-top: 8px; }
+
+    #loading {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      z-index: 2000; background: white; padding: 20px 32px; border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15); font-size: 14px; color: #555;
+    }
+  </style>
+</head>
+<body>
+<div id="loading">Loading PHMSA data (60 MB)…</div>
+
+<div id="sidebar">
+  <div>
+    <h2>Gas Distribution Pipe Age by Utility</h2>
+    <p class="subtitle">Average age of gas mains (miles-weighted), by utility service territory. Data: PHMSA Annual Report 2024. Hover a territory to see the full breakdown.</p>
+  </div>
+  <hr class="divider">
+  <div class="legend-section">
+    <label>Avg. Pipe Age (years)</label>
+    <div class="legend-bar" id="legend-bar"></div>
+    <div class="legend-ticks">
+      <span>0</span><span>20</span><span>40</span><span>60</span><span>80+</span>
+    </div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#cccccc"></div>No PHMSA data matched</div>
+  </div>
+  <hr class="divider">
+  <div id="info-panel">
+    <div class="placeholder">Hover over a utility territory to see details.</div>
+  </div>
+  <hr class="divider">
+  <p class="source-note">Source: PHMSA Annual Gas Distribution Report (2024). Average age weighted by miles of main per decade installed. Where multiple PHMSA utilities mapped to the same territory, their mileage data is combined.</p>
+</div>
+
+<div id="map"></div>
+
+<script>
+const MATERIALS = [
+  { label: "Plastic",     col: "phmsa_MMILES_PLASTIC",       color: "#3182bd" },
+  { label: "Steel",       col: "phmsa_MMILES_STEEL_TOTAL",   color: "#e6550d" },
+  { label: "Cast Iron",   col: "phmsa_MMILES_CI",            color: "#756bb1" },
+  { label: "Ductile Iron",col: "phmsa_MMILES_DI",            color: "#c994c7" },
+  { label: "Copper",      col: "phmsa_MMILES_CU",            color: "#fdae6b" },
+  { label: "Reint. CI",   col: "phmsa_MMILES_RCI",           color: "#9ecae1" },
+  { label: "Other",       col: "phmsa_MMILES_OTHER",         color: "#bdbdbd" },
+];
+
+const DECADES = [
+  { label: "Pre-1940", col: "phmsa_MMILES_BY_DCD_PRE1940",        midYear: 1930 },
+  { label: "1940s",    col: "phmsa_MMILES_BY_DCD_1940_TO_1949",   midYear: 1945 },
+  { label: "1950s",    col: "phmsa_MMILES_BY_DCD_1950_TO_1959",   midYear: 1955 },
+  { label: "1960s",    col: "phmsa_MMILES_BY_DCD_1960_TO_1969",   midYear: 1965 },
+  { label: "1970s",    col: "phmsa_MMILES_BY_DCD_1970_TO_1979",   midYear: 1975 },
+  { label: "1980s",    col: "phmsa_MMILES_BY_DCD_1980_TO_1989",   midYear: 1985 },
+  { label: "1990s",    col: "phmsa_MMILES_BY_DCD_1990_TO_1999",   midYear: 1995 },
+  { label: "2000s",    col: "phmsa_MMILES_BY_DCD_2000_TO_2009",   midYear: 2005 },
+  { label: "2010s",    col: "phmsa_MMILES_BY_DCD_2010_TO_2019",   midYear: 2015 },
+  { label: "2020s",    col: "phmsa_MMILES_BY_DCD_2020_TO_2029",   midYear: 2022 },
+];
+const REF_YEAR = 2024;
+
+// Compute weighted average age from raw miles (not percentages)
+function avgAge(props) {
+  let weightedYear = 0, totalMiles = 0;
+  for (const d of DECADES) {
+    const mi = props[d.col] || 0;
+    weightedYear += mi * d.midYear;
+    totalMiles += mi;
+  }
+  if (totalMiles === 0) return null;
+  return REF_YEAR - (weightedYear / totalMiles);
+}
+
+// Color scale: young (blue) → old (dark red), 0–80+ years
+function ageColor(age) {
+  if (age === null) return "#cccccc";
+  const stops = [
+    [0,  "#2166ac"],
+    [20, "#74add1"],
+    [40, "#fee090"],
+    [60, "#f46d43"],
+    [80, "#a50026"],
+  ];
+  age = Math.max(0, Math.min(age, 80));
+  for (let i = 1; i < stops.length; i++) {
+    if (age <= stops[i][0]) {
+      const t = (age - stops[i-1][0]) / (stops[i][0] - stops[i-1][0]);
+      return lerpColor(stops[i-1][1], stops[i][1], t);
+    }
+  }
+  return stops[stops.length-1][1];
+}
+
+function lerpColor(a, b, t) {
+  const r1=parseInt(a.slice(1,3),16), g1=parseInt(a.slice(3,5),16), b1=parseInt(a.slice(5,7),16);
+  const r2=parseInt(b.slice(1,3),16), g2=parseInt(b.slice(3,5),16), b2=parseInt(b.slice(5,7),16);
+  const r=Math.round(r1+(r2-r1)*t), g=Math.round(g1+(g2-g1)*t), bl=Math.round(b1+(b2-b1)*t);
+  return "#"+[r,g,bl].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+// Legend bar
+const bar = document.getElementById("legend-bar");
+for (let age = 0; age <= 80; age += 2) {
+  const seg = document.createElement("div");
+  seg.className = "legend-bar-segment";
+  seg.style.background = ageColor(age);
+  bar.appendChild(seg);
+}
+
+const map = L.map("map", { center: [38.5, -93], zoom: 5 });
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+  maxZoom: 19
+}).addTo(map);
+
+function fmt(n) { return n == null ? "N/A" : n.toLocaleString(undefined, {maximumFractionDigits: 0}); }
+
+function styleFeature(feature) {
+  const age = avgAge(feature.properties);
+  return {
+    fillColor: ageColor(age),
+    weight: 0.5,
+    color: "#666",
+    fillOpacity: 0.75,
+  };
+}
+
+const infoPanel = document.getElementById("info-panel");
+let pinnedProps = null;
+
+function updateInfo(props) {
+  if (!props) {
+    infoPanel.innerHTML = '<div class="placeholder">Hover over a utility territory to see details. Click to pin.</div>';
+    return;
+  }
+
+  const age = avgAge(props);
+  const totalMiles = props.phmsa_MMILES_TOTAL;
+
+  // Decade histogram
+  const decadeTotalMiles = DECADES.reduce((s, d) => s + (props[d.col] || 0), 0);
+  const maxDecadeMiles = Math.max(...DECADES.map(d => props[d.col] || 0));
+  let histRows = "";
+  if (decadeTotalMiles > 0) {
+    histRows = DECADES.map(d => {
+      const mi = props[d.col] || 0;
+      const pct = (mi / decadeTotalMiles) * 100;
+      const barW = maxDecadeMiles > 0 ? Math.round((mi / maxDecadeMiles) * 100) : 0;
+      const color = mi === maxDecadeMiles && maxDecadeMiles > 0 ? "#c0392b" : "#e34a33";
+      return `<div class="hist-row">
+        <div class="hist-label">${d.label}</div>
+        <div class="hist-bar-wrap"><div class="hist-bar" style="width:${barW}%;background:${color}"></div></div>
+        <div class="hist-pct">${pct > 0 ? pct.toFixed(1)+"%" : "—"}</div>
+      </div>`;
+    }).join("");
+  }
+
+  // Material bar chart (only show materials with >0 miles)
+  const matData = MATERIALS.map(m => ({ ...m, mi: props[m.col] || 0 })).filter(m => m.mi > 0);
+  const matTotal = matData.reduce((s, m) => s + m.mi, 0);
+  const maxMatMiles = matData.length > 0 ? Math.max(...matData.map(m => m.mi)) : 0;
+  let matRows = "";
+  if (matData.length > 0) {
+    matRows = matData.map(m => {
+      const pct = (m.mi / matTotal) * 100;
+      const barW = maxMatMiles > 0 ? Math.round((m.mi / maxMatMiles) * 100) : 0;
+      return `<div class="hist-row">
+        <div class="hist-label">${m.label}</div>
+        <div class="hist-bar-wrap"><div class="hist-bar" style="width:${barW}%;background:${m.color}"></div></div>
+        <div class="hist-pct">${pct.toFixed(1)}%</div>
+      </div>`;
+    }).join("");
+  }
+
+  const phmsaName = props.phmsa_OPERATOR_NAME;
+  const nameDisplay = props.NAME || "Unknown";
+  const phmsaLabel = (phmsaName && phmsaName !== nameDisplay)
+    ? `<div class="phmsa-name">PHMSA: ${phmsaName}</div>` : "";
+  const matchBadge = props.match_type
+    ? `<span style="font-size:10px;color:#999;margin-left:4px">(${props.match_type})</span>` : "";
+  const pinnedNote = pinnedProps === props
+    ? `<div style="font-size:10px;color:#888;margin-top:2px">📌 Pinned — click elsewhere to unpin</div>` : "";
+
+  infoPanel.innerHTML = `
+    <div class="op-name">${nameDisplay}${matchBadge}</div>
+    ${phmsaLabel}
+    ${pinnedNote}
+    <div class="stat-row">${props.LOCATION || props.STATE || "—"} &middot; ${props.TYPE || "—"}</div>
+    <div class="meta">${fmt(totalMiles)} total miles of main</div>
+    <div style="margin-top:8px">
+      <div class="age-big">${age !== null ? age.toFixed(1) : "N/A"} yrs</div>
+      <div class="age-label">weighted average pipe age</div>
+    </div>
+    ${decadeTotalMiles > 0 ? `<div id="histogram-wrap">
+      <div class="hist-title">Miles by installation decade</div>
+      ${histRows}
+    </div>` : '<div class="meta" style="margin-top:6px">No decade breakdown available.</div>'}
+    ${matData.length > 0 ? `<div id="material-wrap" style="margin-top:10px">
+      <div class="hist-title">Miles by pipe material</div>
+      ${matRows}
+    </div>` : ""}
+  `;
+}
+
+let geojsonLayer;
+
+function highlightFeature(e) {
+  const layer = e.target;
+  layer.setStyle({ weight: 2, color: "#333", fillOpacity: 0.9 });
+  if (!pinnedProps) updateInfo(layer.feature.properties);
+}
+
+function resetHighlight(e) {
+  geojsonLayer.resetStyle(e.target);
+  if (!pinnedProps) updateInfo(null);
+}
+
+function onFeatureClick(e) {
+  const props = e.target.feature.properties;
+  if (pinnedProps === props) {
+    pinnedProps = null;
+    updateInfo(null);
+  } else {
+    pinnedProps = props;
+    updateInfo(props);
+  }
+  L.DomEvent.stopPropagation(e);
+}
+
+fetch("http://localhost:8000/resources/energymap/data/processed/gas_territories_phmsa_2024.geojson")
+  .then(r => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  })
+  .then(data => {
+    document.getElementById("loading").style.display = "none";
+
+    // Aggregate: for each (NAME, LOCATION) group with multiple PHMSA matches,
+    // sum all decade-miles and total miles across all matched utilities.
+    // Skip phmsa_only features (no geometry).
+    const groupByKey = new Map();
+    for (const feat of data.features) {
+      if (!feat.geometry) continue;
+      const key = (feat.properties.NAME || "") + "||" + (feat.properties.LOCATION || "");
+      if (!groupByKey.has(key)) {
+        // Clone the first feature as the base (geometry + non-PHMSA props)
+        const base = JSON.parse(JSON.stringify(feat));
+        base.properties._phmsaNames = [];
+        base.properties._matchTypes = new Set();
+        // Zero out numeric PHMSA fields so we can accumulate
+        base.properties.phmsa_MMILES_TOTAL = 0;
+        for (const d of DECADES) base.properties[d.col] = 0;
+        for (const m of MATERIALS) base.properties[m.col] = 0;
+        groupByKey.set(key, base);
+      }
+      const agg = groupByKey.get(key);
+      agg.properties.phmsa_MMILES_TOTAL += feat.properties.phmsa_MMILES_TOTAL || 0;
+      for (const d of DECADES) agg.properties[d.col] += feat.properties[d.col] || 0;
+      for (const m of MATERIALS) agg.properties[m.col] += feat.properties[m.col] || 0;
+      if (feat.properties.phmsa_OPERATOR_NAME) agg.properties._phmsaNames.push(feat.properties.phmsa_OPERATOR_NAME);
+      if (feat.properties.match_type) agg.properties._matchTypes.add(feat.properties.match_type.split(":")[0]);
+    }
+    // Flatten set → string for display
+    for (const feat of groupByKey.values()) {
+      feat.properties.phmsa_OPERATOR_NAME = feat.properties._phmsaNames.join(", ") || null;
+      feat.properties.match_type = Array.from(feat.properties._matchTypes).join("+");
+    }
+
+    // Sort largest features first so smaller ones are drawn on top and are clickable.
+    function bboxArea(feat) {
+      if (!feat.geometry) return 0;
+      const coords = feat.geometry.type === "Polygon"
+        ? feat.geometry.coordinates.flat()
+        : feat.geometry.coordinates.flat(2);
+      if (!coords.length) return 0;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [x, y] of coords) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      return (maxX - minX) * (maxY - minY);
+    }
+    const sortedFeatures = Array.from(groupByKey.values()).sort((a, b) => bboxArea(b) - bboxArea(a));
+    const filtered = { type: "FeatureCollection", features: sortedFeatures };
+
+    map.on("click", () => { pinnedProps = null; updateInfo(null); });
+
+    geojsonLayer = L.geoJSON(filtered, {
+      style: styleFeature,
+      onEachFeature: function(feature, layer) {
+        layer.on({ mouseover: highlightFeature, mouseout: resetHighlight, click: onFeatureClick });
+      }
+    }).addTo(map);
+  })
+  .catch(err => {
+    document.getElementById("loading").textContent =
+      "Error loading data: " + err.message +
+      ". Make sure serve.py is running (python3 serve.py in the energymap folder).";
+  });
+</script>
+</body>
+</html>
