@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EIA / PHMSA Natural Gas Utility Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
+
+    #sidebar {
+      position: absolute; top: 0; left: 0; width: 300px; height: 100%;
+      background: #fff; overflow-y: auto; z-index: 1000;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.18);
+      display: flex; flex-direction: column;
+    }
+    #map { position: absolute; top: 0; left: 300px; right: 0; bottom: 0; }
+
+    #loading {
+      position: absolute; top: 50%; left: calc(150px + 50%);
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.96); padding: 22px 32px;
+      border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      font-size: 15px; font-weight: 500; z-index: 2000; text-align: center;
+    }
+    #loading small { display: block; font-size: 11px; color: #888; margin-top: 4px; }
+
+    /* ── Sidebar sections ────────────────────────────────── */
+    .sidebar-header {
+      padding: 14px 16px 10px; background: #1a3a5c; color: white; flex-shrink: 0;
+    }
+    .sidebar-header h2 { margin: 0 0 3px; font-size: 15px; letter-spacing: 0.2px; }
+    .sidebar-header p  { margin: 0; font-size: 10px; opacity: 0.75; }
+
+    .color-section { padding: 10px 16px; border-bottom: 1px solid #eee; flex-shrink: 0; }
+    .color-section label {
+      display: block; font-weight: 700; font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.6px; color: #666; margin-bottom: 5px;
+    }
+    .color-section select {
+      width: 100%; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;
+      font-size: 12px; background: white; cursor: pointer;
+    }
+
+    /* ── Year slider ──────────────────────────────────────── */
+    .year-section { padding: 9px 16px 10px; border-bottom: 1px solid #eee; flex-shrink: 0; }
+    .year-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .year-header label {
+      font-weight: 700; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #666;
+    }
+    #yearDisplay { font-size: 15px; font-weight: 700; color: #1a3a5c; }
+    #yearSlider {
+      width: 100%; margin: 2px 0 3px; accent-color: #1a3a5c;
+      cursor: pointer;
+    }
+    #yearSlider:disabled { opacity: 0.4; cursor: not-allowed; }
+    .year-ticks { display: flex; justify-content: space-between; font-size: 9px; color: #bbb; margin-bottom: 4px; }
+    .year-avail { font-size: 10px; color: #888; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .avail-item { display: flex; align-items: center; gap: 4px; }
+    .avail-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .avail-dot.yes { background: #43A047; }
+    .avail-dot.no  { background: #ccc; }
+
+    /* ── Legend ───────────────────────────────────────────── */
+    #legend { padding: 8px 16px 10px; border-bottom: 1px solid #eee; flex-shrink: 0; }
+    .legend-title { font-size: 10px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .legend-gradient { height: 10px; border-radius: 5px; margin-bottom: 3px; }
+    .legend-labels { display: flex; justify-content: space-between; font-size: 10px; color: #777; }
+    .legend-na { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 10px; color: #888; }
+    .legend-na-swatch { width: 12px; height: 12px; border-radius: 2px; background: #e0e0e0; border: 1px solid #bbb; flex-shrink: 0; }
+
+    /* ── Info panel ───────────────────────────────────────── */
+    #info-panel { flex: 1; padding: 12px 16px; overflow-y: auto; min-height: 0; }
+    .info-hint { color: #aaa; font-size: 11px; font-style: italic; margin: 0; line-height: 1.5; }
+
+    .info-name { font-size: 13px; font-weight: 700; margin: 0 0 3px; line-height: 1.3; }
+    .info-sub  { font-size: 11px; color: #666; margin: 0 0 7px; }
+    .info-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 9px; }
+    .badge {
+      font-size: 9px; padding: 2px 6px; border-radius: 9px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .badge-full    { background: #e3f2fd; color: #1565c0; }
+    .badge-phmsa   { background: #f3e5f5; color: #6a1b9a; }
+    .badge-geo     { background: #e8f5e9; color: #2e7d32; }
+    .badge-nomatch { background: #f5f5f5; color: #757575; }
+
+    /* ── Info sections ────────────────────────────────────── */
+    .info-section { margin-bottom: 11px; }
+    .info-section-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #1a3a5c;
+      border-bottom: 2px solid #1a3a5c; padding-bottom: 3px; margin-bottom: 7px;
+    }
+
+    .stat-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+    .stat-label { color: #666; font-size: 11px; flex: 1; }
+    .stat-val   { font-weight: 600; font-size: 11px; text-align: right; }
+
+    /* ── Decade histogram ─────────────────────────────────── */
+    .decade-row { display: flex; align-items: center; margin-bottom: 3px; gap: 4px; }
+    .decade-lbl { width: 55px; font-size: 10px; color: #555; flex-shrink: 0; }
+    .bar-wrap   { flex: 1; background: #f0f0f0; border-radius: 2px; height: 9px; overflow: hidden; }
+    .bar-inner  { height: 9px; border-radius: 2px; transition: width 0.2s; }
+    .bar-val    { width: 46px; font-size: 10px; color: #666; text-align: right; flex-shrink: 0; }
+
+    /* ── Material bar chart ───────────────────────────────── */
+    .mat-row { display: flex; align-items: center; margin-bottom: 3px; gap: 4px; }
+    .mat-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .mat-lbl { flex: 1; font-size: 10px; color: #555; }
+    .mat-bar-wrap { width: 60px; background: #f0f0f0; border-radius: 2px; height: 7px; overflow: hidden; flex-shrink: 0; }
+    .mat-bar-inner { height: 7px; border-radius: 2px; }
+    .mat-val { width: 42px; font-size: 10px; color: #666; text-align: right; flex-shrink: 0; }
+
+    /* ── Sales table ─────────────────────────────────────── */
+    .sales-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .sales-table th {
+      font-size: 9px; text-transform: uppercase; color: #999; font-weight: 700;
+      padding: 2px 4px; text-align: right; border-bottom: 1px solid #e0e0e0;
+    }
+    .sales-table th:first-child { text-align: left; }
+    .sales-table td { padding: 3px 4px; border-bottom: 1px solid #f5f5f5; text-align: right; }
+    .sales-table td:first-child { text-align: left; font-weight: 500; }
+    .sales-table tr.total-row td { font-weight: 700; background: #f8f8f8; border-top: 1px solid #e0e0e0; border-bottom: none; }
+
+    .pinned-note { font-size: 10px; color: #aaa; font-style: italic; margin-top: 8px; }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .sidebar-footer {
+      padding: 7px 16px; font-size: 10px; color: #bbb;
+      border-top: 1px solid #eee; flex-shrink: 0; text-align: center; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="sidebar-header">
+    <h2>Natural Gas Utility Map</h2>
+    <p id="headerSub">EIA Form 176 &bull; PHMSA Annual Report</p>
+  </div>
+
+  <div class="color-section">
+    <label>Color territories by</label>
+    <select id="colorMode">
+      <optgroup label="Infrastructure (PHMSA)">
+        <option value="age" selected>Average Pipe Age</option>
+        <option value="miles">Total Pipeline Miles</option>
+        <option value="pct_plastic">% Plastic Pipe</option>
+        <option value="pct_ci">% Cast Iron Pipe</option>
+        <option value="pct_pre1970">% Pre-1970 Pipe</option>
+        <option value="leaks">Known Leaks</option>
+        <option value="unacc">Unaccounted-for Gas (%)</option>
+      </optgroup>
+      <optgroup label="Sales &amp; Customers (EIA)">
+        <option value="res_vol">Residential Sales Volume (MMcf)</option>
+        <option value="res_price">Residential Avg Price ($/Mcf)</option>
+        <option value="res_customers">Residential Customers</option>
+        <option value="com_price">Commercial Avg Price ($/Mcf)</option>
+        <option value="total_sales_vol">Total Sales Volume (MMcf)</option>
+        <option value="total_customers">Total Customers (Res + Com)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div class="year-section">
+    <div class="year-header">
+      <label>Year</label>
+      <span id="yearDisplay">2024</span>
+    </div>
+    <input type="range" id="yearSlider" min="1997" max="2024" value="2024" disabled>
+    <div class="year-ticks">
+      <span>1997</span><span>2004</span><span>2011</span><span>2018</span><span>2024</span>
+    </div>
+    <div class="year-avail" id="yearAvail">
+      <span style="color:#aaa;font-style:italic">Loading historical data…</span>
+    </div>
+  </div>
+
+  <div id="legend"></div>
+  <div id="info-panel">
+    <p class="info-hint">Hover over a utility territory to see details.<br>Click to pin the panel. Click again to unpin.</p>
+  </div>
+
+  <div class="sidebar-footer" id="footerSub">
+    Sources: EIA Form 176 &bull; PHMSA Annual Report
+  </div>
+</div>
+
+<div id="map"></div>
+<div id="loading">Loading data&hellip; <small>GeoJSON + timeseries (~150 MB total)</small></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── Constants ──────────────────────────────────────────────────────────────────
+
+const NOW_YEAR = 2025;
+
+// Identifier-only fields pulled from GeoJSON that don't vary by year
+const STATIC_KEYS = [
+  "geo_idx", "match_score", "match_pass", "match_type", "feature_type",
+  "ID", "Name", "EIA_state",
+  "phmsa_OPERATOR_ID", "phmsa_OPERATOR_NAME", "phmsa_STOP",
+  "geo_NAME", "STATE", "TYPE", "geo_LOCATION", "geo_phmsa_STOP",
+];
+
+const DECADES = [
+  { key: "phmsa_MMILES_BY_DCD_PRE1940",     label: "Pre-1940", midYear: 1935 },
+  { key: "phmsa_MMILES_BY_DCD_1940_TO_1949",label: "1940s",    midYear: 1945 },
+  { key: "phmsa_MMILES_BY_DCD_1950_TO_1959",label: "1950s",    midYear: 1955 },
+  { key: "phmsa_MMILES_BY_DCD_1960_TO_1969",label: "1960s",    midYear: 1965 },
+  { key: "phmsa_MMILES_BY_DCD_1970_TO_1979",label: "1970s",    midYear: 1975 },
+  { key: "phmsa_MMILES_BY_DCD_1980_TO_1989",label: "1980s",    midYear: 1985 },
+  { key: "phmsa_MMILES_BY_DCD_1990_TO_1999",label: "1990s",    midYear: 1995 },
+  { key: "phmsa_MMILES_BY_DCD_2000_TO_2009",label: "2000s",    midYear: 2005 },
+  { key: "phmsa_MMILES_BY_DCD_2010_TO_2019",label: "2010s",    midYear: 2015 },
+  { key: "phmsa_MMILES_BY_DCD_2020_TO_2029",label: "2020s",    midYear: 2025 },
+];
+
+const MATERIALS = [
+  { key: "phmsa_MMILES_PLASTIC",           label: "Plastic",             color: "#1E88E5" },
+  { key: "phmsa_MMILES_STEEL_CP_COATED",   label: "Steel (CP, coated)",  color: "#43A047" },
+  { key: "phmsa_MMILES_STEEL_CP_BARE",     label: "Steel (CP, bare)",    color: "#8BC34A" },
+  { key: "phmsa_MMILES_STEEL_UNP_COATED",  label: "Steel (unp, coated)", color: "#FDD835" },
+  { key: "phmsa_MMILES_STEEL_UNP_BARE",    label: "Steel (unp, bare)",   color: "#E53935" },
+  { key: "phmsa_MMILES_CI",               label: "Cast Iron",            color: "#8D1A1A" },
+  { key: "phmsa_MMILES_CI_WR_TOTAL",      label: "Cast Iron (wrapped)",  color: "#C62828" },
+  { key: "phmsa_MMILES_DI",              label: "Ductile Iron",          color: "#7B1FA2" },
+  { key: "phmsa_MMILES_CU",              label: "Copper",                color: "#FF8F00" },
+  { key: "phmsa_MMILES_OTHER",           label: "Other",                 color: "#90A4AE" },
+];
+
+const SALES_SECTORS = [
+  { label: "Residential",    vl: "Residential Sales [VL]",    cs: "Residential Sales [CS]",    ct: "Residential Sales [CT]" },
+  { label: "Commercial",     vl: "Commercial Sales [VL]",     cs: "Commercial Sales [CS]",     ct: "Commercial Sales [CT]" },
+  { label: "Industrial",     vl: "Industrial Sales [VL]",     cs: "Industrial Sales [CS]",     ct: "Industrial Sales [CT]" },
+  { label: "Electric Power", vl: "Electric Power Sales [VL]", cs: "Electric Power Sales [CS]", ct: "Electric Power Sales [CT]" },
+  { label: "Vehicle Fuel",   vl: "Vehicle Fuel Sales [VL]",   cs: "Vehicle Fuel Sales [CS]",   ct: "Vehicle Fuel Sales [CT]" },
+  { label: "Other",          vl: "Other Sales [VL]",          cs: "Other Sales [CS]",          ct: "Other Sales [CT]" },
+];
+
+// ── Color utilities ────────────────────────────────────────────────────────────
+
+function lerpRgb(a, b, t) {
+  t = Math.max(0, Math.min(1, t));
+  return [
+    Math.round(a[0] + t * (b[0] - a[0])),
+    Math.round(a[1] + t * (b[1] - a[1])),
+    Math.round(a[2] + t * (b[2] - a[2])),
+  ];
+}
+function rgbStr([r, g, b]) { return `rgb(${r},${g},${b})`; }
+
+function multiStop(stops, t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i].at) {
+      const s = (t - stops[i-1].at) / (stops[i].at - stops[i-1].at);
+      return rgbStr(lerpRgb(stops[i-1].rgb, stops[i].rgb, s));
+    }
+  }
+  return rgbStr(stops[stops.length - 1].rgb);
+}
+
+const SCALES = {
+  age:      t => multiStop([
+    { at: 0,    rgb: [68,  130, 204] },
+    { at: 0.5,  rgb: [255, 230,  50] },
+    { at: 1,    rgb: [180,   0,   0] },
+  ], t),
+  blue:     t => multiStop([{ at:0, rgb:[232,244,255] }, { at:1, rgb:[13,71,161] }], t),
+  green:    t => multiStop([{ at:0, rgb:[240,255,240] }, { at:1, rgb:[27,94,32]  }], t),
+  red:      t => multiStop([{ at:0, rgb:[255,245,245] }, { at:1, rgb:[160,0,0]   }], t),
+  orange:   t => multiStop([{ at:0, rgb:[255,248,230] }, { at:1, rgb:[230,81,0]  }], t),
+  purple:   t => multiStop([{ at:0, rgb:[248,244,255] }, { at:1, rgb:[74,20,140] }], t),
+  teal:     t => multiStop([{ at:0, rgb:[232,248,250] }, { at:1, rgb:[0,96,100]  }], t),
+  pricemap: t => multiStop([
+    { at: 0,   rgb: [27,  94, 32]  },
+    { at: 0.5, rgb: [255, 230, 50] },
+    { at: 1,   rgb: [180,  0,  0]  },
+  ], t),
+};
+
+// ── Color modes ────────────────────────────────────────────────────────────────
+
+const MODES = {
+  age:            { label: "Avg. Pipe Age",                 unit: "yrs",    scale: "age",      fixed: [0,  80]  },
+  miles:          { label: "Total Pipeline Miles",          unit: "mi",     scale: "blue",     fixed: null       },
+  pct_plastic:    { label: "% Plastic Pipe",               unit: "%",      scale: "green",    fixed: [0, 100]   },
+  pct_ci:         { label: "% Cast Iron Pipe",             unit: "%",      scale: "red",      fixed: [0,  50]   },
+  pct_pre1970:    { label: "% Pre-1970 Pipe",              unit: "%",      scale: "orange",   fixed: [0, 100]   },
+  leaks:          { label: "Known Leaks",                  unit: "",       scale: "red",      fixed: null       },
+  unacc:          { label: "Unaccounted-for Gas",          unit: "%",      scale: "red",      fixed: null       },
+  res_vol:        { label: "Residential Sales Volume",     unit: "MMcf",   scale: "blue",     fixed: null       },
+  res_price:      { label: "Residential Avg Price",        unit: "$/Mcf",  scale: "pricemap", fixed: null       },
+  res_customers:  { label: "Residential Customers",        unit: "",       scale: "purple",   fixed: null       },
+  com_price:      { label: "Commercial Avg Price",         unit: "$/Mcf",  scale: "pricemap", fixed: null       },
+  total_sales_vol:{ label: "Total Sales Volume",           unit: "MMcf",   scale: "teal",     fixed: null       },
+  total_customers:{ label: "Total Customers (Res+Com)",    unit: "",       scale: "purple",   fixed: null       },
+};
+
+const DOMAINS = {};
+
+function fmtVal(v, modeKey) {
+  if (v == null || !isFinite(v)) return "—";
+  const unit = MODES[modeKey] ? MODES[modeKey].unit : "";
+  const n = fmtNum(v);
+  if (unit === "$/Mcf") return `$${v.toFixed(2)}/Mcf`;
+  if (unit === "%")     return `${v.toFixed(1)}%`;
+  if (unit === "yrs")   return `${v.toFixed(0)} yrs`;
+  if (unit === "MMcf")  return `${n} MMcf`;
+  if (unit === "mi")    return `${n} mi`;
+  return n;
+}
+
+function fmtNum(v) {
+  if (v == null) return "—";
+  if (v >= 1e6)  return (v/1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+  if (v >= 1e3)  return (v/1e3).toFixed(1).replace(/\.?0+$/, "") + "K";
+  return v.toLocaleString(undefined, { maximumFractionDigits: 1 });
+}
+
+// ── Timeseries state ──────────────────────────────────────────────────────────
+
+let phmsaTimeseries = null;
+let eiaTimeseries   = null;
+let timeseriesReady = false;
+let selectedYear    = "2024";
+
+// Fields that don't change across years — pulled from GeoJSON properties
+function buildStaticProps(p) {
+  const out = {};
+  for (const k of STATIC_KEYS) {
+    if (p[k] !== undefined) out[k] = p[k];
+  }
+  return out;
+}
+
+// Merge static GeoJSON identifiers with timeseries data for selectedYear.
+// Returns feat.properties unchanged if timeseries not yet loaded.
+function getEffectiveProps(feat) {
+  if (!timeseriesReady) return feat.properties;
+
+  const p     = feat.properties;
+  const opId  = p.phmsa_OPERATOR_ID;
+  const stop  = p.phmsa_STOP;
+  const eiaId = p.ID;
+
+  const phmsaKey  = (opId != null && stop) ? `${opId}_${stop}` : null;
+  const phmsaData = phmsaKey && phmsaTimeseries
+    ? (phmsaTimeseries[phmsaKey]?.data?.[selectedYear] ?? null) : null;
+  const eiaData = eiaId && eiaTimeseries
+    ? (eiaTimeseries[eiaId]?.data?.[selectedYear] ?? null) : null;
+
+  // Start from identifier-only fields (no stale metric data from GeoJSON)
+  const merged = buildStaticProps(p);
+
+  // Add PHMSA metrics (phmsa_ prefix)
+  if (phmsaData) {
+    for (const [k, v] of Object.entries(phmsaData)) {
+      merged["phmsa_" + k] = v;
+    }
+  }
+
+  // Add EIA metrics (column names already match GeoJSON)
+  if (eiaData) {
+    for (const [k, v] of Object.entries(eiaData)) {
+      merged[k] = v;
+    }
+  }
+
+  return merged;
+}
+
+// ── Value extractors ──────────────────────────────────────────────────────────
+
+function avgAge(p) {
+  let totalMi = 0, wsum = 0;
+  for (const d of DECADES) {
+    const m = p[d.key] || 0;
+    if (m > 0) { totalMi += m; wsum += m * (NOW_YEAR - d.midYear); }
+  }
+  return totalMi > 0 ? wsum / totalMi : null;
+}
+
+function getValue(p, mode) {
+  const total = p.phmsa_MMILES_TOTAL || 0;
+  const dcdTotal = p.phmsa_MMILES_BY_DCD_TOTAL || 0;
+  switch (mode) {
+    case "age":      return avgAge(p);
+    case "miles":    return total || null;
+    case "pct_plastic":
+      return total > 0 && p.phmsa_MMILES_PLASTIC != null ? p.phmsa_MMILES_PLASTIC / total * 100 : null;
+    case "pct_ci": {
+      const ci = (p.phmsa_MMILES_CI || 0) + (p.phmsa_MMILES_CI_WR_TOTAL || 0);
+      return total > 0 ? ci / total * 100 : null;
+    }
+    case "pct_pre1970": {
+      const pre = (p.phmsa_MMILES_BY_DCD_PRE1940 || 0) + (p.phmsa_MMILES_BY_DCD_1940_TO_1949 || 0)
+                + (p.phmsa_MMILES_BY_DCD_1950_TO_1959 || 0) + (p.phmsa_MMILES_BY_DCD_1960_TO_1969 || 0);
+      return dcdTotal > 0 ? pre / dcdTotal * 100 : null;
+    }
+    case "leaks":    return p.phmsa_KNOWN_LEAKS != null ? p.phmsa_KNOWN_LEAKS : null;
+    case "unacc":    return p.phmsa_PERCENT_UNACC_GAS != null ? p.phmsa_PERCENT_UNACC_GAS : null;
+    case "res_vol":  return p["Residential Sales [VL]"] || null;
+    case "res_price": {
+      const cs = p["Residential Sales [CS]"], vl = p["Residential Sales [VL]"];
+      return cs && vl && vl > 0 ? cs / vl : null;
+    }
+    case "res_customers": return p["Residential Sales [CT]"] || null;
+    case "com_price": {
+      const cs = p["Commercial Sales [CS]"], vl = p["Commercial Sales [VL]"];
+      return cs && vl && vl > 0 ? cs / vl : null;
+    }
+    case "total_sales_vol": {
+      let tot = 0;
+      for (const s of SALES_SECTORS) tot += p[s.vl] || 0;
+      return tot > 0 ? tot : null;
+    }
+    case "total_customers": {
+      const r = p["Residential Sales [CT]"] || 0, c = p["Commercial Sales [CT]"] || 0;
+      return (r + c) > 0 ? r + c : null;
+    }
+  }
+  return null;
+}
+
+function computeDomains(features) {
+  const vals = {};
+  for (const k of Object.keys(MODES)) vals[k] = [];
+  for (const feat of features) {
+    const p = getEffectiveProps(feat);
+    for (const k of Object.keys(MODES)) {
+      const v = getValue(p, k);
+      if (v != null && isFinite(v)) vals[k].push(v);
+    }
+  }
+  for (const k of Object.keys(MODES)) {
+    const m = MODES[k];
+    if (m.fixed) { DOMAINS[k] = m.fixed; continue; }
+    const arr = vals[k].sort((a, b) => a - b);
+    if (!arr.length) { DOMAINS[k] = [0, 1]; continue; }
+    const lo = arr[Math.floor(arr.length * 0.02)];
+    const hi = arr[Math.floor(arr.length * 0.95)];
+    DOMAINS[k] = [lo, hi > lo ? hi : lo + 1];
+  }
+}
+
+function modeColor(value, mode) {
+  if (value == null || !isFinite(value)) return null;
+  const [lo, hi] = DOMAINS[mode] || [0, 1];
+  const t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0;
+  return SCALES[MODES[mode].scale](t);
+}
+
+// ── Map setup ─────────────────────────────────────────────────────────────────
+
+const map = L.map("map", { preferCanvas: false }).setView([39, -96], 4);
+
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+  attribution: "© OpenStreetMap contributors © CARTO", maxZoom: 18,
+}).addTo(map);
+
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
+  attribution: "", maxZoom: 18, pane: "shadowPane",
+}).addTo(map);
+
+// ── Layer state ───────────────────────────────────────────────────────────────
+
+let geojsonLayer = null;
+let pinnedFeat   = null;
+let currentMode  = "age";
+let allFeatures  = null;
+
+function bboxArea(feat) {
+  try {
+    const coords = [];
+    (function collect(c) {
+      if (typeof c[0] === "number") { coords.push(c); return; }
+      c.forEach(collect);
+    })(feat.geometry.coordinates);
+    if (!coords.length) return 0;
+    const lons = coords.map(c => c[0]), lats = coords.map(c => c[1]);
+    return (Math.max(...lons) - Math.min(...lons)) * (Math.max(...lats) - Math.min(...lats));
+  } catch { return 0; }
+}
+
+function styleFeature(feat) {
+  const p  = getEffectiveProps(feat);
+  const ft = p.feature_type || "geo_nomatch";
+  const v  = getValue(p, currentMode);
+  const fill = modeColor(v, currentMode);
+
+  return {
+    fillColor:   fill || "#e0e0e0",
+    fillOpacity: fill ? 0.72 : 0.28,
+    color:       ft === "geo_nomatch" ? "#bbb" : "#555",
+    weight:      ft === "geo_nomatch" ? 0.5 : 1,
+    dashArray:   (ft === "geo_nomatch" || ft === "phmsa_only") ? "4,3" : null,
+  };
+}
+
+function highlightStyle() {
+  return { weight: 2.5, color: "#222", fillOpacity: 0.88 };
+}
+
+function onEachFeature(feat, layer) {
+  layer.on({
+    mouseover(e) {
+      if (pinnedFeat) return;
+      e.target.setStyle(highlightStyle());
+      updateInfo(feat, false);
+    },
+    mouseout(e) {
+      if (pinnedFeat) return;
+      geojsonLayer.resetStyle(e.target);
+      updateInfo(null, false);
+    },
+    click(e) {
+      L.DomEvent.stopPropagation(e);
+      if (pinnedFeat === feat) {
+        pinnedFeat = null;
+        geojsonLayer.resetStyle(e.target);
+        updateInfo(null, false);
+      } else {
+        if (pinnedFeat) geojsonLayer.resetStyle();
+        pinnedFeat = feat;
+        e.target.setStyle(highlightStyle());
+        updateInfo(feat, true);
+      }
+    },
+  });
+}
+
+map.on("click", () => {
+  if (pinnedFeat) {
+    pinnedFeat = null;
+    if (geojsonLayer) geojsonLayer.resetStyle();
+    updateInfo(null, false);
+  }
+});
+
+// ── Apply year ────────────────────────────────────────────────────────────────
+
+function applyYear() {
+  if (!geojsonLayer) return;
+  geojsonLayer.setStyle(styleFeature);
+  if (pinnedFeat) updateInfo(pinnedFeat, true);
+  updateYearAvail();
+  updateHeaderSub();
+}
+
+function updateHeaderSub() {
+  const yr = selectedYear;
+  const hasPhmsa = phmsaTimeseries && parseInt(yr) >= 2004;
+  const hasEia   = eiaTimeseries   && parseInt(yr) >= 1997 && parseInt(yr) <= 2024;
+  const parts = [];
+  if (hasEia)   parts.push(`EIA Form 176 (${yr})`);
+  if (hasPhmsa) parts.push(`PHMSA Annual Report (${yr})`);
+  document.getElementById("headerSub").textContent =
+    parts.length ? parts.join(" · ") : `Year ${yr}`;
+  document.getElementById("footerSub").textContent =
+    "Sources: " + (parts.length ? parts.join(" · ") : "EIA Form 176 · PHMSA Annual Report");
+}
+
+function updateYearAvail() {
+  const yr = parseInt(selectedYear);
+  const hasPhmsa = phmsaTimeseries && yr >= 2004 && yr <= 2025;
+  const hasEia   = eiaTimeseries   && yr >= 1997 && yr <= 2024;
+  document.getElementById("yearAvail").innerHTML = `
+    <span class="avail-item"><span class="avail-dot ${hasPhmsa ? "yes":"no"}"></span>PHMSA ${hasPhmsa ? "(available)":"(n/a before 2004)"}</span>
+    <span class="avail-item"><span class="avail-dot ${hasEia   ? "yes":"no"}"></span>EIA ${hasEia ? "(available)":"(n/a after 2024)"}</span>
+  `;
+}
+
+// ── Data load ─────────────────────────────────────────────────────────────────
+
+const BASE = "http://localhost:8000/analysis/maps/eia_phmsa_timeseries_map";
+
+const geoPromise = fetch(`${BASE}/eia176_phmsa_for_mapping.geojson`)
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+
+const phmsaPromise = fetch(`${BASE}/phmsa_timeseries.json`)
+  .then(r => r.json()).catch(() => null);
+
+const eiaPromise = fetch(`${BASE}/eia_timeseries.json`)
+  .then(r => r.json()).catch(() => null);
+
+geoPromise
+  .then(data => {
+    document.getElementById("loading").style.display = "none";
+
+    allFeatures = data.features;
+    computeDomains(allFeatures);  // domains from GeoJSON data (static reference scale)
+    allFeatures.sort((a, b) => bboxArea(b) - bboxArea(a));
+
+    geojsonLayer = L.geoJSON({ type: "FeatureCollection", features: allFeatures }, {
+      style: styleFeature,
+      onEachFeature,
+    }).addTo(map);
+
+    updateLegend();
+    updateHeaderSub();
+  })
+  .catch(err => {
+    const el = document.getElementById("loading");
+    el.style.background = "#fff0f0";
+    el.innerHTML = `<strong>Error loading data:</strong> ${err.message}<br>
+      <small>Make sure the server is running:<br>
+      <code>cd resources/energymap && python3 serve.py</code></small>`;
+  });
+
+Promise.all([phmsaPromise, eiaPromise]).then(([phmsa, eia]) => {
+  phmsaTimeseries = phmsa;
+  eiaTimeseries   = eia;
+  timeseriesReady = true;
+
+  const slider = document.getElementById("yearSlider");
+  slider.disabled = false;
+
+  applyYear();
+});
+
+// ── Legend ─────────────────────────────────────────────────────────────────────
+
+function updateLegend() {
+  const m = MODES[currentMode];
+  const [lo, hi] = DOMAINS[currentMode] || [0, 1];
+  const scale = SCALES[m.scale];
+
+  const stops = [0, 0.25, 0.5, 0.75, 1]
+    .map(t => `${scale(t)} ${t * 100}%`).join(", ");
+
+  const lbl = [lo, (lo + hi) / 2, hi].map(v => fmtVal(v, currentMode));
+
+  document.getElementById("legend").innerHTML = `
+    <div class="legend-title">${m.label}${m.unit ? " (" + m.unit + ")" : ""}</div>
+    <div class="legend-gradient" style="background: linear-gradient(to right, ${stops})"></div>
+    <div class="legend-labels"><span>${lbl[0]}</span><span>${lbl[1]}</span><span>${lbl[2]}</span></div>
+    <div class="legend-na"><div class="legend-na-swatch"></div> No data / territory only</div>
+  `;
+}
+
+// ── Controls ──────────────────────────────────────────────────────────────────
+
+document.getElementById("colorMode").addEventListener("change", function () {
+  currentMode = this.value;
+  if (geojsonLayer) geojsonLayer.setStyle(styleFeature);
+  updateLegend();
+});
+
+const sliderEl = document.getElementById("yearSlider");
+const yearDisplayEl = document.getElementById("yearDisplay");
+
+// Update label live while dragging; re-style on release
+sliderEl.addEventListener("input", () => {
+  yearDisplayEl.textContent = sliderEl.value;
+});
+sliderEl.addEventListener("change", () => {
+  selectedYear = sliderEl.value;
+  yearDisplayEl.textContent = selectedYear;
+  applyYear();
+});
+
+// ── Info panel ────────────────────────────────────────────────────────────────
+
+function updateInfo(feat, pinned) {
+  const panel = document.getElementById("info-panel");
+  if (!feat) {
+    panel.innerHTML = `<p class="info-hint">Hover over a utility territory to see details.<br>Click to pin the panel.</p>`;
+    return;
+  }
+
+  const p   = getEffectiveProps(feat);
+  const yr  = selectedYear;
+  const ft  = p.feature_type || "geo_nomatch";
+  const badgeCls  = { eia_phmsa_matched:"badge-full", phmsa_only:"badge-phmsa", eia_geo_matched:"badge-geo", geo_nomatch:"badge-nomatch" }[ft] || "badge-nomatch";
+  const badgeTxt  = { eia_phmsa_matched:"EIA + PHMSA", phmsa_only:"PHMSA only", eia_geo_matched:"EIA + Territory", geo_nomatch:"Territory only" }[ft] || ft;
+  const name      = p.Name || p.geo_NAME || p.phmsa_OPERATOR_NAME || "Unknown";
+  const stateLbl  = [p.EIA_state, p.phmsa_STOP, p.geo_LOCATION].filter(Boolean).find(Boolean) || "";
+
+  let html = `
+    <div class="info-name">${escHtml(name)}</div>
+    <div class="info-sub">${escHtml(stateLbl)}${stateLbl ? " &bull; " : ""}${escHtml(ft.replace(/_/g," "))}</div>
+    <div class="info-badges"><span class="badge ${badgeCls}">${badgeTxt}</span></div>
+  `;
+
+  // ── Identifiers
+  html += `<div class="info-section"><div class="info-section-title">Identifiers</div>`;
+  if (p.Name)                 html += statRow("EIA Name",     escHtml(p.Name));
+  if (p.phmsa_OPERATOR_NAME)  html += statRow("PHMSA Name",   escHtml(p.phmsa_OPERATOR_NAME));
+  if (p.geo_NAME && p.geo_NAME !== p.phmsa_OPERATOR_NAME) html += statRow("Territory Name", escHtml(p.geo_NAME));
+  if (p.ID)                   html += statRow("EIA ID",        escHtml(p.ID));
+  if (p.match_type && p.match_type !== "geo_nomatch") html += statRow("Match", escHtml(p.match_type) + (p.match_score ? ` (${p.match_score})` : ""));
+  html += `</div>`;
+
+  // ── Infrastructure (PHMSA)
+  if (p.phmsa_MMILES_TOTAL != null) {
+    const age    = avgAge(p);
+    const total  = p.phmsa_MMILES_TOTAL;
+    const pctPl  = total > 0 && p.phmsa_MMILES_PLASTIC != null ? p.phmsa_MMILES_PLASTIC / total * 100 : null;
+    const ciMi   = (p.phmsa_MMILES_CI || 0) + (p.phmsa_MMILES_CI_WR_TOTAL || 0);
+    const pctCi  = total > 0 ? ciMi / total * 100 : null;
+    const pre70  = (p.phmsa_MMILES_BY_DCD_PRE1940 || 0) + (p.phmsa_MMILES_BY_DCD_1940_TO_1949 || 0)
+                 + (p.phmsa_MMILES_BY_DCD_1950_TO_1959 || 0) + (p.phmsa_MMILES_BY_DCD_1960_TO_1969 || 0);
+    const dcdTot = p.phmsa_MMILES_BY_DCD_TOTAL || 0;
+
+    html += `<div class="info-section"><div class="info-section-title">Infrastructure (PHMSA, ${yr})</div>`;
+    if (age  != null)  html += statRow("Avg. Pipe Age",    `${age.toFixed(0)} yrs`);
+    html += statRow("Total Miles",     fmtNum(total));
+    if (pctPl != null) html += statRow("% Plastic",         `${pctPl.toFixed(1)}%`);
+    if (pctCi != null && pctCi > 0) html += statRow("% Cast Iron", `${pctCi.toFixed(1)}%`);
+    if (dcdTot > 0)    html += statRow("% Pre-1970",        `${(pre70/dcdTot*100).toFixed(1)}%`);
+    if (p.phmsa_KNOWN_LEAKS != null) html += statRow("Known Leaks", fmtNum(p.phmsa_KNOWN_LEAKS));
+    if (p.phmsa_PERCENT_UNACC_GAS != null) html += statRow("Unaccounted-for Gas", `${p.phmsa_PERCENT_UNACC_GAS.toFixed(1)}%`);
+
+    // Decade histogram
+    const dcdVals = DECADES.map(d => p[d.key] || 0);
+    const dcdMax  = Math.max(...dcdVals);
+    if (dcdMax > 0) {
+      html += `<div style="margin-top:7px;margin-bottom:3px;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;letter-spacing:.5px">Miles by Decade Installed</div>`;
+      DECADES.forEach((d, i) => {
+        if (dcdVals[i] === 0) return;
+        const age_  = NOW_YEAR - d.midYear;
+        const hue   = Math.round((1 - Math.min(age_,80)/80) * 220);
+        const barW  = (dcdVals[i] / dcdMax * 100).toFixed(0);
+        html += `<div class="decade-row">
+          <span class="decade-lbl">${d.label}</span>
+          <div class="bar-wrap"><div class="bar-inner" style="width:${barW}%;background:hsl(${hue},75%,42%)"></div></div>
+          <span class="bar-val">${fmtNum(dcdVals[i])}</span>
+        </div>`;
+      });
+    }
+
+    // Material bar chart
+    const matVals = MATERIALS.map(m => p[m.key] || 0);
+    const matMax  = Math.max(...matVals);
+    if (matMax > 0) {
+      html += `<div style="margin-top:7px;margin-bottom:3px;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;letter-spacing:.5px">Miles by Material</div>`;
+      MATERIALS.forEach((m, i) => {
+        if (matVals[i] === 0) return;
+        const barW = (matVals[i] / matMax * 100).toFixed(0);
+        html += `<div class="mat-row">
+          <div class="mat-swatch" style="background:${m.color}"></div>
+          <span class="mat-lbl">${m.label}</span>
+          <div class="mat-bar-wrap"><div class="mat-bar-inner" style="width:${barW}%;background:${m.color}"></div></div>
+          <span class="mat-val">${fmtNum(matVals[i])}</span>
+        </div>`;
+      });
+    }
+    html += `</div>`;
+  }
+
+  // ── Sales (EIA)
+  const hasAnySales = SALES_SECTORS.some(s => p[s.vl] != null || p[s.cs] != null);
+  if (hasAnySales) {
+    html += `<div class="info-section"><div class="info-section-title">Sales (EIA Form 176, ${yr})</div>`;
+    html += `<table class="sales-table"><thead><tr>
+      <th>Sector</th><th>Vol (MMcf)</th><th>Customers</th><th>$/Mcf</th>
+    </tr></thead><tbody>`;
+
+    let tvl = 0, tcs = 0, tct = 0;
+    for (const s of SALES_SECTORS) {
+      const vl = p[s.vl], cs = p[s.cs], ct = p[s.ct];
+      if (!vl && !cs && !ct) continue;
+      const price = vl && cs && vl > 0 ? cs / vl : null;
+      tvl += vl || 0; tcs += cs || 0; tct += ct || 0;
+      html += `<tr>
+        <td>${s.label}</td>
+        <td>${vl != null ? fmtNum(vl) : "—"}</td>
+        <td>${ct != null ? fmtNum(ct) : "—"}</td>
+        <td>${price != null ? "$" + price.toFixed(2) : "—"}</td>
+      </tr>`;
+    }
+    const avgP = tvl > 0 && tcs > 0 ? tcs / tvl : null;
+    html += `<tr class="total-row">
+      <td>Total</td>
+      <td>${tvl > 0 ? fmtNum(tvl) : "—"}</td>
+      <td>${tct > 0 ? fmtNum(tct) : "—"}</td>
+      <td>${avgP != null ? "$" + avgP.toFixed(2) : "—"}</td>
+    </tr>`;
+    html += `</tbody></table>`;
+
+    const supply = p["Total Supply [VL]"], disp = p["Total Disposition [VL]"];
+    const heat   = p["Heat Content of Delivered Gas (BTU/cf) [VL]"];
+    const losses = p["Losses from Leaks [VL]"];
+    if (supply)  html += `<div style="margin-top:6px">` + statRow("Total Supply",      fmtNum(supply) + " MMcf") + `</div>`;
+    if (disp)    html += statRow("Total Disposition", fmtNum(disp) + " MMcf");
+    if (heat)    html += statRow("Heat Content",      fmtNum(heat) + " BTU/cf");
+    if (losses)  html += statRow("Losses (Leaks)",    fmtNum(losses) + " MMcf");
+    html += `</div>`;
+  }
+
+  if (pinned) html += `<p class="pinned-note">Pinned — click territory again or click map to unpin</p>`;
+
+  panel.innerHTML = html;
+}
+
+function statRow(label, val) {
+  return `<div class="stat-row"><span class="stat-label">${label}</span><span class="stat-val">${val}</span></div>`;
+}
+
+function escHtml(s) {
+  if (!s) return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+</script>
+</body>
+</html>

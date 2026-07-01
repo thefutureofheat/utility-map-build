@@ -1,0 +1,43 @@
+# ── Generated data files (too large for git; run builder scripts to regenerate) ──
+
+# Map data outputs — generated files (run builder scripts to regenerate)
+analysis/maps/eia_phmsa_timeseries_map/*.json
+analysis/maps/eia_phmsa_timeseries_map/*.geojson
+analysis/maps/eia_phmsa_timeseries_map/phmsa_all_years.csv
+analysis/maps/merging eia phmsa geojson/*.geojson
+resources/all_ng_data/processed/all_data_176_labeled.csv
+
+# Raw EIA bulk download CSVs (~50–200 MB each)
+resources/all_ng_data/all_data_176.csv
+resources/all_ng_data/all_company_176.csv
+resources/all_ng_data/all_other_176.csv
+resources/all_ng_data/all_data_191.csv
+
+# PHMSA annual Excel files
+resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present/
+resources/Gas Distribution Infrastructure/annual_gas_distribution_2004_2009/
+resources/Gas Distribution Infrastructure/annual_gas_distribution_1970_2003/
+
+# Energymap pipeline data (large GeoJSON and cache files)
+resources/energymap/data/
+
+# Heating Fuel Mapping R cache
+resources/Heating Fuel Mapping/build/cache/
+
+# ── Python environments and cache ─────────────────────────────────────────────
+resources/energymap/venv/
+resources/energymap/_old/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# ── OS / editor junk ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
