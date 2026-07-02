@@ -554,7 +554,7 @@ function applyYear() {
 
 function updateHeaderSub() {
   const yr = selectedYear;
-  const hasPhmsa = phmsaTimeseries && parseInt(yr) >= 2004;
+  const hasPhmsa = phmsaTimeseries && parseInt(yr) >= 1997;
   const hasEia   = eiaTimeseries   && parseInt(yr) >= 1997 && parseInt(yr) <= 2024;
   const parts = [];
   if (hasEia)   parts.push(`EIA Form 176 (${yr})`);
@@ -567,10 +567,10 @@ function updateHeaderSub() {
 
 function updateYearAvail() {
   const yr = parseInt(selectedYear);
-  const hasPhmsa = phmsaTimeseries && yr >= 2004 && yr <= 2025;
+  const hasPhmsa = phmsaTimeseries && yr >= 1997 && yr <= 2025;
   const hasEia   = eiaTimeseries   && yr >= 1997 && yr <= 2024;
   document.getElementById("yearAvail").innerHTML = `
-    <span class="avail-item"><span class="avail-dot ${hasPhmsa ? "yes":"no"}"></span>PHMSA ${hasPhmsa ? "(available)":"(n/a before 2004)"}</span>
+    <span class="avail-item"><span class="avail-dot ${hasPhmsa ? "yes":"no"}"></span>PHMSA ${hasPhmsa ? "(available)":"(n/a)"}</span>
     <span class="avail-item"><span class="avail-dot ${hasEia   ? "yes":"no"}"></span>EIA ${hasEia ? "(available)":"(n/a after 2024)"}</span>
   `;
 }

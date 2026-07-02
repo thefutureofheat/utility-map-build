@@ -24,15 +24,15 @@ Mac:   open Spotlight (Cmd+Space), type "Terminal", press Enter
 Windows: press Win+R, type "cmd", press Enter
 
 
-STEP 2 — Navigate to the energymap folder
-------------------------------------------
+STEP 2 — Navigate to the Kiera folder
+---------------------------------------
 In the terminal, type the following and press Enter:
 
-    cd "path/to/Intern & Fellow Projects/Kiera/resources/energymap"
+    cd "path/to/Intern & Fellow Projects/Kiera"
 
 Replace "path/to/" with the actual path to the shared drive on your machine.
 (On Mac with Google Drive, it is typically something like:
-  /Users/yourname/Library/CloudStorage/GoogleDrive-.../Shared drives/Intern & Fellow Projects/Kiera/resources/energymap
+  /Users/yourname/Library/CloudStorage/GoogleDrive-.../Shared drives/Intern & Fellow Projects/Kiera
 On Windows it may appear as a mapped drive letter, e.g. G:\Shared drives\...)
 
 
@@ -40,10 +40,10 @@ STEP 3 — Start the server
 ---------------------------
 Run:
 
-    python3 serve.py
+    python3 resources/energymap/serve.py
 
 You should see:
-    Serving energymap at http://localhost:8000
+    Serving project root at http://localhost:8000
     Press Ctrl+C to stop.
 
 Leave this terminal window open. The server must stay running while you use
@@ -52,16 +52,12 @@ the map.
 
 STEP 4 — Open the map
 -----------------------
-Open your web browser and go to:
+Open the map file in your browser (File > Open, or drag it into a browser window):
 
-    http://localhost:8000
+    analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
 
-Then navigate to the map file, or open it directly:
-
-    vintage_map_v3.html
-
-Alternatively, open the file from the Kiera folder directly in your browser
-(File > Open) — it will load data from the running server automatically.
+The map will load data from the running server automatically.
+Allow 5–15 seconds for the ~150 MB of data to load on first open.
 
 
 STEP 5 — Stop the server when done
@@ -74,5 +70,5 @@ TROUBLESHOOTING
 - "python3: command not found" — try "python" instead of "python3"
 - Map shows "Error loading data" — make sure the server is still running and
   you opened the correct port (8000)
-- Port already in use — run: python3 serve.py 8080
+- Port already in use — run: python3 resources/energymap/serve.py 8080
   Then access the map at http://localhost:8080

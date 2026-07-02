@@ -1,13 +1,17 @@
 """
 build_phmsa_timeseries.py
 
-Consolidates PHMSA annual gas distribution reports from 2004–2024 into a
+Consolidates PHMSA annual gas distribution reports from 1997–2024 into a
 single long-format CSV with one row per (OPERATOR_ID, STOP, REPORT_YEAR).
 
 Sources
 -------
   annual_gas_distribution_2010_present/  – xlsx, header row 2, long col names
   annual_gas_distribution_2004_2009/     – xlsx, header row 0, short coded names
+  annual_gas_distribution_1970_2003/     – xlsx, header row 0, short coded names
+                                           (same schema as 2004–2009 with minor
+                                           differences: OPID not OPERATOR_ID,
+                                           column name whitespace, leak suffix "1")
 
 Output
 ------
@@ -35,12 +39,14 @@ Confirmed by cross-checking Atlanta Gas Light Co (ID=792, GA):
 """
 
 import os
+import re
 import glob
 import pandas as pd
 
 HERE       = os.path.dirname(os.path.abspath(__file__))
 DIR_2010   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present")
 DIR_2004   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_2004_2009")
+DIR_1970   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_1970_2003")
 OUT_DIR    = HERE
 OUT_FILE   = os.path.join(OUT_DIR, "phmsa_all_years.csv")
 
@@ -64,6 +70,13 @@ DROP_2004 = {
     "OFCITY", "OFCOUNTY", "OFSTATE", "OFSTREET", "OFZIP",
     "HQCITY", "HQCOUNTY", "HQSTATE", "HQSTREET", "HQZIP",
     "DOR", "DOE", "COMMENTS", "PNAME", "PEMAIL", "PFAX", "PPHONE",
+}
+
+DROP_1970 = {
+    "RPTID", "LOG",
+    "STADD", "CITY", "COUNT", "ST", "ZIP",      # office address
+    "HSTAD", "HCITY", "HCNTY", "HST", "HZIP",  # HQ address
+    "COMMENTS", "PNAME", "PHONE", "DOE", "DOC",
 }
 
 # ── Column rename map: 2004–2009 short codes → 2010+ standard names ──────────
@@ -245,7 +258,7 @@ RENAME_2004 = {
     "DINSTS_9": "NUM_SRVS_BY_DCD_2000_TO_2009",
     "DINSTST":  "NUM_SRVS_BY_DCD_TOTAL",
 
-    # ── Leaks by cause ────────────────────────────────────────────────────────
+    # ── Leaks by cause (2004–2009 codes) ─────────────────────────────────────
     "CM":    "TOTAL_LEAKS_COR_MAINS",    "CS":    "TOTAL_LEAKS_COR_SRVS",
     "NFM":   "TOTAL_LEAKS_NF_MAINS",    "NFS":   "TOTAL_LEAKS_NF_SRVS",
     "EXCM":  "TOTAL_LEAKS_EX_MAINS",    "EXCS":  "TOTAL_LEAKS_EX_SRVS",
@@ -257,6 +270,20 @@ RENAME_2004 = {
     "KNLK":  "KNOWN_LEAKS",
     "FEDLK": "FED_LAND_LEAKS_REPAIRED",
     "UNACC": "PERCENT_UNACC_GAS",
+}
+
+# Pre-2004-specific renames applied BEFORE RENAME_2004.
+# Handles: OPID (different ID field name), leak columns with "1" suffix,
+# and the direct-to-final-name mapping for pre-2004 leak categories.
+RENAME_1970_PRE = {
+    "OPID": "OPERATOR_ID",
+    # Leak columns (pre-2004 use cause-based categories with suffix "1")
+    "CM1":   "TOTAL_LEAKS_COR_MAINS",    "CS1":   "TOTAL_LEAKS_COR_SRVS",
+    "TM1":   "TOTAL_LEAKS_TP_MAINS",     "TS1":   "TOTAL_LEAKS_TP_SRVS",
+    "OM1":   "TOTAL_LEAKS_OF_MAINS",     "OS1":   "TOTAL_LEAKS_OF_SRVS",
+    "CDM1":  "TOTAL_LEAKS_CD_MAINS",     "CDS1":  "TOTAL_LEAKS_CD_SRVS",
+    "MDM1":  "TOTAL_LEAKS_MD_MAINS",     "MDS1":  "TOTAL_LEAKS_MD_SRVS",
+    "OTHM1": "TOTAL_LEAKS_OT_MAINS",     "OTHS1": "TOTAL_LEAKS_OT_SRVS",
 }
 
 KEY_COLS = ["OPERATOR_ID", "STOP", "REPORT_YEAR"]
@@ -306,6 +333,25 @@ def load_2004_file(path):
     return df
 
 
+def load_1970_file(path):
+    year = int(os.path.basename(path).split("_")[-1].replace(".xlsx", ""))
+    print(f"  Loading {year}...", end=" ", flush=True)
+    df = pd.read_excel(path)
+    # Strip trailing whitespace from column names (text-format parsing artifact)
+    df.columns = [c.strip() for c in df.columns]
+    # Fix "DIM_1       Integer" → "DIM_1" style artifacts
+    df.columns = [re.sub(r'\s+Integer$', '', c) for c in df.columns]
+    df = df.drop(columns=[c for c in DROP_1970 if c in df.columns], errors="ignore")
+    # Apply pre-2004-specific renames first (OPID, leak columns with "1" suffix)
+    df = df.rename(columns=RENAME_1970_PRE)
+    # Then apply the shared 2004-era rename map (B1M_*, YR, NAME, KNLK, etc.)
+    df = df.rename(columns=RENAME_2004)
+    df = dedup(df)
+    df["REPORT_YEAR"] = year
+    print(f"{len(df)} rows")
+    return df
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -320,6 +366,14 @@ def main():
     files_2004 = sorted(glob.glob(os.path.join(DIR_2004, "annual_gas_distribution_200*.xlsx")))
     for path in files_2004:
         frames.append(load_2004_file(path))
+
+    print("\n── 1997–2003 ─────────────────────────────────────────────────────────")
+    files_1997 = sorted(
+        glob.glob(os.path.join(DIR_1970, "annual_gas_distribution_199[7-9].xlsx")) +
+        glob.glob(os.path.join(DIR_1970, "annual_gas_distribution_200[0-3].xlsx"))
+    )
+    for path in files_1997:
+        frames.append(load_1970_file(path))
 
     print("\nCombining all years...")
     combined = pd.concat(frames, ignore_index=True, sort=False)
