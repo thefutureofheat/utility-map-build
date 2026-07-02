@@ -2,6 +2,8 @@
 
 # Map data outputs — generated files (run builder scripts to regenerate)
 analysis/maps/eia_phmsa_timeseries_map/*.json
+!analysis/maps/eia_phmsa_timeseries_map/predecessor_map.json
+analysis/maps/eia_phmsa_timeseries_map/suggested_predecessors.csv
 analysis/maps/eia_phmsa_timeseries_map/*.geojson
 analysis/maps/eia_phmsa_timeseries_map/phmsa_all_years.csv
 analysis/maps/merging eia phmsa geojson/*.geojson

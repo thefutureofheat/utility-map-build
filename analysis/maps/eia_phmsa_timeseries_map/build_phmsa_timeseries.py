@@ -288,8 +288,46 @@ RENAME_1970_PRE = {
 
 KEY_COLS = ["OPERATOR_ID", "STOP", "REPORT_YEAR"]
 
+_STATE_RE = re.compile(r'\b[A-Z]{2}\b')
+
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+
+def expand_multistate_stops(df):
+    """
+    When a company files one combined report covering multiple states (e.g.
+    STOP = 'TX LA MS' or 'PA & WV'), duplicate the row for each constituent
+    state and mark COMBINED_REPORT=1.  Where a single-state filing already
+    exists for that (OPERATOR_ID, STOP, YEAR) key, the single-state row wins.
+    """
+    single_mask = df["STOP"].apply(
+        lambda s: isinstance(s, str) and len(_STATE_RE.findall(s)) <= 1
+    )
+    single = df[single_mask].copy()
+    single["COMBINED_REPORT"] = 0
+
+    multi = df[~single_mask]
+    if multi.empty:
+        df["COMBINED_REPORT"] = 0
+        return df
+
+    expanded_rows = []
+    for _, row in multi.iterrows():
+        states = _STATE_RE.findall(str(row["STOP"]))
+        for state in states:
+            r = row.copy()
+            r["STOP"] = state
+            r["COMBINED_REPORT"] = 1
+            expanded_rows.append(r)
+
+    result = pd.concat([single, pd.DataFrame(expanded_rows)], ignore_index=True)
+
+    # If both a single-state and an expanded combined row exist for the same key,
+    # keep the single-state one (sort False/0 before True/1 → first() picks it)
+    result = result.sort_values("COMBINED_REPORT")
+    result = result.groupby(KEY_COLS, as_index=False).first()
+    return result
+
 
 def dedup(df):
     """Keep latest supplemental per (OPERATOR_ID, STOP, REPORT_YEAR).
@@ -341,6 +379,14 @@ def load_1970_file(path):
     df.columns = [c.strip() for c in df.columns]
     # Fix "DIM_1       Integer" → "DIM_1" style artifacts
     df.columns = [re.sub(r'\s+Integer$', '', c) for c in df.columns]
+    # Strip trailing whitespace from string values (fixed-width format artifact).
+    # Guard: only strip columns whose non-null values are actually strings —
+    # some numeric columns (e.g. UNACC) are read as object dtype due to mixed
+    # types, and .str.strip() would silently convert their floats to NaN.
+    for col in df.select_dtypes(include="object").columns:
+        sample = df[col].dropna()
+        if len(sample) > 0 and sample.apply(lambda x: isinstance(x, str)).all():
+            df[col] = df[col].str.strip()
     df = df.drop(columns=[c for c in DROP_1970 if c in df.columns], errors="ignore")
     # Apply pre-2004-specific renames first (OPID, leak columns with "1" suffix)
     df = df.rename(columns=RENAME_1970_PRE)
@@ -377,6 +423,11 @@ def main():
 
     print("\nCombining all years...")
     combined = pd.concat(frames, ignore_index=True, sort=False)
+
+    print("Expanding multi-state combined filings...")
+    combined = expand_multistate_stops(combined)
+    n_combined = int(combined["COMBINED_REPORT"].sum())
+    print(f"  {n_combined} rows expanded from combined multi-state filings")
 
     # Coerce OPERATOR_ID and REPORT_YEAR to int
     combined["OPERATOR_ID"] = pd.to_numeric(combined["OPERATOR_ID"], errors="coerce").astype("Int64")

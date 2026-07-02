@@ -31,7 +31,8 @@ Floats are rounded to 3 decimal places.
 import os, json, math
 import pandas as pd
 
-HERE     = os.path.dirname(os.path.abspath(__file__))
+HERE           = os.path.dirname(os.path.abspath(__file__))
+PREDECESSOR_MAP = os.path.join(HERE, "predecessor_map.json")
 SRC      = os.path.join(HERE, "../../../resources/all_ng_data/processed/all_data_176_labeled.csv")
 OUT_DIR  = HERE
 OUT_FILE = os.path.join(OUT_DIR, "eia_timeseries.json")
@@ -121,6 +122,35 @@ def main():
         out[str(eid)] = {"name": name, "state": state, "data": year_data}
 
     print(f"  Utility entries: {len(out):,}")
+
+    # ── Predecessor backfill ───────────────────────────────────────────────────
+    if os.path.exists(PREDECESSOR_MAP):
+        with open(PREDECESSOR_MAP) as f:
+            pred_map = json.load(f)
+        print(f"\nApplying predecessor map ({PREDECESSOR_MAP}) ...")
+        for successor_id, entry in pred_map.items():
+            if successor_id.startswith("_"):
+                continue
+            if successor_id not in out:
+                print(f"  WARNING: successor {successor_id} not in timeseries — skipping")
+                continue
+            for pred_id in entry.get("predecessors", []):
+                if pred_id not in out:
+                    print(f"  WARNING: predecessor {pred_id} not found — skipping")
+                    continue
+                pred_data = out[pred_id]["data"]
+                successor_data = out[successor_id]["data"]
+                backfilled = []
+                for yr, yr_rec in pred_data.items():
+                    if yr not in successor_data:
+                        successor_data[yr] = yr_rec
+                        backfilled.append(yr)
+                if backfilled:
+                    print(f"  {pred_id} → {successor_id}: backfilled years {sorted(backfilled)}")
+                else:
+                    print(f"  {pred_id} → {successor_id}: no missing years to backfill")
+    else:
+        print(f"\n(No predecessor_map.json found — skipping backfill)")
 
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(OUT_FILE, "w") as f:

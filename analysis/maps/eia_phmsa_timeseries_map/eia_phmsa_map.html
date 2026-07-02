@@ -317,6 +317,8 @@ function fmtVal(v, modeKey) {
 
 function fmtNum(v) {
   if (v == null) return "—";
+  v = Number(v);  // coerce strings that slipped through as JSON string values
+  if (isNaN(v))   return "—";
   if (v >= 1e6)  return (v/1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
   if (v >= 1e3)  return (v/1e3).toFixed(1).replace(/\.?0+$/, "") + "K";
   return v.toLocaleString(undefined, { maximumFractionDigits: 1 });
@@ -366,6 +368,7 @@ function getEffectiveProps(feat) {
 
   // Add EIA metrics (column names already match GeoJSON)
   if (eiaData) {
+    merged._eiaHasData = true;
     for (const [k, v] of Object.entries(eiaData)) {
       merged[k] = v;
     }
@@ -707,14 +710,17 @@ function updateInfo(feat, pinned) {
                  + (p.phmsa_MMILES_BY_DCD_1950_TO_1959 || 0) + (p.phmsa_MMILES_BY_DCD_1960_TO_1969 || 0);
     const dcdTot = p.phmsa_MMILES_BY_DCD_TOTAL || 0;
 
-    html += `<div class="info-section"><div class="info-section-title">Infrastructure (PHMSA, ${yr})</div>`;
+    const combinedNote = p.phmsa_COMBINED_REPORT
+      ? `<span style="font-size:9px;color:#999;font-weight:400;margin-left:4px">(multi-state combined report)</span>`
+      : "";
+    html += `<div class="info-section"><div class="info-section-title">Infrastructure (PHMSA, ${yr})${combinedNote}</div>`;
     if (age  != null)  html += statRow("Avg. Pipe Age",    `${age.toFixed(0)} yrs`);
     html += statRow("Total Miles",     fmtNum(total));
     if (pctPl != null) html += statRow("% Plastic",         `${pctPl.toFixed(1)}%`);
     if (pctCi != null && pctCi > 0) html += statRow("% Cast Iron", `${pctCi.toFixed(1)}%`);
     if (dcdTot > 0)    html += statRow("% Pre-1970",        `${(pre70/dcdTot*100).toFixed(1)}%`);
     if (p.phmsa_KNOWN_LEAKS != null) html += statRow("Known Leaks", fmtNum(p.phmsa_KNOWN_LEAKS));
-    if (p.phmsa_PERCENT_UNACC_GAS != null) html += statRow("Unaccounted-for Gas", `${p.phmsa_PERCENT_UNACC_GAS.toFixed(1)}%`);
+    if (p.phmsa_PERCENT_UNACC_GAS != null) html += statRow("Unaccounted-for Gas", `${Number(p.phmsa_PERCENT_UNACC_GAS).toFixed(1)}%`);
 
     // Decade histogram
     const dcdVals = DECADES.map(d => p[d.key] || 0);
@@ -755,33 +761,38 @@ function updateInfo(feat, pinned) {
 
   // ── Sales (EIA)
   const hasAnySales = SALES_SECTORS.some(s => p[s.vl] != null || p[s.cs] != null);
-  if (hasAnySales) {
+  if (hasAnySales || p._eiaHasData) {
     html += `<div class="info-section"><div class="info-section-title">Sales (EIA Form 176, ${yr})</div>`;
-    html += `<table class="sales-table"><thead><tr>
-      <th>Sector</th><th>Vol (MMcf)</th><th>Customers</th><th>$/Mcf</th>
-    </tr></thead><tbody>`;
 
-    let tvl = 0, tcs = 0, tct = 0;
-    for (const s of SALES_SECTORS) {
-      const vl = p[s.vl], cs = p[s.cs], ct = p[s.ct];
-      if (!vl && !cs && !ct) continue;
-      const price = vl && cs && vl > 0 ? cs / vl : null;
-      tvl += vl || 0; tcs += cs || 0; tct += ct || 0;
-      html += `<tr>
-        <td>${s.label}</td>
-        <td>${vl != null ? fmtNum(vl) : "—"}</td>
-        <td>${ct != null ? fmtNum(ct) : "—"}</td>
-        <td>${price != null ? "$" + price.toFixed(2) : "—"}</td>
+    if (hasAnySales) {
+      html += `<table class="sales-table"><thead><tr>
+        <th>Sector</th><th>Vol (MMcf)</th><th>Customers</th><th>$/Mcf</th>
+      </tr></thead><tbody>`;
+
+      let tvl = 0, tcs = 0, tct = 0;
+      for (const s of SALES_SECTORS) {
+        const vl = p[s.vl], cs = p[s.cs], ct = p[s.ct];
+        if (!vl && !cs && !ct) continue;
+        const price = vl && cs && vl > 0 ? cs / vl : null;
+        tvl += vl || 0; tcs += cs || 0; tct += ct || 0;
+        html += `<tr>
+          <td>${s.label}</td>
+          <td>${vl != null ? fmtNum(vl) : "—"}</td>
+          <td>${ct != null ? fmtNum(ct) : "—"}</td>
+          <td>${price != null ? "$" + price.toFixed(2) : "—"}</td>
+        </tr>`;
+      }
+      const avgP = tvl > 0 && tcs > 0 ? tcs / tvl : null;
+      html += `<tr class="total-row">
+        <td>Total</td>
+        <td>${tvl > 0 ? fmtNum(tvl) : "—"}</td>
+        <td>${tct > 0 ? fmtNum(tct) : "—"}</td>
+        <td>${avgP != null ? "$" + avgP.toFixed(2) : "—"}</td>
       </tr>`;
+      html += `</tbody></table>`;
+    } else {
+      html += `<div style="color:#999;font-size:11px;padding:3px 0 5px">No retail sales data reported</div>`;
     }
-    const avgP = tvl > 0 && tcs > 0 ? tcs / tvl : null;
-    html += `<tr class="total-row">
-      <td>Total</td>
-      <td>${tvl > 0 ? fmtNum(tvl) : "—"}</td>
-      <td>${tct > 0 ? fmtNum(tct) : "—"}</td>
-      <td>${avgP != null ? "$" + avgP.toFixed(2) : "—"}</td>
-    </tr>`;
-    html += `</tbody></table>`;
 
     const supply = p["Total Supply [VL]"], disp = p["Total Disposition [VL]"];
     const heat   = p["Heat Content of Delivered Gas (BTU/cf) [VL]"];

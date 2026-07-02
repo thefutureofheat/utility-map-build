@@ -31,7 +31,7 @@ OUT_FILE = os.path.join(OUT_DIR, "phmsa_timeseries.json")
 # ---------------------------------------------------------------------------
 # Columns to include in the timeseries JSON
 # ---------------------------------------------------------------------------
-KEY_COLS = ["OPERATOR_ID", "STOP", "REPORT_YEAR", "OPERATOR_NAME"]
+KEY_COLS = ["OPERATOR_ID", "STOP", "REPORT_YEAR", "OPERATOR_NAME", "COMBINED_REPORT"]
 
 METRIC_COLS = [
     # --- Infrastructure totals ---
@@ -102,9 +102,18 @@ METRIC_COLS = [
 
 
 def clean_val(v):
-    """Return None for missing/inf; round floats to 3 dp."""
+    """Return None for missing/inf; coerce numeric strings to float; round floats to 3 dp."""
     if v is None:
         return None
+    # Coerce strings that should be numbers (e.g. object-dtype columns from older Excel files)
+    if isinstance(v, str):
+        v = v.strip()
+        if v == '' or v.lower() in ('nan', 'none', 'null', 'na', 'n/a', '#n/a'):
+            return None
+        try:
+            v = float(v)
+        except ValueError:
+            return v  # genuinely non-numeric string — keep as-is
     try:
         if math.isnan(v) or math.isinf(v):
             return None
@@ -131,9 +140,13 @@ def main():
 
     df["OPERATOR_ID"] = df["OPERATOR_ID"].astype(int)
     df["REPORT_YEAR"] = df["REPORT_YEAR"].astype(int)
+    if "COMBINED_REPORT" not in df.columns:
+        df["COMBINED_REPORT"] = 0
+    df["COMBINED_REPORT"] = df["COMBINED_REPORT"].fillna(0).astype(int)
 
     out = {}
     metric_cols_present = [c for c in METRIC_COLS if c in df.columns]
+    has_combined_col = "COMBINED_REPORT" in df.columns
 
     for (op_id, stop), grp in df.groupby(["OPERATOR_ID", "STOP"]):
         key = f"{op_id}_{stop}"
@@ -148,6 +161,9 @@ def main():
                 v = clean_val(getattr(row, col))
                 if v is not None:
                     rec[col] = v
+            # Include combined-report flag only when set (keeps JSON compact)
+            if has_combined_col and getattr(row, "COMBINED_REPORT", 0):
+                rec["COMBINED_REPORT"] = True
             year_data[year_str] = rec
 
         out[key] = {"name": name, "state": stop, "data": year_data}
