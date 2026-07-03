@@ -123,11 +123,16 @@ def main():
 
     print(f"  Utility entries: {len(out):,}")
 
-    # ── Predecessor backfill ───────────────────────────────────────────────────
+    # ── Predecessor backfill (multi-pass until stable) ────────────────────────
+    # Multi-pass is needed for two-hop chains, e.g.:
+    #   New England Gas → Narragansett Electric → RIEnergy
+    # A single pass processes them in JSON order, so the second hop may not yet
+    # have the data from the first hop. We repeat until nothing changes.
     if os.path.exists(PREDECESSOR_MAP):
         with open(PREDECESSOR_MAP) as f:
             pred_map = json.load(f)
         print(f"\nApplying predecessor map ({PREDECESSOR_MAP}) ...")
+        pairs = []
         for successor_id, entry in pred_map.items():
             if successor_id.startswith("_"):
                 continue
@@ -138,17 +143,28 @@ def main():
                 if pred_id not in out:
                     print(f"  WARNING: predecessor {pred_id} not found — skipping")
                     continue
+                pairs.append((pred_id, successor_id))
+
+        pass_num = 0
+        while True:
+            pass_num += 1
+            total_backfilled = 0
+            for pred_id, successor_id in pairs:
                 pred_data = out[pred_id]["data"]
                 successor_data = out[successor_id]["data"]
-                backfilled = []
                 for yr, yr_rec in pred_data.items():
                     if yr not in successor_data:
                         successor_data[yr] = yr_rec
-                        backfilled.append(yr)
-                if backfilled:
-                    print(f"  {pred_id} → {successor_id}: backfilled years {sorted(backfilled)}")
-                else:
-                    print(f"  {pred_id} → {successor_id}: no missing years to backfill")
+                        total_backfilled += 1
+            print(f"  Pass {pass_num}: {total_backfilled} year-records backfilled")
+            if total_backfilled == 0:
+                break
+
+        # Print final summary
+        for pred_id, successor_id in pairs:
+            # Determine which years the predecessor contributed
+            # (approximate: years in successor that aren't in successor's own raw data)
+            print(f"  {pred_id} → {successor_id}: {len(out[successor_id]['data'])} total years now in successor")
     else:
         print(f"\n(No predecessor_map.json found — skipping backfill)")
 
