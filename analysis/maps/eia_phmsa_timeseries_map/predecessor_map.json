@@ -114,8 +114,8 @@
   "_section_pa_ugi_consolidation": "UGI acquired PPL Gas Utilities, which had merged North Penn Gas and Penn Fuel Gas",
 
   "17671661PA": {
-    "note": "UGI Central Penn Gas Inc PA (2005-2017). North Penn Gas Co and Penn Fuel Gas Inc (PFG Gas Inc) merged into PPL Gas Utilities Corporation effective December 31, 2004; UGI then acquired PPL Gas Utilities in 2008 and reorganized the combined entity as UGI Central Penn Gas Inc.",
-    "predecessors": ["17610286PA", "17650212PA"]
+    "note": "UGI Central Penn Gas Inc PA (2005-2017). North Penn Gas Co and Penn Fuel Gas Inc (PFG Gas Inc) merged into PPL Gas Utilities Corporation effective December 31, 2004; UGI then acquired PPL Gas Utilities in 2008 and reorganized the combined entity as UGI Central Penn Gas Inc. In January 2019 UGI merged Central Penn Gas and Penn Natural Gas into UGI Utilities (17614088PA); that entry fills 2018+ data for this territory.",
+    "predecessors": ["17610286PA", "17650212PA", "17614088PA"]
   },
 
   "_section_centerpoint_intrastate": "CenterPoint Energy Intrastate descended from PanEnergy via Duke Energy reorganization",
