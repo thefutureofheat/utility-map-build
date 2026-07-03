@@ -706,7 +706,7 @@ function updateInfo(feat, pinned) {
     const source = p._backfill.find(b => yr >= b.from && yr <= b.to);
     if (source) {
       const range = source.from === source.to ? source.from : `${source.from}–${source.to}`;
-      html += statRow("Prev. name",
+      html += statRow("Prev. EIA name",
         `<span style="font-style:italic;color:#aaa">${escHtml(source.name)}</span>` +
         `<span style="color:#bbb;font-size:9px;margin-left:4px">(${range})</span>`);
     }
