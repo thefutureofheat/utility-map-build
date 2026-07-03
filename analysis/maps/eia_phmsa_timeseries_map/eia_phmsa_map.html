@@ -353,8 +353,8 @@ function getEffectiveProps(feat) {
   const phmsaKey  = (opId != null && stop) ? `${opId}_${stop}` : null;
   const phmsaData = phmsaKey && phmsaTimeseries
     ? (phmsaTimeseries[phmsaKey]?.data?.[selectedYear] ?? null) : null;
-  const eiaData = eiaId && eiaTimeseries
-    ? (eiaTimeseries[eiaId]?.data?.[selectedYear] ?? null) : null;
+  const eiaEntry = eiaId && eiaTimeseries ? (eiaTimeseries[eiaId] ?? null) : null;
+  const eiaData  = eiaEntry?.data?.[selectedYear] ?? null;
 
   // Start from identifier-only fields (no stale metric data from GeoJSON)
   const merged = buildStaticProps(p);
@@ -373,6 +373,9 @@ function getEffectiveProps(feat) {
       merged[k] = v;
     }
   }
+
+  // Carry over entry-level metadata (backfill provenance)
+  if (eiaEntry?._backfill) merged._backfill = eiaEntry._backfill;
 
   return merged;
 }
@@ -697,6 +700,17 @@ function updateInfo(feat, pinned) {
   if (p.geo_NAME && p.geo_NAME !== p.phmsa_OPERATOR_NAME) html += statRow("Territory Name", escHtml(p.geo_NAME));
   if (p.ID)                   html += statRow("EIA ID",        escHtml(p.ID));
   if (p.match_type && p.match_type !== "geo_nomatch") html += statRow("Match", escHtml(p.match_type) + (p.match_score ? ` (${p.match_score})` : ""));
+  // Show predecessor attribution for backfilled years
+  if (p._backfill && p._backfill.length > 0) {
+    const yr = +selectedYear;
+    const source = p._backfill.find(b => yr >= b.from && yr <= b.to);
+    if (source) {
+      const range = source.from === source.to ? source.from : `${source.from}–${source.to}`;
+      html += statRow("Prev. name",
+        `<span style="font-style:italic;color:#aaa">${escHtml(source.name)}</span>` +
+        `<span style="color:#bbb;font-size:9px;margin-left:4px">(${range})</span>`);
+    }
+  }
   html += `</div>`;
 
   // ── Infrastructure (PHMSA)

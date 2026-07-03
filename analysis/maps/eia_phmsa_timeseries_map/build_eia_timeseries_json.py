@@ -145,6 +145,10 @@ def main():
                     continue
                 pairs.append((pred_id, successor_id))
 
+        # Track which predecessor name/years were contributed to each successor.
+        # Maps successor_id → list of {name, years} dicts (one per predecessor).
+        provenance = {succ: {} for _, succ in pairs}  # succ → {pred_id: set of years}
+
         pass_num = 0
         while True:
             pass_num += 1
@@ -156,14 +160,31 @@ def main():
                     if yr not in successor_data:
                         successor_data[yr] = yr_rec
                         total_backfilled += 1
+                        provenance[successor_id].setdefault(pred_id, set()).add(int(yr))
             print(f"  Pass {pass_num}: {total_backfilled} year-records backfilled")
             if total_backfilled == 0:
                 break
 
+        # Write provenance into each successor entry as _backfill list.
+        # Each item: {"name": "PREDECESSOR NAME", "from": 1997, "to": 2000}
+        # Only written when at least one year was actually backfilled.
+        for successor_id, pred_years in provenance.items():
+            if not pred_years:
+                continue
+            backfill_list = []
+            for pred_id, yrs in pred_years.items():
+                pred_name = out[pred_id]["name"]
+                backfill_list.append({
+                    "name": pred_name,
+                    "from": min(yrs),
+                    "to":   max(yrs),
+                })
+            # Sort chronologically (oldest predecessor first)
+            backfill_list.sort(key=lambda x: x["from"])
+            out[successor_id]["_backfill"] = backfill_list
+
         # Print final summary
         for pred_id, successor_id in pairs:
-            # Determine which years the predecessor contributed
-            # (approximate: years in successor that aren't in successor's own raw data)
             print(f"  {pred_id} → {successor_id}: {len(out[successor_id]['data'])} total years now in successor")
     else:
         print(f"\n(No predecessor_map.json found — skipping backfill)")
