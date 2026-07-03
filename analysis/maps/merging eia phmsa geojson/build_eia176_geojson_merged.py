@@ -106,6 +106,117 @@ REJECT_PASS1 = {
     # Wisconsin/Minnesota: wrong cross-company matches caught 2026-06-25
     ("WISCONSIN GAS COMPANY",             "WI", "WISCONSIN ELECTRIC POWER COMPANY DBA WE ENERGIES"),
     ("MINNESOTA ENERGY RESOURCES CORP",   "MN", "CENTERPOINT ENERGY RESOURCES CORP., DBA CENTERPOINT ENERGY MINNESOTA GAS"),
+    # New false positives introduced by stop-word stripping (2026-07-03): geographic/company confusions
+    # Alabama
+    ("NORTH ALABAMA GAS DISTRICT",        "AL", "SOUTH ALABAMA UTILITIES"),
+    ("RUSSELLVILLE GAS BOARD",            "AL", "TRUSSVILLE, UTILITIES BOARD, CITY OF"),
+    ("BBT ALABAMA PIPELINE",              "AL", "COOPERATIVE DISTRICT FOR NORTHEAST ALABAMA GAS"),
+    ("CHEROKEE TOWN OF",                  "AL", "DEKALB - CHEROKEE COUNTIES GAS DISTRICT"),
+    # Colorado: pipeline vs LDC
+    ("COLORADO INTERSTATE GAS COMPANY LLC","CO","PUBLIC SERVICE CO OF COLORADO"),
+    ("COLORADO INTERSTATE GAS COMPANY LLC","CO","COLORADO NATURAL GAS INC."),
+    ("COLORADO INTERSTATE GAS COMPANY LLC","UT","COLORADO CITY GAS DEPARTMENT"),
+    # Connecticut: two separate Avangrid subsidiaries serving different regions
+    ("CONNECTICUT NAT GAS CORP",          "CT", "SOUTHERN CONNECTICUT GAS CO"),
+    # Florida: different companies
+    ("FLORIDA CITY GAS",                  "FL", "FLORIDA PUBLIC UTILITIES CO"),
+    ("LAKE CITY CITY OF",                 "FL", "LAKE APOPKA NATURAL GAS DISTRICT"),
+    # Iowa: place name collision
+    ("TIPTON CITY OF",                    "IA", "TITONKA MUNICIPAL GAS SYSTEM"),
+    # Illinois: large utility or wrong city matched to small municipal
+    ("ILLINOIS GAS COMPANY",              "IL", "ROODHOUSE ILLINOIS, CITY OF"),
+    ("ILLINOIS GAS COMPANY",             "IL", "UNIVERSITY OF ILLINOIS - LATERAL"),
+    ("VILLAGE OF CROSSVILLE",             "IL", "ROSSVILLE MUNICIPAL GAS SYSTEM"),
+    ("WINCHESTER CITY OF",               "IL", "CHESTER GAS DEPT, CITY OF"),
+    # Indiana: Indiana Utilities Corporation is a separate small utility
+    ("INDIANA UTILITIES CORPORATION",     "IN", "SOUTHERN INDIANA GAS & ELECTRIC CO"),
+    ("INDIANA UTILITIES CORPORATION",     "IN", "NORTHERN INDIANA PUBLIC SERVICE CO"),
+    ("INDIANA UTILITIES CORPORATION",     "IN", "SOUTHEAST INDIANA NATURAL GAS CO"),
+    ("INDIANA UTILITIES CORPORATION",     "IN", "INDIANA NATURAL GAS CORP"),
+    ("INDIANA UTILITIES CORPORATION",     "IN", "INDIANA GAS CO INC"),
+    # Kansas: place name collision; large utility matched to wrong entity
+    ("HARVEYVILLE CITY OF",              "KS", "HAVENSVILLE GAS"),
+    ("KANSAS GAS SERVICE COMPANY",       "KS", "ATMOS ENERGY CORPORATION - COLORADO/KANSAS"),
+    ("KANSAS GAS SERVICE COMPANY",       "KS", "CMF OF KANSAS LLC"),
+    ("KANSAS GAS SERVICE COMPANY",       "KS", "TEXAS KANSAS OKLAHOMA GAS, LLC"),
+    # Kentucky: city/company name confusions
+    ("ARLINGTON CITY OF",                "KY", "IRVINGTON GAS"),
+    ("BROOKSVILLE CITY OF",              "KY", "BURKESVILLE GAS CO, INC."),
+    ("COLUMBIA GAS OF KENTUCKY INC",     "KY", "COLUMBIA UTILITIES COMMISSION"),
+    ("NATURAL ENERGY UTIL CORP",         "KY", "PARIS - HENRY COUNTY PUBLIC UTIL DIST"),
+    ("SENTRA RESOURCES",                 "KY", "SENTRA CORPORATION"),
+    # Louisiana: East/West parish confusions, pipeline vs LDC, different districts
+    ("EAST BATON ROUGE PARISH GUD 1",    "LA", "WEST BATON ROUGE PARISH NATURAL GAS SYSTEM"),
+    ("MORGAN CITY CITY OF",              "LA", "MORGANZA, VILLAGE OF"),
+    ("POINTE COUPEE PARISH GUD2",        "LA", "POINTE COUPEE PARISH, GAS UTIL DIST # 1 OF"),
+    ("SOUTHERN NATURAL GAS COMPANY",     "LA", "SOUTHERN GAS SERVICES, INC."),
+    ("TOWN OF WASHINGTON",               "LA", "WASHINGTON PARISH UTILITY DIST #1"),
+    ("GAS UTIL DISTRICT 2",              "LA", "VERNON PARISH, GAS UTIL DIST # 1 OF"),
+    # Maryland: UGI subsidiary mismatch (GeoJSON polygon fixed, but EIA MD entry still wrong)
+    ("UGI CENTRAL PENN GAS INC",         "MD", "UGI UTILITIES, INC"),
+    # Michigan: Upper Peninsula vs Lower Michigan are different companies
+    ("MICHIGAN GAS UTILITIES CO",        "MI", "UPPER MICHIGAN ENERGY RESOURCES CORP."),
+    # Minnesota: interstate pipeline matched to LDC
+    ("NORTHERN NATURAL GAS",             "MN", "NORTHERN STATES POWER CO OF MINNESOTA"),
+    # Missouri: unrelated company matched on generic words
+    ("CITY OF GRANT CITY MISSOURI",      "MO", "MISSOURI JOINT MUNICIPAL ELECTRIC UTILITY COMMISSION"),
+    # Mississippi: city name confusions; pipeline matched to utility
+    ("BAY SPRINGS CITY OF",              "MS", "HOLLY SPRINGS MUNICIPAL GAS"),
+    ("BEAUMONT TOWN OF",                 "MS", "BELMONT NATURAL GAS SYSTEM, TOWN OF"),
+    ("BBT MISSISSIPPI PIPELINE",         "MS", "MISSISSIPPI RIVER GAS LLC"),
+    ("SG RESOURCES MISSISSIPPI LLC",     "MS", "MISSISSIPPI NATURAL INC."),
+    ("SOUTHEAST SUPPLY HEADER",          "MS", "SOUTHEAST UTILITIES LLC"),
+    # North Dakota: MDU is not Dakota Natural Gas LLC
+    ("MONTANA DAKOTA UTILITIES CO",      "ND", "DAKOTA NATURAL GAS LLC"),
+    # Nebraska: industrial facility matched to municipal utility; pipeline vs utility
+    ("NEBRASKA CITY UTILITIES",          "NE", "MONOLITH NEBRASKA LLC"),
+    ("NORTHERN NATURAL GAS",             "NE", "NORTHWESTERN CORPORATION"),
+    # New Mexico: different companies
+    ("EASTERN NEW MEXICO NAT GAS",       "NM", "NEW MEXICO GAS COMPANY"),
+    # Ohio: large vs small company confusions; pipeline vs utility
+    ("DUKE ENERGY OHIO",                 "OH", "OHIO GAS CO"),
+    ("OHIO GAS COMPANY",                 "OH", "COLUMBIA GAS OF OHIO INC"),
+    ("OHIO GAS COMPANY",                 "OH", "VECTREN ENERGY DELIVERY OF OHIO"),
+    ("OHIO GAS COMPANY",                 "OH", "NORTHEAST OHIO NATURAL GAS CORP"),
+    ("OHIO GAS COMPANY",                 "OH", "OHIO VALLEY GAS CORP"),
+    ("TEXAS GAS TRANSMISSION LLC",       "OH", "NGO TRANSMISSION, INC."),
+    ("KNOX ENERGY COOPERATIVE ASSOCIATION","OH","MADISON ENERGY COOPERATIVE ASSOCIATION, INC. C/O UTILITY PIPELINE, LTD."),
+    ("KNOX ENERGY COOPERATIVE ASSOCIATION","OH","VILLAGE ENERGY COOPERATIVE ASSOCIATION"),
+    ("NGO DEVELOPMENT CORPORATION",      "OH", "NORTHERN INDUSTRIAL ENERGY DEVELOPMENT INC"),
+    # Oklahoma: ONG is a large distribution utility; these are unrelated smaller entities
+    ("OKLAHOMA NATURAL GAS CO",          "OK", "NORTHEAST OKLAHOMA PUBLIC FACILITIES AUTH"),
+    ("OKLAHOMA NATURAL GAS CO",          "OK", "EAST CENTRAL OKLAHOMA GAS AUTH"),
+    ("OKLAHOMA NATURAL GAS CO",          "OK", "ENABLE OKLAHOMA INTRASTATE TRANSMISSION, LLC"),
+    ("OKLAHOMA NATURAL GAS CO",          "OK", "TEXAS KANSAS OKLAHOMA GAS, LLC"),
+    # Pennsylvania: landfill gas vs distribution utility
+    ("VALLEY LFG LLC",                   "PA", "PENN VALLEY GAS INC"),
+    # South Dakota: interstate pipeline vs utility
+    ("NORTHERN NATURAL GAS",             "SD", "NORTHWESTERN CORPORATION"),
+    # Tennessee: city name confusion
+    ("MARTIN CITY OF",                   "TN", "MARION NATURAL GAS SYSTEM"),
+    # Texas: place name confusion; Texas Gas Service (ONE Gas) matched to unrelated entities
+    ("PLAINS CITY OF",                   "TX", "CROSS PLAINS MUNICIPAL GAS COMPANY"),
+    ("TEXAS GAS SERVICE",                "TX", "ATMOS ENERGY CORPORATION - WEST TEXAS"),
+    ("TEXAS GAS SERVICE",                "TX", "WEST TEXAS GAS UTILITY, LLC."),
+    ("TEXAS GAS SERVICE",                "TX", "EPCOR GAS TEXAS INC."),
+    ("TEXAS GAS SERVICE",                "TX", "TEXAS KANSAS OKLAHOMA GAS, LLC"),
+    ("TEXAS GAS SERVICE",                "TX", "TEXAS COMMUNITY PROPANE, LTD."),
+    ("TEXAS GAS SERVICE",                "TX", "TEXAS STATE NATURAL GAS"),
+    ("TEXAS GAS SERVICE",                "TX", "CORIX UTILITIES (TEXAS)"),
+    ("TEXAS GAS SERVICE",                "TX", "DOMINION PRIVATIZATION, TEXAS LLC"),
+    ("TEXAS GAS SERVICE",                "TX", "TEXAS REPUBLIC UTILITY, LLC"),
+    ("TEXAS GAS SERVICE",                "TX", "EPCOR GAS TEXAS DEVELOPMENT AND SERVICES INC."),
+    # Utah: clean energy company matched to small town
+    ("CLEAN ENERGY",                     "UT", "LEVAN TOWN"),
+    # Virginia: two different companies serving different parts of the state
+    ("COLUMBIA GAS OF VIRGINIA",         "VA", "VIRGINIA NATURAL GAS"),
+    # Washington: interstate pipeline vs distribution utility
+    ("NORTHWEST PIPELINE LLC",           "WA", "NORTHWEST NATURAL GAS CO"),
+    # Wisconsin: interstate pipeline vs LDC; wrong cross-utility match
+    ("NORTHERN NATURAL GAS",             "WI", "NORTHERN STATES POWER CO OF WISCONSIN"),
+    ("WISCONSIN ELEC PWR CO",            "WI", "WISCONSIN PUBLIC SERVICE CORP"),
+    # Wyoming: Wyoming Gas Co is separate from Questar/Enbridge
+    ("WYOMING GAS CO",                   "WY", "ENBRIDGE GAS UTAH/ WYOMING/IDAHO"),
 }
 
 # Pass 3: (EIA_name_upper, state, geo_NAME_upper) — no_match territory name false positives
@@ -214,10 +325,109 @@ MANUAL_MATCHES = [
     ("WISCONSIN GAS LLC DBA WE ENERGIES",  "WI", "17616597WI"),  # Wisconsin Gas Company
     # Minnesota Energy Resources: EIA wrongly matched to CenterPoint
     ("MINNESOTA ENERGY RESOURCES CORPORATION","MN","17676012MN"), # Minnesota Energy Resources Corp
+    # Legit losses from stop-word stripping (2026-07-03): same entity, name variant or abbreviation
+    # Alabama
+    ("DEKALB - CHEROKEE COUNTIES GAS DISTRICT","AL","17603332AL"),  # DeKalb Cherokee Counties
+    ("SOUTH ALABAMA UTILITIES",              "AL", "17602783AL"),   # South Alabama Gas
+    ("TRUSSVILLE, UTILITIES BOARD, CITY OF", "AL", "17613879AL"),   # Utilities Board of Trussville
+    # Colorado
+    ("COLORADO NATURAL GAS INC.",            "CO", "17695270CO"),   # Colorado Natural Gas Inc (trailing period)
+    ("PUBLIC SERVICE CO OF COLORADO",        "CO", "17611459CO"),   # Pub Service Co of Colorado
+    # Connecticut
+    ("SOUTHERN CONNECTICUT GAS CO",          "CT", "17619865CT"),   # Southern Connecticut Gas Company (ID 1)
+    ("SOUTHERN CONNECTICUT GAS CO",          "CT", "17671910CT"),   # Southern Connecticut Gas Company (ID 2)
+    # Florida
+    ("FLORIDA PUBLIC UTILITIES CO",          "FL", "17604384FL"),   # Florida Public Utilities
+    ("LAKE APOPKA NATURAL GAS DISTRICT",     "FL", "17612024FL"),   # Lake Apopka Natural Gas District
+    # Illinois
+    ("CHESTER GAS DEPT, CITY OF",            "IL", "17602225IL"),   # Chester City Of
+    ("ROODHOUSE ILLINOIS, CITY OF",          "IL", "17611702IL"),   # Roodhouse City Of
+    # Indiana: identical or near-identical names displaced by stop-word collisions
+    ("INDIANA NATURAL GAS CORP",             "IN", "17606365IN"),   # Indiana Natural Gas Corp
+    ("INDIANA GAS CO INC",                   "IN", "17606363IN"),   # Indiana Gas Company Inc
+    ("NORTHERN INDIANA PUBLIC SERVICE CO",   "IN", "17610324IN"),   # Northern Indiana Public Service Co
+    ("SOUTHERN INDIANA GAS & ELECTRIC CO",   "IN", "17612718IN"),   # Southern Indiana Gas and Electric
+    # Kansas
+    ("ATMOS ENERGY CORPORATION - COLORADO/KANSAS","KS","17641129KS"),# Atmos Energy KS
+    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "KS", "17674411KS"),   # Texas Kansas Oklahoma Gas LLC (ID 1)
+    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "KS", "17675551KS"),   # Texas Kansas Oklahoma Gas LLC (ID 2)
+    # Kentucky
+    ("BURKESVILLE GAS CO, INC.",             "KY", "17672622KY"),   # Burkesville Gas Co
+    ("NATURAL ENERGY UTILITY CORPORATION",   "KY", "17606832KY"),   # Natural Energy Util Corp
+    # Louisiana
+    ("MORGANZA, VILLAGE OF",                 "LA", "17609825LA"),   # Morganza Village Of
+    ("WEST BATON ROUGE PARISH NATURAL GAS SYSTEM","LA","17622141LA"),# West Baton Rouge Parish Nat Gas
+    # Michigan
+    ("UPPER MICHIGAN ENERGY RESOURCES CORP.","MI", "17616600MI"),   # Upper Michigan Energy Resources Corp
+    # Minnesota
+    ("COMMUNITY CO-OPS OF LAKE PARK",        "MN", "17678275MN"),   # Community Coops of Lake Park
+    ("NORTHERN STATES POWER CO OF MINNESOTA","MN", "17610336MN"),   # Northern States Power MN
+    # Mississippi
+    ("BELMONT NATURAL GAS SYSTEM, TOWN OF",  "MS", "17674475MS"),   # Belmont Natural Gas Town Of
+    ("SOUTHEAST UTILITIES LLC",              "MS", "17677151MS"),   # Southeast LLC
+    # North Dakota
+    ("DAKOTA NATURAL GAS LLC",               "ND", "17680505ND"),   # Dakota Natural Gas LLC
+    # Nebraska / South Dakota: NorthWestern Energy files separately per state
+    ("NORTHWESTERN CORPORATION",             "NE", "17610354NE"),   # Northwestern Energy NE
+    ("NORTHWESTERN CORPORATION",             "SD", "17617833SD"),   # Northwestern Energy SD
+    # New Mexico
+    ("NEW MEXICO GAS COMPANY",               "NM", "17673850NM"),   # New Mexico Gas Company
+    # Ohio: abbreviated vs full names
+    ("COLUMBIA GAS OF OHIO INC",             "OH", "17616235OH"),   # Columbia Gas of Ohio
+    ("MADISON ENERGY COOPERATIVE ASSOCIATION, INC. C/O UTILITY PIPELINE, LTD.","OH","17674368OH"),
+    ("NGO TRANSMISSION, INC.",               "OH", "17671961OH"),   # NGO Transmission Inc
+    ("NORTHEAST OHIO NATURAL GAS CORP",      "OH", "17695242OH"),   # Northeast Ohio Natural Gas
+    ("OHIO VALLEY GAS CORP",                 "OH", "17639005OH"),   # Ohio Valley Gas Corp
+    ("WATERVILLE GAS & OIL CO",              "OH", "17614637OH"),   # Waterville Gas and Oil Co
+    # Oklahoma: abbreviated vs full names, identical
+    ("EAST CENTRAL OKLAHOMA GAS AUTH",       "OK", "17640078OK"),   # East Central Oklahoma Gas Auth
+    ("ENABLE OKLAHOMA INTRASTATE TRANSMISSION, LLC","OK","17698506OK"),
+    ("NORTHEAST OKLAHOMA PUBLIC FACILITIES AUTH","OK","17640070OK"),# Northeast OK Pub Facilities Auth
+    # Texas: abbreviation/punctuation variants; Atmos TX many-to-many
+    ("ATMOS ENERGY CORPORATION - WEST TEXAS","TX", "17671662TX"),   # Atmos Energy TX (West Texas division)
+    ("CROSS PLAINS MUNICIPAL GAS COMPANY",   "TX", "17680422TX"),   # City of Cross Plains
+    ("CORIX UTILITIES (TEXAS)",              "TX", "17678276TX"),   # Corix Utilities Inc
+    ("EPCOR GAS TEXAS INC.",                 "TX", "17695364TX"),   # EPCOR Gas Texas Inc
+    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "TX", "17672321TX"),   # Texas Kansas Oklahoma Gas TX
+    ("TEXAS REPUBLIC UTILITY, LLC",          "TX", "17680630TX"),   # Texas Republic Utility LLC
+    # Virginia: Virginia Natural Gas Inc = Virginia Natural Gas (Hampton Roads utility)
+    ("VIRGINIA NATURAL GAS",                 "VA", "17651010VA"),   # Virginia Nat Gas Inc
+    # Washington
+    ("NORTHWEST NATURAL GAS CO",             "WA", "17616582WA"),   # Northwest Natural Gas WA
+    # Wisconsin
+    ("NORTHERN STATES POWER CO OF WISCONSIN","WI", "17616567WI"),   # Northern States Power WI
+    ("WISCONSIN PUBLIC SERVICE CORP",        "WI", "17694615WI"),   # Wisconsin Pub Svc Corp
+    # West Virginia
+    ("CARDINAL NATURAL GAS COMPANY",         "WV", "17608674WV"),   # Cardinal Natural Gas Co Lumberport
+    # Borderline losses confirmed same entity
+    ("LIBERTY UTILITIES (NEW ENGLAND NATURAL GAS COMPANY) CORP","MA","17604115MA"),
+    ("YORK COUNTY NATURAL GAS AUTH",         "SC", "17615203SC"),   # York CTY Natural Gas Authority
+    ("HORTON HIGHWAY UTILITY DISTRICT",      "TN", "17647102TN"),   # Horton HWY Util Dist
 ]
 
 def normalize(s):
     return str(s).upper().strip() if pd.notna(s) else ""
+
+# Words that are extremely common in utility names and carry no distinguishing
+# power — stripping them before fuzzy scoring forces the scorer to focus on
+# place names (the only truly differentiating part of small-utility names).
+_STOP_WORDS = {
+    "MUNICIPAL", "NATURAL", "GAS", "SYSTEM", "SYSTEMS", "DEPT", "DEPARTMENT",
+    "UTILITY", "UTILITIES", "VILLAGE", "CITY", "TOWN", "COUNTY", "DISTRICT",
+    "DIST", "OF", "THE", "AND", "&", "LLC", "INC", "CO", "CORP", "CORPORATION",
+    "COMPANY", "PUBLIC", "WORKS", "AUTHORITY", "COMMISSION", "BOARD",
+    "SERVICE", "SERVICES", "DIVISION", "ENERGY", "ELECTRIC", "POWER",
+    "PIPELINE", "PIPE", "LINE", "DISTRIBUTION",
+}
+
+import re as _re
+_TOKEN_RE = _re.compile(r"[A-Z0-9]+")
+
+def strip_stop_words(s):
+    """Return uppercased s with stop words removed, for use as a matching key."""
+    tokens = _TOKEN_RE.findall(s.upper())
+    kept = [t for t in tokens if t not in _STOP_WORDS]
+    return " ".join(kept) if kept else s.upper().strip()
 
 def safe(v):
     if not isinstance(v, (list, dict)) and pd.isna(v):
@@ -310,32 +520,38 @@ print(f"  Manual matches applied: {len(p0_df)}")
 # ATMOS ENERGY CORPORATION) can link to multiple PHMSA divisions (MID-TEX,
 # WEST TEXAS). Each PHMSA geo_idx is still matched to at most one EIA.
 print(f"\nPass 1: EIA → PHMSA (threshold={PASS1_THRESHOLD}, many-to-many)...")
+# Build PHMSA candidate list with stop-word-stripped keys for scoring.
+# We store (stripped_name, original_name, idx) so reject-list lookups can
+# still use original names.
 phmsa_by_state = defaultdict(list)
 for idx, row in geo_phmsa.iterrows():
     if idx in matched_geo_idxs_p0:
         continue  # already claimed by manual match
+    orig = normalize(row["phmsa_OPERATOR_NAME"])
     phmsa_by_state[str(row["phmsa_STOP"]).strip()].append(
-        (normalize(row["phmsa_OPERATOR_NAME"]), idx)
+        (strip_stop_words(orig), orig, idx)
     )
 
 p1_records = []
 matched_geo_idxs_p1 = set()
 eia_pairs = pivot[["ID", "Name", "EIA_state"]].drop_duplicates()
 for _, row in eia_pairs.iterrows():
-    state    = str(row["EIA_state"]).strip()
-    eia_name = normalize(row["Name"])
-    cands    = phmsa_by_state.get(state, [])
+    state       = str(row["EIA_state"]).strip()
+    eia_name    = normalize(row["Name"])
+    eia_stripped = strip_stop_words(eia_name)
+    cands       = phmsa_by_state.get(state, [])
     if not cands:
         continue
-    cand_names = [c[0] for c in cands]
-    cand_idxs  = [c[1] for c in cands]
-    results = process.extract(eia_name, cand_names, scorer=fuzz.token_set_ratio,
+    cand_stripped = [c[0] for c in cands]
+    cand_orig     = [c[1] for c in cands]
+    cand_idxs     = [c[2] for c in cands]
+    results = process.extract(eia_stripped, cand_stripped, scorer=fuzz.token_set_ratio,
                               score_cutoff=PASS1_THRESHOLD, limit=None)
-    for best_name, score, pos in results:
+    for _best_stripped, score, pos in results:
         geo_idx = cand_idxs[pos]
         if geo_idx in matched_geo_idxs_p1:
             continue  # this PHMSA already claimed by a higher-scoring EIA
-        rk = (row["Name"].upper().strip(), state, best_name.upper().strip())
+        rk = (row["Name"].upper().strip(), state, cand_orig[pos].upper().strip())
         if rk in REJECT_PASS1:
             continue
         p1_records.append((row["ID"], state, geo_idx, score, "pass1"))
@@ -352,8 +568,9 @@ print(f"Pass 2: unmatched PHMSA → EIA (threshold={PASS2_THRESHOLD})...")
 
 eia_by_state = defaultdict(list)
 for _, row in eia_pairs.iterrows():
+    orig = normalize(row["Name"])
     eia_by_state[str(row["EIA_state"]).strip()].append(
-        (normalize(row["Name"]), row["ID"])
+        (strip_stop_words(orig), orig, row["ID"])
     )
 
 # Track (geo_idx, eia_id) pairs already matched to avoid true duplicates
@@ -363,18 +580,20 @@ p2_records = []  # (geo_idx, eia_id, eia_state, score)
 for idx, prow in geo_phmsa.iterrows():
     if idx in matched_geo_idxs:
         continue  # already matched in pass 0 or 1
-    state      = str(prow["phmsa_STOP"]).strip()
-    phmsa_name = normalize(prow["phmsa_OPERATOR_NAME"])
-    cands      = eia_by_state.get(state, [])
+    state           = str(prow["phmsa_STOP"]).strip()
+    phmsa_name      = normalize(prow["phmsa_OPERATOR_NAME"])
+    phmsa_stripped  = strip_stop_words(phmsa_name)
+    cands           = eia_by_state.get(state, [])
     if not cands:
         continue
-    cand_names = [c[0] for c in cands]
-    cand_ids   = [c[1] for c in cands]
-    results = process.extract(phmsa_name, cand_names, scorer=fuzz.token_set_ratio,
+    cand_stripped = [c[0] for c in cands]
+    cand_orig     = [c[1] for c in cands]
+    cand_ids      = [c[2] for c in cands]
+    results = process.extract(phmsa_stripped, cand_stripped, scorer=fuzz.token_set_ratio,
                               score_cutoff=PASS2_THRESHOLD, limit=1)
     if results:
-        best_name, score, pos = results[0]
-        rk = (prow["phmsa_OPERATOR_NAME"].upper().strip(), state, best_name.upper().strip())
+        _best_stripped, score, pos = results[0]
+        rk = (prow["phmsa_OPERATOR_NAME"].upper().strip(), state, cand_orig[pos].upper().strip())
         if rk in REJECT_PASS2:
             continue
         eia_id = cand_ids[pos]
