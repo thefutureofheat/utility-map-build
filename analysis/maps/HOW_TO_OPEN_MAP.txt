@@ -44,6 +44,9 @@ Run:
 
 You should see:
     Serving project root at http://localhost:8000
+
+      ► EIA/PHMSA map:  http://localhost:8000/analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
+
     Press Ctrl+C to stop.
 
 Leave this terminal window open. The server must stay running while you use
@@ -52,11 +55,15 @@ the map.
 
 STEP 4 — Open the map
 -----------------------
-Open the map file in your browser (File > Open, or drag it into a browser window):
+Copy the URL printed by the server into your browser's address bar:
 
-    analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
+    http://localhost:8000/analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
 
-The map will load data from the running server automatically.
+IMPORTANT: Do NOT open the HTML file by double-clicking it in Finder/Explorer
+or using File > Open in the browser. That loads it as a file:// URL, which
+blocks the data fetches and causes "Error loading data: Failed to fetch".
+You must use the http://localhost URL above.
+
 Allow 5–15 seconds for the ~150 MB of data to load on first open.
 
 
@@ -68,7 +75,11 @@ Go back to the terminal and press Ctrl+C.
 TROUBLESHOOTING
 ---------------
 - "python3: command not found" — try "python" instead of "python3"
-- Map shows "Error loading data" — make sure the server is still running and
-  you opened the correct port (8000)
+- Map shows "Error loading data: Failed to fetch" — you likely opened the file
+  directly instead of via the localhost URL. Close the tab and use the
+  http://localhost:8000/... URL from Step 4 instead.
+- Map shows "Error loading data: HTTP 404" — the server is running from the
+  wrong directory. Make sure you cd'd to the Kiera folder in Step 2 before
+  running the server.
 - Port already in use — run: python3 resources/energymap/serve.py 8080
-  Then access the map at http://localhost:8080
+  Then access the map at http://localhost:8080/.../eia_phmsa_map.html

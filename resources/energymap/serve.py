@@ -41,8 +41,11 @@ class CORSRequestHandler(SimpleHTTPRequestHandler):
 
 
 print(f"Serving project root at http://localhost:{PORT}")
-print(f"Vintage map data: http://localhost:{PORT}/resources/energymap/data/processed/gas_territories_phmsa_2024.geojson")
-print(f"EIA/PHMSA map data: http://localhost:{PORT}/analysis/maps/eia_phmsa_timeseries_map/eia176_phmsa_for_mapping.geojson")
+print(f"")
+print(f"  ► EIA/PHMSA map:  http://localhost:{PORT}/analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html")
+print(f"")
+print(f"  (data) EIA/PHMSA GeoJSON:  http://localhost:{PORT}/analysis/maps/eia_phmsa_timeseries_map/eia176_phmsa_for_mapping.geojson")
+print(f"  (data) Vintage map GeoJSON: http://localhost:{PORT}/resources/energymap/data/processed/gas_territories_phmsa_2024.geojson")
 print("Press Ctrl+C to stop.\n")
 
 HTTPServer(("", PORT), CORSRequestHandler).serve_forever()
