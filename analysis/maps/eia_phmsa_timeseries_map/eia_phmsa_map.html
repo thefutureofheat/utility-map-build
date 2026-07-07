@@ -171,6 +171,8 @@
       <optgroup label="Sales &amp; Customers (EIA)">
         <option value="res_vol" selected>Residential Sales Volume (MMcf)</option>
         <option value="res_price">Residential Avg Price ($/Mcf)</option>
+        <option value="res_consumption">Residential Consumption (Mcf/customer)</option>
+        <option value="res_price_chg_10y">Residential Price: 10-yr Real Change ($/Mcf, 2024$)</option>
         <option value="res_customers">Residential Customers</option>
         <option value="com_price">Commercial Avg Price ($/Mcf)</option>
         <option value="total_sales_vol">Total Sales Volume (MMcf)</option>
@@ -225,6 +227,19 @@ const STATIC_KEYS = [
   "phmsa_OPERATOR_ID", "phmsa_OPERATOR_NAME", "phmsa_STOP",
   "geo_NAME", "STATE", "TYPE", "geo_LOCATION", "geo_phmsa_STOP",
 ];
+
+// CPI-U annual averages (BLS, all urban consumers, all items, 1982-84=100)
+// Used to deflate residential gas prices to 2024 dollars
+const CPI_U = {
+  1987:113.6, 1988:118.3, 1989:124.0, 1990:130.7, 1991:136.2,
+  1992:140.3, 1993:144.5, 1994:148.2, 1995:152.4, 1996:156.9,
+  1997:160.5, 1998:163.0, 1999:166.6, 2000:172.2, 2001:177.1,
+  2002:179.9, 2003:184.0, 2004:188.9, 2005:195.3, 2006:201.6,
+  2007:207.3, 2008:215.3, 2009:214.5, 2010:218.1, 2011:224.9,
+  2012:229.6, 2013:233.0, 2014:236.7, 2015:237.0, 2016:240.0,
+  2017:245.1, 2018:251.1, 2019:255.7, 2020:258.8, 2021:270.0,
+  2022:292.7, 2023:304.7, 2024:314.2,
+};
 
 const DECADES = [
   { key: "phmsa_MMILES_BY_DCD_PRE1940",     label: "Pre-1940", midYear: 1935 },
@@ -301,6 +316,11 @@ const SCALES = {
     { at: 0.5, rgb: [255, 230, 50] },
     { at: 1,   rgb: [180,  0,  0]  },
   ], t),
+  diverge: t => multiStop([
+    { at: 0,    rgb: [13,  71, 161] },
+    { at: 0.5,  rgb: [240, 240, 240] },
+    { at: 1,    rgb: [160,   0,   0] },
+  ], t),
 };
 
 // ── Color modes ────────────────────────────────────────────────────────────────
@@ -318,7 +338,9 @@ const MODES = {
   res_customers:  { label: "Residential Customers",        unit: "",       scale: "purple",   fixed: null       },
   com_price:      { label: "Commercial Avg Price",         unit: "$/Mcf",  scale: "pricemap", fixed: null       },
   total_sales_vol:{ label: "Total Sales Volume",           unit: "MMcf",   scale: "teal",     fixed: null       },
-  total_customers:{ label: "Total Customers (Res+Com)",    unit: "",       scale: "purple",   fixed: null       },
+  total_customers:  { label: "Total Customers (Res+Com)",         unit: "",          scale: "purple",   fixed: null       },
+  res_consumption:  { label: "Residential Consumption",           unit: "Mcf/cust",  scale: "blue",     fixed: null       },
+  res_price_chg_10y:{ label: "Residential Price: 10-yr Real Δ",  unit: "Δ$/Mcf",    scale: "diverge",  fixed: null, diverging: true },
 };
 
 const DOMAINS = {};
@@ -327,11 +349,13 @@ function fmtVal(v, modeKey) {
   if (v == null || !isFinite(v)) return "—";
   const unit = MODES[modeKey] ? MODES[modeKey].unit : "";
   const n = fmtNum(v);
-  if (unit === "$/Mcf") return `$${v.toFixed(2)}/Mcf`;
-  if (unit === "%")     return `${v.toFixed(1)}%`;
-  if (unit === "yrs")   return `${v.toFixed(0)} yrs`;
-  if (unit === "MMcf")  return `${n} MMcf`;
-  if (unit === "mi")    return `${n} mi`;
+  if (unit === "$/Mcf")    return `$${v.toFixed(2)}/Mcf`;
+  if (unit === "Δ$/Mcf")  return `${v >= 0 ? "+" : ""}$${v.toFixed(2)}/Mcf`;
+  if (unit === "%")        return `${v.toFixed(1)}%`;
+  if (unit === "yrs")      return `${v.toFixed(0)} yrs`;
+  if (unit === "MMcf")     return `${n} MMcf`;
+  if (unit === "mi")       return `${n} mi`;
+  if (unit === "Mcf/cust") return `${v.toFixed(1)} Mcf/cust`;
   return n;
 }
 
@@ -449,6 +473,27 @@ function getValue(p, mode) {
       const r = p["Residential Sales [CT]"] || 0, c = p["Commercial Sales [CT]"] || 0;
       return (r + c) > 0 ? r + c : null;
     }
+    case "res_consumption": {
+      const vl = p["Residential Sales [VL]"], ct = p["Residential Sales [CT]"];
+      return vl && ct && ct > 0 ? vl / ct : null;
+    }
+    case "res_price_chg_10y": {
+      const yr = +selectedYear;
+      const yr10 = yr - 10;
+      if (!eiaTimeseries || !p.ID) return null;
+      const entry = eiaTimeseries[p.ID];
+      if (!entry) return null;
+      const d0 = entry.data?.[String(yr10)];
+      const cs0 = d0?.["Residential Sales [CS]"], vl0 = d0?.["Residential Sales [VL]"];
+      if (!cs0 || !vl0 || vl0 <= 0) return null;
+      const cs1 = p["Residential Sales [CS]"], vl1 = p["Residential Sales [VL]"];
+      if (!cs1 || !vl1 || vl1 <= 0) return null;
+      const cpi0 = CPI_U[yr10], cpi1 = CPI_U[yr], cpi2024 = CPI_U[2024];
+      if (!cpi0 || !cpi1) return null;
+      const price0_real = (cs0 / vl0) * (cpi2024 / cpi0);
+      const price1_real = (cs1 / vl1) * (cpi2024 / cpi1);
+      return price1_real - price0_real;
+    }
   }
   return null;
 }
@@ -468,9 +513,19 @@ function computeDomains(features) {
     if (m.fixed) { DOMAINS[k] = m.fixed; continue; }
     const arr = vals[k].sort((a, b) => a - b);
     if (!arr.length) { DOMAINS[k] = [0, 1]; continue; }
-    const lo = arr[Math.floor(arr.length * 0.02)];
-    const hi = arr[Math.floor(arr.length * 0.95)];
-    DOMAINS[k] = [lo, hi > lo ? hi : lo + 1];
+    if (m.diverging) {
+      // Symmetric domain centred on 0 so the neutral colour falls at zero
+      const absMax = Math.max(
+        Math.abs(arr[Math.floor(arr.length * 0.02)]),
+        Math.abs(arr[Math.floor(arr.length * 0.98)]),
+        0.01
+      );
+      DOMAINS[k] = [-absMax, absMax];
+    } else {
+      const lo = arr[Math.floor(arr.length * 0.02)];
+      const hi = arr[Math.floor(arr.length * 0.95)];
+      DOMAINS[k] = [lo, hi > lo ? hi : lo + 1];
+    }
   }
 }
 
@@ -609,10 +664,14 @@ geoPromise
   .then(data => {
     document.getElementById("loading").style.display = "none";
 
-    // Drop territory-only polygons (no EIA or PHMSA data)
-    allFeatures = data.features.filter(
-      f => (f.properties.feature_type || "geo_nomatch") !== "geo_nomatch"
-    );
+    // Drop territory-only polygons and non-natural-gas operators
+    allFeatures = data.features.filter(f => {
+      const p = f.properties;
+      if ((p.feature_type || "geo_nomatch") === "geo_nomatch") return false;
+      const commodity = p.phmsa_COMMODITY;
+      if (commodity && commodity !== "Natural Gas") return false;
+      return true;
+    });
 
     // Build lookup: phmsa_OPERATOR_ID → [states] for multi-state detection
     operatorStateMap = {};
@@ -838,6 +897,31 @@ function updateInfo(feat, pinned) {
         <td>${avgP != null ? "$" + avgP.toFixed(2) : "—"}</td>
       </tr>`;
       html += `</tbody></table>`;
+      // Consumption per customer
+      const resVl = p["Residential Sales [VL]"], resCt = p["Residential Sales [CT]"];
+      if (resVl && resCt && resCt > 0) {
+        html += statRow("Res. consumption/customer", (resVl / resCt).toFixed(1) + " Mcf");
+      }
+      // 10-year real price change
+      const yrN = +yr;
+      const yr10 = yrN - 10;
+      if (yrN >= 2007 && eiaTimeseries && p.ID) {
+        const entry10 = eiaTimeseries[p.ID];
+        const d10 = entry10?.data?.[String(yr10)];
+        const cs10 = d10?.["Residential Sales [CS]"], vl10 = d10?.["Residential Sales [VL]"];
+        const cs1 = p["Residential Sales [CS]"], vl1 = p["Residential Sales [VL]"];
+        const cpi10 = CPI_U[yr10], cpiN = CPI_U[yrN], cpi24 = CPI_U[2024];
+        if (cs10 && vl10 && vl10 > 0 && cs1 && vl1 && vl1 > 0 && cpi10 && cpiN) {
+          const p10r = (cs10 / vl10) * (cpi24 / cpi10);
+          const p1r  = (cs1  / vl1)  * (cpi24 / cpiN);
+          const chg  = p1r - p10r;
+          const sign = chg >= 0 ? "+" : "";
+          html += statRow(
+            `Real price chg (${yr10}–${yrN}, 2024$)`,
+            `${sign}$${chg.toFixed(2)}/Mcf`
+          );
+        }
+      }
     } else {
       html += `<div style="color:#999;font-size:11px;padding:3px 0 5px">No retail sales data reported</div>`;
     }
