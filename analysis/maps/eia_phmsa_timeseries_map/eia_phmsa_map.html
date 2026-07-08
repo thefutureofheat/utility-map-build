@@ -127,6 +127,49 @@
 
     .pinned-note { font-size: 10px; color: #aaa; font-style: italic; margin-top: 8px; }
 
+    /* ── Trends panel ──────────────────────────────────── */
+    #trends-panel {
+      position: absolute; top: 0; right: -380px; width: 380px; height: 100%;
+      background: #fff; z-index: 999;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.18);
+      display: flex; flex-direction: column;
+      transition: right 0.22s ease;
+    }
+    #trends-panel.open { right: 0; }
+    #map { transition: right 0.22s ease; }
+
+    .trends-header {
+      padding: 12px 14px 10px;
+      background: #1a3a5c; color: white;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-shrink: 0;
+    }
+    .trends-header-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .trends-header-sub { font-size: 10px; opacity: 0.75; margin-top: 2px; max-width: 290px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trends-close {
+      background: none; border: none; color: rgba(255,255,255,0.7);
+      font-size: 18px; cursor: pointer; padding: 0 2px; line-height: 1;
+      flex-shrink: 0; margin-left: 8px;
+    }
+    .trends-close:hover { color: white; }
+
+    #trends-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+
+    .chart-block { margin-bottom: 20px; }
+    .chart-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #1a3a5c;
+      border-bottom: 2px solid #1a3a5c; padding-bottom: 3px; margin-bottom: 8px;
+    }
+    .chart-wrap { position: relative; width: 100%; height: 150px; }
+
+    .trends-btn {
+      display: block; width: 100%; margin-top: 10px; padding: 7px 12px;
+      background: #1a3a5c; color: white; border: none; border-radius: 5px;
+      font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .trends-btn:hover { background: #0f2540; }
+
     /* ── Data availability chips ──────────────────────────────── */
     .data-avail-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
     .src-chip {
@@ -212,9 +255,20 @@
 </div>
 
 <div id="map"></div>
+<div id="trends-panel">
+  <div class="trends-header">
+    <div>
+      <div class="trends-header-title">Utility Trends</div>
+      <div class="trends-header-sub" id="trends-title-name"></div>
+    </div>
+    <button class="trends-close" onclick="closeTrendsPanel()" title="Close trends panel">&#10005;</button>
+  </div>
+  <div id="trends-body"></div>
+</div>
 <div id="loading">Loading data&hellip; <small>GeoJSON + timeseries (~150 MB total)</small></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -552,6 +606,9 @@ L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.
 
 let geojsonLayer     = null;
 let pinnedFeat       = null;
+let currentInfoFeat  = null;
+let trendsOpenFeat   = null;
+let trendCharts      = {};
 let currentMode      = "res_vol";
 let allFeatures      = null;
 let operatorStateMap = {};
@@ -611,6 +668,7 @@ function onEachFeature(feat, layer) {
         pinnedFeat = feat;
         e.target.setStyle(highlightStyle());
         updateInfo(feat, true);
+        if (trendsOpenFeat) openTrendsPanel(feat);
       }
     },
   });
@@ -826,6 +884,7 @@ function nameEntryHtml(entries, singleLabel, groupLabel) {
 // ── Info panel ────────────────────────────────────────────────────────────────
 
 function updateInfo(feat, pinned) {
+  currentInfoFeat = feat;
   const panel = document.getElementById("info-panel");
   if (!feat) {
     panel.innerHTML = `<p class="info-hint">Hover over a utility territory to see details.<br>Click to pin the panel.</p>`;
@@ -959,8 +1018,10 @@ function updateInfo(feat, pinned) {
     if (p.phmsa_KNOWN_LEAKS != null) html += statRow("Known Leaks", fmtNum(p.phmsa_KNOWN_LEAKS));
     if (p.phmsa_PERCENT_UNACC_GAS != null) html += statRow("Unaccounted-for Gas", `${Number(p.phmsa_PERCENT_UNACC_GAS).toFixed(1)}%`);
 
-    const dcdVals = DECADES.map(d => p[d.key] || 0);
-    const dcdMax  = Math.max(...dcdVals);
+    const dcdVals    = DECADES.map(d => p[d.key] || 0);
+    const dcdSumKnown = dcdVals.reduce((a, b) => a + b, 0);
+    const dcdUnknown = Math.max(0, dcdTot - dcdSumKnown);
+    const dcdMax     = Math.max(...dcdVals, dcdUnknown);
     if (dcdMax > 0) {
       html += `<div style="margin-top:7px;margin-bottom:3px;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;letter-spacing:.5px">Miles by Decade Installed</div>`;
       DECADES.forEach((d, i) => {
@@ -972,6 +1033,14 @@ function updateInfo(feat, pinned) {
           <span class="bar-val">${fmtNum(dcdVals[i])}</span>
         </div>`;
       });
+      if (dcdUnknown > 0.05) {
+        const barW = (dcdUnknown / dcdMax * 100).toFixed(0);
+        html += `<div class="decade-row">
+          <span class="decade-lbl" style="color:#aaa;font-style:italic">Unknown</span>
+          <div class="bar-wrap"><div class="bar-inner" style="width:${barW}%;background:#bbb"></div></div>
+          <span class="bar-val" style="color:#aaa">${fmtNum(dcdUnknown)}</span>
+        </div>`;
+      }
     }
 
     const matVals = MATERIALS.map(m => p[m.key] || 0);
@@ -1021,13 +1090,253 @@ function updateInfo(feat, pinned) {
 
   html += `</div>`;
 
-  if (pinned) html += `<p class="pinned-note">Pinned — click territory again or click map to unpin</p>`;
+  if (pinned) {
+    if (eiaId || phmsaKey) {
+      html += `<button class="trends-btn" onclick="openTrendsPanel(currentInfoFeat)">View Trends &#8594;</button>`;
+    }
+    html += `<p class="pinned-note">Pinned — click territory again or click map to unpin</p>`;
+  }
 
   panel.innerHTML = html;
 }
 
 function statRow(label, val) {
   return `<div class="stat-row"><span class="stat-label">${label}</span><span class="stat-val">${val}</span></div>`;
+}
+
+// ── Trends panel ──────────────────────────────────────────────────────────────
+
+function openTrendsPanel(feat) {
+  if (!feat) return;
+  trendsOpenFeat = feat;
+  document.getElementById("trends-panel").classList.add("open");
+  document.getElementById("map").style.right = "380px";
+  setTimeout(() => map.invalidateSize(), 240);
+  renderTrends(feat);
+}
+
+function closeTrendsPanel() {
+  trendsOpenFeat = null;
+  document.getElementById("trends-panel").classList.remove("open");
+  document.getElementById("map").style.right = "0";
+  setTimeout(() => map.invalidateSize(), 240);
+  destroyTrendCharts();
+}
+
+function destroyTrendCharts() {
+  for (const c of Object.values(trendCharts)) {
+    try { c.destroy(); } catch(e) {}
+  }
+  trendCharts = {};
+}
+
+function assembleTrendsData(eiaId, phmsaKey) {
+  const cpi24 = CPI_U[2024];
+  const years = [], nomPrice = [], realPrice = [], totVol = [], perCust = [], ciMiles = [];
+  const dcdPre70 = [], dcd7090 = [], dcd0010 = [], dcd20s = [], dcdUnknown = [];
+  for (let yr = 1997; yr <= 2025; yr++) {
+    const yrStr = String(yr);
+    const ed = eiaId    ? eiaTimeseries?.[eiaId]?.data?.[yrStr]      : null;
+    const pd = phmsaKey ? phmsaTimeseries?.[phmsaKey]?.data?.[yrStr] : null;
+    const cs  = ed?.["Residential Sales [CS]"] ?? null;
+    const vl  = ed?.["Residential Sales [VL]"] ?? null;
+    const ct  = ed?.["Residential Sales [CT]"] ?? null;
+    const cpi = CPI_U[yr];
+    years.push(yr);
+    nomPrice.push(cs && vl && vl > 0 ? cs / vl : null);
+    realPrice.push(cs && vl && vl > 0 && cpi ? (cs / vl) * (cpi24 / cpi) : null);
+    totVol.push(vl ?? null);
+    perCust.push(vl && ct && ct > 0 ? vl / ct : null);
+    if (pd) {
+      const ci = (pd.MMILES_CI || 0) + (pd.MMILES_CI_WR_TOTAL || 0);
+      ciMiles.push(ci > 0 ? ci : null);
+      if (pd.MMILES_BY_DCD_TOTAL > 0) {
+        const pre70 = (pd.MMILES_BY_DCD_PRE1940     || 0) + (pd.MMILES_BY_DCD_1940_TO_1949 || 0)
+                    + (pd.MMILES_BY_DCD_1950_TO_1959 || 0) + (pd.MMILES_BY_DCD_1960_TO_1969 || 0);
+        const d7090 = (pd.MMILES_BY_DCD_1970_TO_1979 || 0) + (pd.MMILES_BY_DCD_1980_TO_1989 || 0)
+                    + (pd.MMILES_BY_DCD_1990_TO_1999  || 0);
+        const d0010 = (pd.MMILES_BY_DCD_2000_TO_2009  || 0) + (pd.MMILES_BY_DCD_2010_TO_2019 || 0);
+        const d20   =  pd.MMILES_BY_DCD_2020_TO_2029  || 0;
+        const unk   = Math.max(0, pd.MMILES_BY_DCD_TOTAL - (pre70 + d7090 + d0010 + d20));
+        dcdPre70.push(pre70); dcd7090.push(d7090); dcd0010.push(d0010);
+        dcd20s.push(d20); dcdUnknown.push(unk);
+      } else {
+        dcdPre70.push(null); dcd7090.push(null); dcd0010.push(null);
+        dcd20s.push(null); dcdUnknown.push(null);
+      }
+    } else {
+      ciMiles.push(null);
+      dcdPre70.push(null); dcd7090.push(null); dcd0010.push(null);
+      dcd20s.push(null); dcdUnknown.push(null);
+    }
+  }
+  return { years, nomPrice, realPrice, totVol, perCust, ciMiles, dcdPre70, dcd7090, dcd0010, dcd20s, dcdUnknown };
+}
+
+function makeStackedAreaChart(canvasId, labels, datasets, yTickFmt) {
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return null;
+  return new Chart(ctx, {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: true, position: "bottom", labels: { boxWidth: 10, font: { size: 9 }, padding: 5 } },
+        tooltip: { mode: "index", intersect: false },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#aaa", font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+          grid: { color: "#f5f5f5" },
+        },
+        y: {
+          ticks: { color: "#aaa", font: { size: 9 }, callback: yTickFmt || (v => v) },
+          grid: { color: "#f5f5f5" },
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+}
+
+function makeLineChart(canvasId, labels, datasets, yTickFmt) {
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return null;
+  return new Chart(ctx, {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: datasets.length > 1, labels: { boxWidth: 10, font: { size: 10 }, padding: 6 } },
+        tooltip: { mode: "index", intersect: false },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#aaa", font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+          grid: { color: "#f5f5f5" },
+        },
+        y: {
+          ticks: { color: "#aaa", font: { size: 9 }, callback: yTickFmt || (v => v) },
+          grid: { color: "#f5f5f5" },
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+}
+
+function renderTrends(feat) {
+  const p       = getEffectiveProps(feat);
+  const eiaId   = p.ID || null;
+  const opId    = p.phmsa_OPERATOR_ID;
+  const stop    = p.phmsa_STOP;
+  const phmsaKey = (opId != null && stop) ? `${opId}_${stop}` : null;
+  const name    = p.Name || p.geo_NAME || p.phmsa_OPERATOR_NAME || "Unknown";
+
+  document.getElementById("trends-title-name").textContent = name;
+  destroyTrendCharts();
+
+  const d = assembleTrendsData(eiaId, phmsaKey);
+
+  const hasCI  = d.ciMiles.some(v => v != null && v > 0);
+  const hasDcd = d.dcdPre70.some(v => v != null && v > 0) || d.dcd7090.some(v => v != null && v > 0)
+              || d.dcd0010.some(v => v != null && v > 0)  || d.dcd20s.some(v => v != null && v > 0);
+
+  const milesTickFmt = v => v != null ? (v >= 1e3 ? (v / 1e3).toFixed(0) + "K" : v.toFixed(0)) : "";
+
+  document.getElementById("trends-body").innerHTML = `
+    <div class="chart-block">
+      <div class="chart-title">Residential Price ($/Mcf)</div>
+      <div class="chart-wrap"><canvas id="tc-price"></canvas></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-title">Residential Consumption</div>
+      <div class="chart-wrap"><canvas id="tc-consump"></canvas></div>
+    </div>
+    ${hasCI ? `<div class="chart-block">
+      <div class="chart-title">Cast Iron Mileage (miles)</div>
+      <div class="chart-wrap"><canvas id="tc-ci"></canvas></div>
+    </div>` : ""}
+    ${hasDcd ? `<div class="chart-block">
+      <div class="chart-title">Pipeline Miles by Installation Era</div>
+      <div class="chart-wrap" style="height:190px"><canvas id="tc-dcd"></canvas></div>
+    </div>` : ""}
+  `;
+
+  const BASE  = { fill: false, tension: 0.3, borderWidth: 2, pointRadius: 2, pointHoverRadius: 4, spanGaps: true };
+  const SBASE = { tension: 0.3, borderWidth: 1, pointRadius: 1, pointHoverRadius: 3, spanGaps: false };
+
+  trendCharts.price = makeLineChart("tc-price", d.years, [
+    { ...BASE, label: "Nominal",      data: d.nomPrice,  borderColor: "#e07020" },
+    { ...BASE, label: "Real (2024$)", data: d.realPrice, borderColor: "#1a3a5c", borderDash: [4, 3] },
+  ], v => v != null ? "$" + v.toFixed(2) : "");
+
+  (function() {
+    const ctx = document.getElementById("tc-consump");
+    if (!ctx) return;
+    trendCharts.consump = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: d.years,
+        datasets: [
+          { ...BASE, label: "Total (MMcf)",        data: d.totVol,  borderColor: "#2a78d6", yAxisID: "y"  },
+          { ...BASE, label: "Per customer (Mcf)",  data: d.perCust, borderColor: "#d4890a", yAxisID: "y2", borderDash: [4, 3] },
+        ],
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, labels: { boxWidth: 10, font: { size: 10 }, padding: 6 } },
+          tooltip: { mode: "index", intersect: false },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#aaa", font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+            grid: { color: "#f5f5f5" },
+          },
+          y: {
+            position: "left",
+            ticks: { color: "#2a78d6", font: { size: 9 }, callback: milesTickFmt },
+            grid: { color: "#f5f5f5" },
+            beginAtZero: true,
+          },
+          y2: {
+            position: "right",
+            ticks: { color: "#d4890a", font: { size: 9 }, callback: v => v != null ? v.toFixed(1) : "" },
+            grid: { drawOnChartArea: false },
+            beginAtZero: true,
+          },
+        },
+      },
+    });
+  })();
+
+  if (hasCI) {
+    trendCharts.ci = makeLineChart("tc-ci", d.years, [
+      { ...BASE, data: d.ciMiles, borderColor: "#c0392b" },
+    ], milesTickFmt);
+  }
+
+  if (hasDcd) {
+    // Pre-compute cumulative sums so fill:'-1' fills between consecutive lines (not back to 0)
+    const add = (a, b) => a.map((v, i) => v != null && b[i] != null ? v + b[i] : null);
+    const cum1 = d.dcdPre70;
+    const cum2 = add(cum1, d.dcd7090);
+    const cum3 = add(cum2, d.dcd0010);
+    const cum4 = add(cum3, d.dcd20s);
+    const cum5 = add(cum4, d.dcdUnknown);
+    trendCharts.dcd = makeStackedAreaChart("tc-dcd", d.years, [
+      { ...SBASE, fill: "origin", label: "Pre-1970",    data: cum1, borderColor: "#8b2500", backgroundColor: "rgba(139,37,0,0.65)"   },
+      { ...SBASE, fill: "-1",     label: "1970s–1990s", data: cum2, borderColor: "#b87a00", backgroundColor: "rgba(184,122,0,0.60)"  },
+      { ...SBASE, fill: "-1",     label: "2000s–2010s", data: cum3, borderColor: "#1b8872", backgroundColor: "rgba(27,136,114,0.55)" },
+      { ...SBASE, fill: "-1",     label: "2020s+",      data: cum4, borderColor: "#2a78d6", backgroundColor: "rgba(42,120,214,0.50)" },
+      { ...SBASE, fill: "-1",     label: "Unknown era", data: cum5, borderColor: "#aaa",    backgroundColor: "rgba(170,170,170,0.45)" },
+    ], milesTickFmt);
+  }
 }
 
 function escHtml(s) {
