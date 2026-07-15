@@ -148,5 +148,23 @@ fullphmsa <- read.csv("all_ng_data/processed/phmsa_all_years.csv")
 
 phmsatimeseries <- sf::st_read("all_ng_data/processed/phmsa_timeseries.json")
 
+eiacheck <- eia176 %>% filter(YEAR == 2010) %>% 
+  filter(LINE >= 1010 & LINE <= 1060) %>% filter(ATYPE == "VL") %>% 
+  group_by(ID, Name) %>% summarise(total_sales = sum(VALUE)) %>% 
+  arrange(desc(total_sales))
+eiacheck$cum_sum <- cumsum(eiacheck$total_sales)
+eiacheck$cum_pct <- eiacheck$cum_sum/max(eiacheck$cum_sum)
+eiacheckpct <- eiacheck %>% filter(cum_pct < 0.95)
+# in 2024, cutoff = 3,080,267 MMcf
+# in 2010, cutoff = 3,128,983 MMcf
+# in 1997, cutoff = 3,521,794 MMcf
+
+
+
+incidents <- readRDS("incident_master.rds")
+
+
+
+
 
 
