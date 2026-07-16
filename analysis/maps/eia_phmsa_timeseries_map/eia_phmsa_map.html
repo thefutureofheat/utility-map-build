@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>EIA / PHMSA Natural Gas Utility Map</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css"/>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
@@ -341,9 +341,10 @@
   </div>
   <div id="incidents-body"></div>
 </div>
-<div id="loading">Loading data&hellip; <small>GeoJSON + timeseries (~150 MB total)</small></div>
+<div id="loading">Loading map&hellip; <small>Streaming tiles + timeseries</small></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3/dist/pmtiles.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -656,11 +657,106 @@ function getValue(p, mode) {
   return null;
 }
 
-function computeDomains(features) {
+function modeColor(value, mode) {
+  if (value == null || !isFinite(value)) return null;
+  const [lo, hi] = DOMAINS[mode] || [0, 1];
+  const t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0;
+  return SCALES[MODES[mode].scale](t);
+}
+
+// ── Map setup ─────────────────────────────────────────────────────────────────
+
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile.bind(protocol));
+
+// Placeholder — replaced at runtime with the deployed R2 URL
+const TILES_BASE = "https://pub-d2cb6d76c09646f9b239e9a1adde7ae1.r2.dev";
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    glyphs: "https://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+    sources: {
+      "carto-bg": {
+        type: "raster",
+        tiles: [
+          "https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png",
+          "https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png",
+          "https://c.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png",
+        ],
+        tileSize: 256,
+        attribution: "© OpenStreetMap contributors © CARTO",
+      },
+      "carto-labels": {
+        type: "raster",
+        tiles: [
+          "https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png",
+          "https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png",
+          "https://c.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png",
+        ],
+        tileSize: 256,
+      },
+    },
+    layers: [
+      { id: "carto-bg-layer",     type: "raster", source: "carto-bg"     },
+      { id: "carto-labels-layer", type: "raster", source: "carto-labels" },
+    ],
+  },
+  center: [-96, 39],
+  zoom: 3.5,
+});
+
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+// ── Layer state ───────────────────────────────────────────────────────────────
+
+let hoveredId        = null;
+let pinnedFeat       = null;
+let currentInfoFeat  = null;
+let trendsOpenFeat   = null;
+let trendCharts      = {};
+let currentMode      = "res_vol";
+let operatorStateMap = {};
+let incidentsData    = null;
+let idMap            = {};   // EIA ID → PHMSA key (e.g. "17600184OK" → "32647_OK")
+let mapLoaded        = false;
+
+// ── Choropleth color expression ───────────────────────────────────────────────
+
+function buildPropsForId(eiaId) {
+  const eiaEntry = eiaTimeseries?.[eiaId];
+  const eiaData  = eiaEntry?.data?.[selectedYear] ?? {};
+  const phmsaKey = idMap[eiaId];
+  const phmsaData = phmsaKey ? (phmsaTimeseries?.[phmsaKey]?.data?.[selectedYear] ?? {}) : {};
+  const p = { ID: eiaId, EIA_state: eiaEntry?.state, ...eiaData };
+  for (const [k, v] of Object.entries(phmsaData)) p["phmsa_" + k] = v;
+  return p;
+}
+
+function rebuildColorExpression() {
+  if (!mapLoaded) return;
+  const pairs = [];
+  for (const eiaId of Object.keys(eiaTimeseries || {})) {
+    const p   = buildPropsForId(eiaId);
+    const val = getValue(p, currentMode);
+    const col = modeColor(val, currentMode);
+    if (col) pairs.push(eiaId, col);
+  }
+  const expr = pairs.length
+    ? ["match", ["get", "ID"], ...pairs, "#e0e0e0"]
+    : "#e0e0e0";
+  map.setPaintProperty("utilities-fill", "fill-color", expr);
+  updateLegend();
+}
+
+// ── Domain computation ────────────────────────────────────────────────────────
+
+function computeDomains() {
   const vals = {};
   for (const k of Object.keys(MODES)) vals[k] = [];
-  for (const feat of features) {
-    const p = getEffectiveProps(feat);
+  for (const eiaId of Object.keys(eiaTimeseries || {})) {
+    const p = buildPropsForId(eiaId);
     for (const k of Object.keys(MODES)) {
       const v = getValue(p, k);
       if (v != null && isFinite(v)) vals[k].push(v);
@@ -672,7 +768,6 @@ function computeDomains(features) {
     const arr = vals[k].sort((a, b) => a - b);
     if (!arr.length) { DOMAINS[k] = [0, 1]; continue; }
     if (m.diverging) {
-      // Symmetric domain centred on 0 so the neutral colour falls at zero
       const absMax = Math.max(
         Math.abs(arr[Math.floor(arr.length * 0.02)]),
         Math.abs(arr[Math.floor(arr.length * 0.98)]),
@@ -687,102 +782,64 @@ function computeDomains(features) {
   }
 }
 
-function modeColor(value, mode) {
-  if (value == null || !isFinite(value)) return null;
-  const [lo, hi] = DOMAINS[mode] || [0, 1];
-  const t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0;
-  return SCALES[MODES[mode].scale](t);
+// ── MapLibre event handlers ───────────────────────────────────────────────────
+
+function setPinnedState(feat, pinned) {
+  if (!feat) return;
+  map.setFeatureState(
+    { source: "utilities", sourceLayer: "utilities", id: feat.properties.ID },
+    { pinned }
+  );
 }
 
-// ── Map setup ─────────────────────────────────────────────────────────────────
-
-const map = L.map("map", { preferCanvas: false }).setView([39, -96], 4);
-
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
-  attribution: "© OpenStreetMap contributors © CARTO", maxZoom: 18,
-}).addTo(map);
-
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
-  attribution: "", maxZoom: 18, pane: "shadowPane",
-}).addTo(map);
-
-// ── Layer state ───────────────────────────────────────────────────────────────
-
-let geojsonLayer     = null;
-let pinnedFeat       = null;
-let currentInfoFeat  = null;
-let trendsOpenFeat   = null;
-let trendCharts      = {};
-let currentMode      = "res_vol";
-let allFeatures      = null;
-let operatorStateMap = {};
-let incidentsData    = null;
-
-function bboxArea(feat) {
-  try {
-    const coords = [];
-    (function collect(c) {
-      if (typeof c[0] === "number") { coords.push(c); return; }
-      c.forEach(collect);
-    })(feat.geometry.coordinates);
-    if (!coords.length) return 0;
-    const lons = coords.map(c => c[0]), lats = coords.map(c => c[1]);
-    return (Math.max(...lons) - Math.min(...lons)) * (Math.max(...lats) - Math.min(...lats));
-  } catch { return 0; }
+function setHoveredState(id, hovered) {
+  if (id == null) return;
+  map.setFeatureState(
+    { source: "utilities", sourceLayer: "utilities", id },
+    { hovered }
+  );
 }
 
-function styleFeature(feat) {
-  const p  = getEffectiveProps(feat);
-  const ft = p.feature_type || "geo_nomatch";
-  const v  = getValue(p, currentMode);
-  const fill = modeColor(v, currentMode);
+map.on("mousemove", "utilities-fill", (e) => {
+  if (pinnedFeat) return;
+  if (!e.features.length) return;
+  const feat = e.features[0];
+  const id   = feat.properties.ID;
+  if (hoveredId !== null && hoveredId !== id) setHoveredState(hoveredId, false);
+  hoveredId = id;
+  setHoveredState(id, true);
+  map.getCanvas().style.cursor = "pointer";
+  updateInfo(feat, false);
+});
 
-  return {
-    fillColor:   fill || "#e0e0e0",
-    fillOpacity: fill ? 0.72 : 0.28,
-    color:       ft === "geo_nomatch" ? "#bbb" : "#555",
-    weight:      ft === "geo_nomatch" ? 0.5 : 1,
-    dashArray:   (ft === "geo_nomatch" || ft === "phmsa_only") ? "4,3" : null,
-  };
-}
+map.on("mouseleave", "utilities-fill", () => {
+  if (pinnedFeat) return;
+  if (hoveredId !== null) { setHoveredState(hoveredId, false); hoveredId = null; }
+  map.getCanvas().style.cursor = "";
+  updateInfo(null, false);
+});
 
-function highlightStyle() {
-  return { weight: 2.5, color: "#222", fillOpacity: 0.88 };
-}
-
-function onEachFeature(feat, layer) {
-  layer.on({
-    mouseover(e) {
-      if (pinnedFeat) return;
-      e.target.setStyle(highlightStyle());
-      updateInfo(feat, false);
-    },
-    mouseout(e) {
-      if (pinnedFeat) return;
-      geojsonLayer.resetStyle(e.target);
-      updateInfo(null, false);
-    },
-    click(e) {
-      L.DomEvent.stopPropagation(e);
-      if (pinnedFeat === feat) {
-        pinnedFeat = null;
-        geojsonLayer.resetStyle(e.target);
-        updateInfo(null, false);
-      } else {
-        if (pinnedFeat) geojsonLayer.resetStyle();
-        pinnedFeat = feat;
-        e.target.setStyle(highlightStyle());
-        updateInfo(feat, true);
-        if (trendsOpenFeat) openTrendsPanel(feat);
-      }
-    },
-  });
-}
-
-map.on("click", () => {
-  if (pinnedFeat) {
+map.on("click", "utilities-fill", (e) => {
+  if (!e.features.length) return;
+  const feat = e.features[0];
+  if (pinnedFeat && pinnedFeat.properties.ID === feat.properties.ID) {
+    setPinnedState(pinnedFeat, false);
     pinnedFeat = null;
-    if (geojsonLayer) geojsonLayer.resetStyle();
+    updateInfo(null, false);
+  } else {
+    if (pinnedFeat) setPinnedState(pinnedFeat, false);
+    pinnedFeat = feat;
+    setPinnedState(feat, true);
+    updateInfo(feat, true);
+    if (trendsOpenFeat) openTrendsPanel(feat);
+  }
+  e.originalEvent.stopPropagation();
+});
+
+map.on("click", (e) => {
+  if (pinnedFeat && !e.features?.length) {
+    setPinnedState(pinnedFeat, false);
+    pinnedFeat = null;
     updateInfo(null, false);
   }
 });
@@ -790,8 +847,7 @@ map.on("click", () => {
 // ── Apply year ────────────────────────────────────────────────────────────────
 
 function applyYear() {
-  if (!geojsonLayer) return;
-  geojsonLayer.setStyle(styleFeature);
+  rebuildColorExpression();
   if (pinnedFeat) updateInfo(pinnedFeat, true);
   updateYearAvail();
   updateHeaderSub();
@@ -814,8 +870,17 @@ function updateYearAvail() {}
 
 // ── Data load ─────────────────────────────────────────────────────────────────
 
-const geoPromise = fetch("eia176_phmsa_for_mapping.geojson")
-  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+// Fetch incidents.json early — small file, needed for click panel
+fetch("incidents.json")
+  .then(r => r.json())
+  .then(d => { incidentsData = d; })
+  .catch(() => {});
+
+// Fetch id_map.json — maps EIA ID → PHMSA key for choropleth join
+fetch("id_map.json")
+  .then(r => r.json())
+  .then(d => { idMap = d; })
+  .catch(() => {});
 
 const phmsaPromise = fetch("phmsa_timeseries.json")
   .then(r => r.json()).catch(() => null);
@@ -823,59 +888,89 @@ const phmsaPromise = fetch("phmsa_timeseries.json")
 const eiaPromise = fetch("eia_timeseries.json")
   .then(r => r.json()).catch(() => null);
 
-fetch("incidents.json")
-  .then(r => r.json())
-  .then(d => { incidentsData = d; })
-  .catch(() => {});
+// ── MapLibre source + layers (added once the style is loaded) ─────────────────
 
-geoPromise
-  .then(data => {
-    document.getElementById("loading").style.display = "none";
+map.on("load", () => {
+  mapLoaded = true;
+  document.getElementById("loading").style.display = "none";
 
-    // Drop territory-only polygons and non-natural-gas operators
-    allFeatures = data.features.filter(f => {
-      const p = f.properties;
-      if ((p.feature_type || "geo_nomatch") === "geo_nomatch") return false;
-      const commodity = p.phmsa_COMMODITY;
-      if (commodity && commodity !== "Natural Gas") return false;
-      return true;
-    });
-
-    // Build lookup: phmsa_OPERATOR_ID → [states] for multi-state detection
-    operatorStateMap = {};
-    for (const feat of allFeatures) {
-      const p = feat.properties;
-      const opId = p.phmsa_OPERATOR_ID;
-      const stop = p.phmsa_STOP;
-      if (opId != null && stop) {
-        if (!operatorStateMap[opId]) operatorStateMap[opId] = [];
-        if (!operatorStateMap[opId].includes(stop)) operatorStateMap[opId].push(stop);
-      }
-    }
-
-    computeDomains(allFeatures);  // domains from GeoJSON data (static reference scale)
-    allFeatures.sort((a, b) => bboxArea(b) - bboxArea(a));
-
-    geojsonLayer = L.geoJSON({ type: "FeatureCollection", features: allFeatures }, {
-      style: styleFeature,
-      onEachFeature,
-    }).addTo(map);
-
-    updateLegend();
-    updateHeaderSub();
-  })
-  .catch(err => {
-    const el = document.getElementById("loading");
-    el.style.background = "#fff0f0";
-    el.innerHTML = `<strong>Error loading data:</strong> ${err.message}<br>
-      <small>Make sure the server is running:<br>
-      <code>cd resources/energymap && python3 serve.py</code></small>`;
+  map.addSource("utilities", {
+    type: "vector",
+    url: `pmtiles://${TILES_BASE}/utilities.pmtiles`,
+    promoteId: { utilities: "ID" },
   });
+
+  // Fill layer — choropleth color set by rebuildColorExpression()
+  map.addLayer({
+    id: "utilities-fill",
+    type: "fill",
+    source: "utilities",
+    "source-layer": "utilities",
+    filter: ["!=", ["get", "feature_type"], "geo_nomatch"],
+    paint: {
+      "fill-color": "#e0e0e0",
+      "fill-opacity": [
+        "case",
+        ["any",
+          ["boolean", ["feature-state", "pinned"], false],
+          ["boolean", ["feature-state", "hovered"], false]
+        ], 0.88,
+        0.72
+      ],
+    },
+  }, "carto-labels-layer");
+
+  // Stroke layer
+  map.addLayer({
+    id: "utilities-stroke",
+    type: "line",
+    source: "utilities",
+    "source-layer": "utilities",
+    filter: ["!=", ["get", "feature_type"], "geo_nomatch"],
+    paint: {
+      "line-color": [
+        "case",
+        ["any",
+          ["boolean", ["feature-state", "pinned"], false],
+          ["boolean", ["feature-state", "hovered"], false]
+        ], "#222",
+        "#555"
+      ],
+      "line-width": [
+        "case",
+        ["any",
+          ["boolean", ["feature-state", "pinned"], false],
+          ["boolean", ["feature-state", "hovered"], false]
+        ], 2.5,
+        1
+      ],
+    },
+  }, "carto-labels-layer");
+
+  map.getCanvas().style.cursor = "";
+  updateLegend();
+  updateHeaderSub();
+});
+
+// ── Timeseries — loaded in background; enable slider + colors when ready ──────
 
 Promise.all([phmsaPromise, eiaPromise]).then(([phmsa, eia]) => {
   phmsaTimeseries = phmsa;
   eiaTimeseries   = eia;
   timeseriesReady = true;
+
+  // Build operatorStateMap from PHMSA timeseries keys (e.g. "32647_OK")
+  operatorStateMap = {};
+  for (const key of Object.keys(phmsaTimeseries || {})) {
+    const under = key.lastIndexOf("_");
+    if (under < 0) continue;
+    const opId = key.slice(0, under);
+    const stop  = key.slice(under + 1);
+    if (!operatorStateMap[opId]) operatorStateMap[opId] = [];
+    if (!operatorStateMap[opId].includes(stop)) operatorStateMap[opId].push(stop);
+  }
+
+  computeDomains();
 
   const slider = document.getElementById("yearSlider");
   slider.disabled = false;
@@ -907,7 +1002,7 @@ function updateLegend() {
 
 document.getElementById("colorMode").addEventListener("change", function () {
   currentMode = this.value;
-  if (geojsonLayer) geojsonLayer.setStyle(styleFeature);
+  rebuildColorExpression();
   updateLegend();
 });
 
