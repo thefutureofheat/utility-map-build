@@ -38,7 +38,7 @@ except ImportError:
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 XLSX_PATH   = "../data/sources/gasfinancials.xlsx"
-GEO_IN      = "../data/base/gas_territories.geojson"
+GEO_IN      = "../../utility_territories/raw/gas_territories.geojson"
 GEO_OUT     = "../data/processed/gas_territories_v2.geojson"
 
 # ── Normalization ─────────────────────────────────────────────────────────────

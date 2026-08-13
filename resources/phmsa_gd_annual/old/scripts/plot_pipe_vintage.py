@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW  = os.path.join(HERE, '..', 'raw')
+RAW  = os.path.join(HERE, '..', '..', 'raw')
 OUT  = os.path.join(HERE, '..', 'outputs')
 DIR  = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 

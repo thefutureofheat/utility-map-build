@@ -31,9 +31,9 @@ MIN_COVERAGE_PCT = 0.01   # 1% minimum — utilities covering less than this are
 # ─────────────────────────────────────────────
 
 print("Loading files...")
-counties = gpd.read_file("../data/base/counties.geojson")
+counties = gpd.read_file("../../utility_territories/raw/counties.geojson")
 electric = gpd.read_file("../data/base/electric_territories.geojson")
-gas      = gpd.read_file("../data/base/gas_territories.geojson")
+gas      = gpd.read_file("../../utility_territories/raw/gas_territories.geojson")
 
 # Reproject to a equal-area CRS for accurate area calculations
 # EPSG:5070 = Conus Albers, good for contiguous US

@@ -9,10 +9,10 @@ Two-step pipeline:
      CSV on (LOCATION == STOP, NAME ~ OPERATOR_NAME), using fuzzy name
      matching at 85% similarity for names that don't match exactly.
 
-Outputs:
-  data/base/gas_territories_with_location.geojson   -- step 1 result
-  data/processed/gas_territories_phmsa_2024.geojson  -- step 2 result
-  data/processed/fuzzy_matches_review.csv            -- fuzzy matches flagged for review
+Outputs, all written beside this script in the map build folder:
+  gas_territories_with_location.geojson   -- step 1 result
+  gas_territories_phmsa_2024.geojson      -- step 2 result, consumed by build_eia176_phmsa_for_mapping.py
+  fuzzy_matches_review.csv                -- fuzzy matches flagged for review
 
 Fuzzy matches are scored 0-100. Matches below FUZZY_REVIEW_THRESHOLD are written
 to fuzzy_matches_review.csv so you can inspect and correct them manually.
@@ -31,24 +31,27 @@ from rapidfuzz import process, fuzz
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.normpath(os.path.join(
-    BASE, "../../resources/energymap/data"
-))
-GAS_GEOJSON   = os.path.join(REPO, "base/gas_territories.geojson")
-COUNTIES_GEOJSON = os.path.join(REPO, "base/counties.geojson")
-PHMSA_CSV = os.path.normpath(os.path.join(
-    BASE,
-    "../../resources/phmsa_gd_annual/"
-    "annual_gas_distribution_2010_present/GD AR 2024.csv"
-))
-OUT_LOCATION      = os.path.join(REPO, "base/gas_territories_with_location.geojson")
-OUT_MERGED        = os.path.join(REPO, "processed/gas_territories_phmsa_2024.geojson")
-OUT_FUZZY_REVIEW  = os.path.join(REPO, "processed/fuzzy_matches_review.csv")
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES  = os.path.normpath(os.path.join(HERE, "../../../resources"))
+
+# Inputs are raw source data; outputs land HERE, in the map build. This script performs a
+# cross-source merge — territory geometry joined to PHMSA attributes by state and fuzzy name
+# match — so by the convention of resources/ it does not belong in a data folder. It used to
+# live in "merging eia phmsa geojson/" and write into resources/energymap/data/, with a REPO
+# path that resolved to analysis/resources/... and therefore did not exist: the script could
+# not run, and the merge products in energymap/data were stale leftovers from an older layout.
+GAS_GEOJSON      = os.path.join(RES, "utility_territories/raw/gas_territories.geojson")
+COUNTIES_GEOJSON = os.path.join(RES, "utility_territories/raw/counties.geojson")
+PHMSA_CSV        = os.path.join(RES, "phmsa_gd_annual/raw/"
+                                     "annual_gas_distribution_2010_present/GD AR 2024.csv")
+
+OUT_LOCATION      = os.path.join(HERE, "gas_territories_with_location.geojson")
+OUT_MERGED        = os.path.join(HERE, "gas_territories_phmsa_2024.geojson")
+OUT_FUZZY_REVIEW  = os.path.join(HERE, "fuzzy_matches_review.csv")
 FUZZY_REVIEW_CSV  = OUT_FUZZY_REVIEW  # same file — written first run, read on subsequent runs
 # Permanent ledger of rejected pairs — never overwritten, only appended.
 # Ensures rejections survive across reruns even if the pair drops out of the fuzzy log.
-REJECTIONS_LEDGER = os.path.join(REPO, "processed/fuzzy_rejections_ledger.csv")
+REJECTIONS_LEDGER = os.path.join(HERE, "fuzzy_rejections_ledger.csv")
 
 FUZZY_THRESHOLD        = 75   # minimum similarity score (0-100) to accept a name match
 FUZZY_REVIEW_THRESHOLD = 95   # matches below this score are flagged for manual review

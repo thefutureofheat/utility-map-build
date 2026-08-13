@@ -13,9 +13,8 @@ and the column naming over time, which is why `raw/` has three directories rathe
 ## Layout
 
 ```
-raw/       exactly what PHMSA published, three eras, unmodified
-scripts/   standalone analyses that read raw/ and write figures to outputs/
-outputs/   figures produced by those scripts
+raw/   exactly what PHMSA published, three eras, unmodified
+old/   a superseded analysis project, kept for reference only
 ```
 
 There is deliberately **no `processed/`** — see "Where the consolidation lives" below.
@@ -31,18 +30,6 @@ There is deliberately **no `processed/`** — see "Where the consolidation lives
 Each directory also holds the **form field specification** for its era — the authority for
 what any column means. The 2010-present directory has two, for form revisions 5-2021 and
 6-2023; they agree on every field the map uses.
-
-### scripts/
-
-Not a numbered pipeline. These are standalone analyses, each reading `raw/` directly and
-writing a figure to `outputs/`:
-
-`plot_pipe_miles.py`, `plot_pipe_vintage.py`, `make_vintage_gif.py`,
-`make_top20_vintage.py`, `make_regional_vintage.py`, `make_panel_corrected.py`,
-`make_replacement_estimates.py`
-
-Run any of them from anywhere; they resolve `../raw` and `../outputs` from their own
-location.
 
 ## Where the consolidation lives
 
@@ -72,7 +59,6 @@ the new file into `raw/annual_gas_distribution_2010_present/`, then rebuild the 
 | `build_state_download.py` (map build) | same, via that module, pre-deduplication |
 | `merge_phmsa_geojson.py` (map build) | the latest year only, for territory attributes |
 | `coverage_tools/` | all three |
-| `scripts/` here | all three, for figures |
 
 ## Gotchas
 

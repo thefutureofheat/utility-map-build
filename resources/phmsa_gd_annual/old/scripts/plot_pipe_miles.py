@@ -9,7 +9,7 @@ import matplotlib.ticker as mticker
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW  = os.path.join(HERE, '..', 'raw')
+RAW  = os.path.join(HERE, '..', '..', 'raw')
 OUT  = os.path.join(HERE, '..', 'outputs')
 
 # ── helpers ──────────────────────────────────────────────────────────────────

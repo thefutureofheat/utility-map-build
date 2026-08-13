@@ -29,7 +29,7 @@ from collections import defaultdict
 
 HERE     = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "..")
-GEOJSON  = os.path.join(HERE, "../../../resources/energymap/data/processed/gas_territories_phmsa_2024.geojson")
+GEOJSON  = os.path.join(HERE, "../eia_phmsa_timeseries_map/gas_territories_phmsa_2024.geojson")
 
 PASS1_THRESHOLD = 80  # EIA → PHMSA
 PASS2_THRESHOLD = 75  # PHMSA → EIA (reverse pass for unmatched PHMSA operators)

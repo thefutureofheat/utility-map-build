@@ -22,7 +22,7 @@ import os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 MERGED   = os.path.join(HERE, "eia176_geojson_merged.geojson")
-SOURCE   = os.path.join(HERE, "../../../resources/energymap/data/processed/gas_territories_phmsa_2024.geojson")
+SOURCE   = os.path.join(HERE, "gas_territories_phmsa_2024.geojson")
 OUT = os.path.join(HERE, "../eia_phmsa_timeseries_map/eia176_phmsa_for_mapping.geojson")
 
 # ── 1. Load source PHMSA GeoJSON ──────────────────────────────────────────────
