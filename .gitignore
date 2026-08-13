@@ -1,13 +1,21 @@
 # ── Generated data files (too large for git; run builder scripts to regenerate) ──
 
-# Map data outputs — generated files (run builder scripts to regenerate)
-analysis/maps/eia_phmsa_timeseries_map/*.json
-!analysis/maps/eia_phmsa_timeseries_map/predecessor_map.json
-!analysis/maps/eia_phmsa_timeseries_map/id_map.json
-analysis/maps/eia_phmsa_timeseries_map/suggested_predecessors.csv
-analysis/maps/eia_phmsa_timeseries_map/*.geojson
-analysis/maps/eia_phmsa_timeseries_map/phmsa_all_years.csv
-analysis/maps/merging eia phmsa geojson/*.geojson
+# Map build — generated data. Regenerate with the sNN_ scripts in scripts/.
+# NOTE: patterns must name the subfolder. A bare *.json under the build folder does NOT
+# match final/ or intermediate/ — that is how 400 MB briefly became tracked.
+analysis/maps/eia_phmsa_timeseries_map/intermediate/
+analysis/maps/eia_phmsa_timeseries_map/final/eia_timeseries.json
+analysis/maps/eia_phmsa_timeseries_map/final/phmsa_timeseries.json
+analysis/maps/eia_phmsa_timeseries_map/coverage_tools/suggested_predecessors.csv
+
+# TRACKED on purpose, do not add ignore rules for these:
+#   inputs/            hand-curated research — the whole point of version control
+#   final/poly_map.json, final/affordability.json   small and reviewable
+#   final/incidents.json                            has no builder, so effectively source
+#   final/downloads/*.csv                           small, and worth diffing per state
+
+
+# EIA labelled panel — 95 MB, rebuild with resources/eia176/scripts/s01_build_labeled_panel.py
 resources/eia176/processed/all_data_176_labeled.csv
 
 # Raw EIA bulk download CSVs (~50–200 MB each)
@@ -20,6 +28,9 @@ resources/eia176/raw/all_data_191.csv
 resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present/
 resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009/
 resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003/
+
+# Territory geometry as published — large, and re-downloadable from EIA/Census
+resources/utility_territories/raw/*.geojson
 
 # Energymap pipeline data (large GeoJSON and cache files)
 resources/old/energymap/data/
