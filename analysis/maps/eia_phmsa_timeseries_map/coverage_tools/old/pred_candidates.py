@@ -5,12 +5,12 @@ A mapped utility whose series starts late is a candidate: some other entity in
 the same state whose series ENDS just before it starts is a likely predecessor.
 Ranked by the volume/mileage the predecessor would actually add to the map.
 """
-import json, re
+import json, os, re
 from collections import defaultdict
 from rapidfuzz import fuzz
 
-GD = "/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.com/Shared drives/Intern & Fellow Projects/Kiera"
-MAPD = f"{GD}/analysis/maps/eia_phmsa_timeseries_map"
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAPD = os.path.abspath(os.path.join(HERE, "../.."))
 DOC = "/tmp/utility-map/docs"
 
 STOP = re.compile(r"\b(CITY|CITIES|TOWN|VILLAGE|BOROUGH|OF|THE|AND|INC|LLC|LP|CO|CORP|"

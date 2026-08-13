@@ -26,8 +26,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 SMI  = os.path.join(HERE, "..", "data", "smi_panel.csv")
 FPL  = os.path.join(HERE, "..", "data", "fpl_panel.csv")
-GD   = ("/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.com/"
-        "Shared drives/Intern & Fellow Projects/Kiera")
+GD   = os.path.abspath(os.path.join(HERE, "../../.."))
 AFF  = os.path.join(GD, "analysis/maps/eia_phmsa_timeseries_map/utility-map/docs/affordability.json")
 
 NO_FPL = {"AK", "HI"}      # not in the ASPE contiguous-states table

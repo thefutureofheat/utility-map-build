@@ -8,11 +8,12 @@ map polygon, including predecessors backfilled into a reachable successor.
 import os, sys, json, glob, importlib.util
 import pandas as pd
 
-GD = "/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.com/Shared drives/Intern & Fellow Projects/Kiera"
-MAPD = f"{GD}/analysis/maps/eia_phmsa_timeseries_map"
-PHD = f"{GD}/resources/phmsa_gd_annual"
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAPD = os.path.abspath(os.path.join(HERE, ".."))
+GD = os.path.abspath(os.path.join(MAPD, "../../.."))
+PHD = f"{GD}/resources/phmsa_gd_annual/raw"
 
-spec = importlib.util.spec_from_file_location("bpt", f"{MAPD}/s06_build_phmsa_timeseries.py")
+spec = importlib.util.spec_from_file_location("bpt", f"{MAPD}/scripts/s06_build_phmsa_timeseries.py")
 m = importlib.util.module_from_spec(spec); sys.modules["bpt"] = m
 spec.loader.exec_module(m)
 
@@ -34,7 +35,10 @@ for k, v in pm.items():
     if k.startswith("_") or not isinstance(v, dict):
         continue
     if k in reach:
-        reach.update(v.get("predecessors", []))
+        # a spec is a plain key, or {"id":..,"from":..,"to":..} when it supplies only
+        # some years — normalise to the key, the same way s07 does
+        reach.update(spec["id"] if isinstance(spec, dict) else spec
+                     for spec in v.get("predecessors", []))
 print(f"reachable PHMSA keys: {len(reach)}")
 
 f2010 = sorted(glob.glob(f"{PHD}/annual_gas_distribution_2010_present/annual_gas_distribution_20*.xlsx"))

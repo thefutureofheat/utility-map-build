@@ -4,7 +4,8 @@
 Interactive US energy infrastructure web map built with Leaflet.js. Combines utility service territories, county-level heating fuel data, NOAA climate normals, design temperatures, and gas utility financials into a single map application.
 
 **Primary file:** `outputs/maps/energy-map_0218_3.html` (48 KB)
-**Location:** `/Users/noahrauschkolb/Documents/energymap/`
+**Location:** this folder. It was originally developed outside this repo on another
+machine, so scripts here may still expect a different layout — see `../README.md`.
 
 ## Directory Structure
 

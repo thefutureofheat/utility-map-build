@@ -1,4 +1,4 @@
-#!/Users/noahrauschkolb/Documents/energymap/venv/bin/python3
+#!/usr/bin/env python3
 """
 5_join_gas_financials.py
 ========================

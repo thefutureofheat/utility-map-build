@@ -6,6 +6,7 @@ Output: outputs/maps/fuel_oil_propane_pct.png
 """
 
 import json
+import os
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -13,7 +14,7 @@ from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 import numpy as np
 
-BASE = "/Users/noahrauschkolb/Documents/Claude/energymap"
+BASE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 # ── Load data ──────────────────────────────────────────────────────────────────
 print("Loading data...")

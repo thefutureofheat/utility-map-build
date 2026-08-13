@@ -62,3 +62,14 @@ Thumbs.db
 # Nested git repositories — tracked in their own right, never as gitlinks here
 analysis/maps/eia_phmsa_timeseries_map/utility-map/
 resources/old/Heating Fuel Mapping/
+
+# ── Machine-local, never shared ────────────────────────────────────────────────
+# Claude Code permission grants. Per-machine by design, and they accumulate the
+# absolute home paths of whoever ran them — including people who are not you.
+# .claude/launch.json IS shared (HOW_TO_OPEN_MAP.txt documents it); settings are not.
+**/.claude/settings.local.json
+
+# R console state — records the working directory and stray commands
+.Rhistory
+.RData
+.Rapp.history

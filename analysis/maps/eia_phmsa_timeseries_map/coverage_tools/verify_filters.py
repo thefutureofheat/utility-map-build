@@ -7,11 +7,13 @@ The expressions are lifted verbatim from index.html; a tiny evaluator supports
 just the operators they use (any / != / == / match / concat / to-string /
 coalesce / get).
 """
-import json, re, sys
+import json, os, re, sys
 
-GD = "/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.com/Shared drives/Intern & Fellow Projects/Kiera"
-MAPD = f"{GD}/analysis/maps/eia_phmsa_timeseries_map"
-HTML = "/tmp/utility-map/docs/index.html"
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAPD = os.path.abspath(os.path.join(HERE, ".."))
+# the source of truth, not the deployed copy — utility-map/ is a separate repo and
+# may not be cloned, whereas this file always exists
+HTML = f"{MAPD}/eia_phmsa_map.html"
 
 # tippecanoe keeps only properties that are present; mirror that by dropping Nones
 TILE_KEYS = ["geo_NAME", "STATE", "TYPE", "geo_LOCATION", "match_type",
@@ -66,7 +68,9 @@ def main():
     # sanity: the html really contains these shapes
     html = open(HTML).read()
     assert '["!=", ["get", "feature_type"], "geo_nomatch"]' in html.replace("'", '"')
-    assert "overrideVisibilityFilter" in html and "utilities-highlight" in html
+    # the layers are utilities-fill / utilities-stroke; an earlier version of the map
+    # also had utilities-highlight, which no longer exists
+    assert "overrideVisibilityFilter" in html and "utilities-fill" in html
 
     old_vis = new_vis = 0
     newly, wrongly = [], []
