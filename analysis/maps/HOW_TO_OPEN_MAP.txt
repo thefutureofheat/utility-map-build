@@ -1,85 +1,107 @@
-HOW TO OPEN THE GAS INFRASTRUCTURE MAPS
-========================================
+HOW TO OPEN THE GAS UTILITY MAP
+================================
 
-Two maps are available:
+JUST WANT TO LOOK AT THE MAP?
+-----------------------------
+Open this in any browser. Nothing to install, nothing to run:
 
-  vintage_map_v3.html  — pipe age & material choropleth (PHMSA data only)
-  eia_phmsa_map.html   — full utility map: pipe age, materials, sales data
-                         (EIA Form 176 + PHMSA, with switchable color modes)
+    https://thefutureofheat.github.io/utility-map/
 
-Both maps load large data files (~60 MB) from a local server. You cannot
-open them by double-clicking — you must run the server first.
+That is the real map, fully working. Use it unless you are editing the code.
 
 
-REQUIREMENTS
-------------
-- Python 3 must be installed. To check, open a terminal and run:
+READ THIS BEFORE RUNNING IT LOCALLY
+------------------------------------
+The local server CANNOT draw the map. You will get a grey screen and the
+message "Map is taking longer than expected."
+
+That is expected, not a fault you introduced. The territory shapes come from a
+280 MB tileset hosted on Cloudflare R2, and that bucket only accepts requests
+from https://thefutureofheat.github.io. From localhost the tiles are refused,
+so no polygons render — and with nothing to click, the info panel cannot be
+tested either.
+
+So the local server is useful for checking page layout, the sidebar, the
+legend, and the browser console for errors. It is NOT useful for checking
+anything that needs the map itself. For that, deploy and check the live URL.
+
+
+RUNNING IT LOCALLY
+------------------
+Requirements: Python 3. Check with:
+
     python3 --version
-  If not installed, download it from https://www.python.org/downloads/
 
+If it is missing, get it from https://www.python.org/downloads/
 
-STEP 1 — Open a terminal
--------------------------
-Mac:   open Spotlight (Cmd+Space), type "Terminal", press Enter
-Windows: press Win+R, type "cmd", press Enter
+STEP 1 — open a terminal
+    Mac:      Cmd+Space, type "Terminal", press Enter
+    Windows:  Win+R, type "cmd", press Enter
 
-
-STEP 2 — Navigate to the Kiera folder
----------------------------------------
-In the terminal, type the following and press Enter:
+STEP 2 — go to the Kiera folder
 
     cd "path/to/Intern & Fellow Projects/Kiera"
 
-Replace "path/to/" with the actual path to the shared drive on your machine.
-(On Mac with Google Drive, it is typically something like:
-  /Users/yourname/Library/CloudStorage/GoogleDrive-.../Shared drives/Intern & Fellow Projects/Kiera
-On Windows it may appear as a mapped drive letter, e.g. G:\Shared drives\...)
+Replace "path/to/" with the real path on your machine. On a Mac with Google
+Drive that looks roughly like:
+
+    /Users/yourname/Library/CloudStorage/GoogleDrive-.../Shared drives/Intern & Fellow Projects/Kiera
+
+On Windows it may be a mapped drive, e.g. G:\Shared drives\...
+
+STEP 3 — start the server
+
+    python3 -m http.server 8765 --directory analysis/maps/eia_phmsa_timeseries_map/utility-map/docs
+
+Leave the terminal open; the server must keep running.
+
+Note it serves utility-map/docs/, NOT the build folder. docs/ holds the
+deployed copies side by side, which is the flat arrangement the page's
+fetch() calls expect. The build folder keeps its data in inputs/,
+intermediate/ and final/ subfolders, so serving that would 404.
+
+If you use Claude Code, the same thing is preconfigured as the launch config
+named "eia-phmsa-map" and you can start it from there instead.
+
+STEP 4 — open it
+
+    http://localhost:8765/
+
+Do NOT double-click the HTML file or use File > Open. That loads it as a
+file:// URL, which blocks the data fetches and gives
+"Error loading data: Failed to fetch".
+
+Allow 10-30 seconds: docs/ is about 95 MB, most of it one 71 MB JSON.
+
+STEP 5 — stop the server
+    Ctrl+C in the terminal.
 
 
-STEP 3 — Start the server
----------------------------
-Run:
+EDITING THE MAP
+---------------
+Edit analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html — that is the
+source of truth. Never edit utility-map/docs/index.html; it gets overwritten.
 
-    python3 -m http.server 8765 --directory analysis/maps/eia_phmsa_timeseries_map
+Then, from the eia_phmsa_timeseries_map/scripts folder:
 
-You should see:
-    Serving project root at http://localhost:8000
+    python3 s11_deploy.py --write     copies the source into utility-map/docs/
+    (commit and push from utility-map/, which is a separate repository)
+    python3 s12_verify_deploy.py      confirms the live site matches
 
-      ► EIA/PHMSA map:  http://localhost:8000/analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
-
-    Press Ctrl+C to stop.
-
-Leave this terminal window open. The server must stay running while you use
-the map.
-
-
-STEP 4 — Open the map
------------------------
-Copy the URL printed by the server into your browser's address bar:
-
-    http://localhost:8000/analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html
-
-IMPORTANT: Do NOT open the HTML file by double-clicking it in Finder/Explorer
-or using File > Open in the browser. That loads it as a file:// URL, which
-blocks the data fetches and causes "Error loading data: Failed to fetch".
-You must use the http://localhost URL above.
-
-Allow 5–15 seconds for the ~150 MB of data to load on first open.
-
-
-STEP 5 — Stop the server when done
-------------------------------------
-Go back to the terminal and press Ctrl+C.
+See analysis/maps/eia_phmsa_timeseries_map/README.md for the full pipeline.
 
 
 TROUBLESHOOTING
 ---------------
-- "python3: command not found" — try "python" instead of "python3"
-- Map shows "Error loading data: Failed to fetch" — you likely opened the file
-  directly instead of via the localhost URL. Close the tab and use the
-  http://localhost:8000/... URL from Step 4 instead.
-- Map shows "Error loading data: HTTP 404" — the server is running from the
-  wrong directory. Make sure you cd'd to the Kiera folder in Step 2 before
-  running the server.
-- Port already in use — run: python3 -m http.server 8080 --directory analysis/maps/eia_phmsa_timeseries_map
-  Then access the map at http://localhost:8080/.../eia_phmsa_map.html
+- Grey screen, "Map is taking longer than expected" — expected on localhost.
+  See the warning above. Check the live URL instead.
+- "python3: command not found" — try "python" instead of "python3".
+- "Error loading data: Failed to fetch" — you opened the file directly rather
+  than through http://localhost:8765/.
+- "HTTP 404" on the data files — the --directory argument is wrong. It must
+  point at utility-map/docs, not the build folder.
+- Port already in use — use another, and match it in the URL:
+    python3 -m http.server 8080 --directory analysis/maps/eia_phmsa_timeseries_map/utility-map/docs
+  then open http://localhost:8080/
+- Old maps in analysis/maps/old/ do not work. Several fetch data from folders
+  that have since moved. They are kept for reference only.
