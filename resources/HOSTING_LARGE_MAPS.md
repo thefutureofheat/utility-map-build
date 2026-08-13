@@ -4,7 +4,7 @@
 the browser loads only what's on screen ("dynamic loading") instead of downloading
 everything up front.
 
-**Reference implementation:** `Heating Fuel Mapping/` in this folder — a MapLibre GL map of
+**Reference implementation:** `old/Heating Fuel Mapping/` in this folder — a MapLibre GL map of
 census-tract heating fuel shares, live at
 [noahraus.github.io/heating-fuel-map](https://noahraus.github.io/heating-fuel-map/). Every
 step below is grounded in that project's actual files (`build/build_tiles.sh`,
