@@ -30,7 +30,6 @@ scripts/     how raw becomes processed, numbered in run order
 | `all_other_176.csv` | footnotes and free-text fields |
 | `all_data_191.csv` | EIA Form 191, underground storage. Not used by the map |
 | `line_crosswalk.csv` | line code → human-readable description. Hand-maintained here, not from EIA |
-| `NG_PRI_SUM_A_EPG0_PG1_DMCF_A.xls` | annual citygate price series. Superseded by `../citygate_monthly/`, kept for reference |
 
 ### processed/
 
