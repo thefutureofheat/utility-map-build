@@ -40,7 +40,7 @@ STEP 3 — Start the server
 ---------------------------
 Run:
 
-    python3 resources/energymap/serve.py
+    python3 -m http.server 8765 --directory analysis/maps/eia_phmsa_timeseries_map
 
 You should see:
     Serving project root at http://localhost:8000
@@ -81,5 +81,5 @@ TROUBLESHOOTING
 - Map shows "Error loading data: HTTP 404" — the server is running from the
   wrong directory. Make sure you cd'd to the Kiera folder in Step 2 before
   running the server.
-- Port already in use — run: python3 resources/energymap/serve.py 8080
+- Port already in use — run: python3 -m http.server 8080 --directory analysis/maps/eia_phmsa_timeseries_map
   Then access the map at http://localhost:8080/.../eia_phmsa_map.html

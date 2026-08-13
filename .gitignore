@@ -22,14 +22,14 @@ resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009/
 resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003/
 
 # Energymap pipeline data (large GeoJSON and cache files)
-resources/energymap/data/
+resources/old/energymap/data/
 
 # Heating Fuel Mapping R cache
-resources/Heating Fuel Mapping/build/cache/
+resources/old/Heating Fuel Mapping/build/cache/
 
 # ── Python environments and cache ─────────────────────────────────────────────
-resources/energymap/venv/
-resources/energymap/_old/venv/
+resources/old/energymap/venv/
+resources/old/energymap/_old/venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -50,4 +50,4 @@ Thumbs.db
 
 # Nested git repositories — tracked in their own right, never as gitlinks here
 analysis/maps/eia_phmsa_timeseries_map/utility-map/
-resources/Heating Fuel Mapping/
+resources/old/Heating Fuel Mapping/
