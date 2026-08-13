@@ -1,158 +1,341 @@
 {
   "_comment": "Maps current EIA utility ID to predecessor IDs that covered the same territory in earlier years. The build script backfills missing years from predecessor data. Edit this file to add/remove mappings, then re-run build_eia_timeseries_json.py. Run generate_predecessor_candidates.py to find more candidates.",
-
   "17671662TX": {
     "note": "Atmos Energy Corp TX (2005+). Predecessor entities reported TX distribution before Atmos acquired TXU Gas Distribution in 2004.",
-    "predecessors": ["17604810TX", "17617436TX"]
+    "predecessors": [
+      "17604810TX",
+      "17617436TX"
+    ]
   },
   "17671254VA": {
     "note": "Washington Gas Light Company VA (2004+). Renamed from 'Washington Gas and Light Company' in 2004.",
-    "predecessors": ["17616173VA"]
+    "predecessors": [
+      "17616173VA"
+    ]
   },
-
-  "_section_exact_renames": "Same name, different EIA ID — simple registrations after reorganizations",
-
+  "_section_exact_renames": "Same name, different EIA ID \u2014 simple registrations after reorganizations",
   "17690211AL": {
     "note": "Clarke Mobile Counties Gas District AL (2005+). Same name, new EIA ID after administrative change.",
-    "predecessors": ["17602511AL"]
+    "predecessors": [
+      "17602511AL"
+    ]
   },
   "17672170AR": {
     "note": "Ozark Gas Transmission LLC AR (2005+). Same name, new EIA ID.",
-    "predecessors": ["17681218AR"]
+    "predecessors": [
+      "17681218AR"
+    ]
   },
   "17671810CA": {
     "note": "Southwest Gas Corporation CA (2005+). Same name, new EIA ID.",
-    "predecessors": ["17616575CA"]
+    "predecessors": [
+      "17616575CA"
+    ]
   },
   "17672060LA": {
     "note": "Atmos Energy Corporation LA (2005+). Same name, new EIA ID.",
-    "predecessors": ["17602178LA"]
+    "predecessors": [
+      "17602178LA"
+    ]
   },
   "17672931LA": {
     "note": "Bridgeline Holdings LP LA (2007+). Same name, new EIA ID.",
-    "predecessors": ["17603740LA"]
+    "predecessors": [
+      "17603740LA"
+    ]
   },
   "17678273LA": {
     "note": "Kinetica Deepwater Express LLC LA (2016+). Same name, new EIA ID.",
-    "predecessors": ["17676011LA"]
+    "predecessors": [
+      "17676011LA"
+    ]
   },
   "17650217MD": {
     "note": "Chesapeake Utilities Corporation MD (2004+). Same name, new EIA ID.",
-    "predecessors": ["17619908MD"]
+    "predecessors": [
+      "17619908MD"
+    ]
   },
   "17699051NC": {
     "note": "Piedmont Natural Gas NC (2003+). Same name, new EIA ID.",
-    "predecessors": ["17616579NC"]
+    "predecessors": [
+      "17616579NC"
+    ]
   },
   "17694621NM": {
     "note": "Raptor Natural Pipeline LLC NM (2002+). Same name, new EIA ID.",
-    "predecessors": ["17603738NM"]
+    "predecessors": [
+      "17603738NM"
+    ]
   },
   "17672171OK": {
     "note": "Ozark Gas Transmission LLC OK (2005+). Same name, new EIA ID.",
-    "predecessors": ["17640311OK"]
+    "predecessors": [
+      "17640311OK"
+    ]
   },
   "17617447TX": {
     "note": "GPM Gas Corp TX (2000+). Same name, new EIA ID.",
-    "predecessors": ["17620350TX"]
+    "predecessors": [
+      "17620350TX"
+    ]
   },
   "17694615WI": {
     "note": "Wisconsin Pub Svc Corp WI (2002+). Same name, new EIA ID. Also picking up 'Wisconsin Public Service Corp' which is an alternate name form.",
-    "predecessors": ["17616599WI", "17615019WI"]
+    "predecessors": [
+      "17616599WI",
+      "17615019WI"
+    ]
   },
   "17673240WV": {
     "note": "Mountaineer Gas Co WV (2008+). Same name, new EIA ID after 2007.",
-    "predecessors": ["17672110WV"]
+    "predecessors": [
+      "17672110WV"
+    ]
   },
-
   "_section_near_certain": "Very high name similarity or obvious LP/Inc/Corp suffix changes",
-
   "17671151TX": {
     "note": "Kinder Morgan Tejas Pipeline LLC TX (2004+). Renamed from LP to LLC in 2004.",
-    "predecessors": ["17604815TX"]
+    "predecessors": [
+      "17604815TX"
+    ]
   },
   "17673180TX": {
     "note": "West Texas Gas Inc TX (2004+). Shortened from 'West Texas Gas Incorporated'.",
-    "predecessors": ["17622900TX"]
+    "predecessors": [
+      "17622900TX"
+    ]
   },
   "17676012MN": {
-    "note": "Minnesota Energy Resources Corp MN (2004+). Reorganized from 'Minnesota Energy Resources - NMU' division.",
-    "predecessors": ["17606411MN"]
+    "note": "Minnesota Energy Resources Corp MN (own filings 2013+). MERC filed as two divisions until 2012 and as one entity afterwards: MINNESOTA ENERGY RESOURCES - NMU (35,817 customers) and MERC PNG (155,127), which together are 190,944 against the 191,350 the combined filer reports for 2013 - a ratio of 0.998. Only NMU had been mapped, which accounted for under a fifth of the utility. Residential volume alone looks like a 0.76 mismatch because 2012 was an exceptionally warm winter (70 Mcf per customer) and 2013 cold (92), so customer counts are the reliable check here.",
+    "predecessors": [
+      "17606411MN",
+      "17611464MN"
+    ]
   },
   "17672173NJ": {
     "note": "Pivotal Util Holdings Inc DBA Elizabethtown NJ (2005+). Reorganized from Pivotal Utility DBA Elizabethtown; also chains from predecessor.",
-    "predecessors": ["17603892NJ"]
+    "predecessors": [
+      "17603892NJ"
+    ]
   },
   "17671010IN": {
     "note": "Midwest Natural Gas IN (2004+). Dropped 'Corp' suffix from Midwest Natural Gas Corp.",
-    "predecessors": ["17609493IN"]
+    "predecessors": [
+      "17609493IN"
+    ]
   },
   "17671250OK": {
     "note": "ONEOK Field Services OK (2003+). Renamed from ONEOK Field Service Co.",
-    "predecessors": ["17603360OK"]
+    "predecessors": [
+      "17603360OK"
+    ]
   },
   "17681346RI": {
     "note": "The Narragansett EleCo DBA RIEnergy RI (2019+). Same utility rebranded as RIEnergy; predecessor is Narragansett Electric Co Gas Div.",
-    "predecessors": ["17698114RI"]
+    "predecessors": [
+      "17698114RI"
+    ]
   },
   "17672110WV": {
     "note": "Mountaineer Gas Co WV (2004-2007). Predecessor is Mountaineer Gas DBA Allegheny Power (Allegheny Power sold Mountaineer Gas to Equitable Resources ~2003).",
-    "predecessors": ["17616239WV"]
+    "predecessors": [
+      "17616239WV"
+    ]
   },
   "17671911LA": {
     "note": "Jefferson Island Storage & Hub LA (2005+). Same company, '&' vs 'AND' in name.",
-    "predecessors": ["17680617LA"]
+    "predecessors": [
+      "17680617LA"
+    ]
   },
-
   "_section_ri_consolidation": "Rhode Island gas utilities consolidated under National Grid / Narragansett Electric around 2001-2002",
-
   "17698114RI": {
     "note": "Narragansett Electric Co Gas Div RI (2002+). National Grid consolidated Rhode Island gas distribution utilities in 2001-2002. New England Gas Co (then a Southern Union subsidiary), Valley Gas Co, and Bristol Warren Gas Co all ceased individual reporting in 2000-2001 when their service territories were absorbed into Narragansett Electric's gas division.",
-    "predecessors": ["17611447RI", "17614197RI", "17601534RI"]
+    "predecessors": [
+      "17611447RI",
+      "17614197RI",
+      "17601534RI"
+    ]
   },
-
   "_section_pa_ugi_consolidation": "UGI acquired PPL Gas Utilities, which had merged North Penn Gas and Penn Fuel Gas",
-
   "17671661PA": {
-    "note": "UGI Central Penn Gas Inc PA (2005-2017). North Penn Gas Co and Penn Fuel Gas Inc (PFG Gas Inc) merged into PPL Gas Utilities Corporation effective December 31, 2004; UGI then acquired PPL Gas Utilities in 2008 and reorganized the combined entity as UGI Central Penn Gas Inc. In January 2019 UGI merged Central Penn Gas and Penn Natural Gas into UGI Utilities (17614088PA); that entry fills 2018+ data for this territory.",
-    "predecessors": ["17610286PA", "17650212PA", "17614088PA"]
+    "note": "UGI Central Penn Gas Inc PA (2005-2017). North Penn Gas Co and Penn Fuel Gas Inc (PFG Gas Inc) merged into PPL Gas Utilities Corporation effective December 31, 2004; UGI then acquired PPL Gas Utilities in 2008 and reorganized the combined entity as UGI Central Penn Gas Inc. In January 2019 UGI merged Central Penn Gas and Penn Natural Gas into UGI Utilities is NOT listed as a source: Central Penn merged INTO it in 2018, so filling Central Penn's later years from its parent made this entry read 512,116 customers against its own 70,171 \u2014 a 7x overstatement. Central Penn's series simply ends; the combined system is reported under UGI Utilities.",
+    "predecessors": [
+      "17610286PA",
+      "17650212PA"
+    ]
   },
-
   "_section_centerpoint_intrastate": "CenterPoint Energy Intrastate descended from PanEnergy via Duke Energy reorganization",
-
   "17671025LA": {
     "note": "CenterPoint Energy Intrastate PL LLC LA (2004+). PanEnergy Corp merged with Duke Energy in 1997, absorbing PanEnergy Louisiana Intrastate LLC. After CenterPoint Energy was spun off from Reliant Energy in 2002, the Louisiana intrastate pipeline assets came under CenterPoint Energy Intrastate Pipelines LLC.",
-    "predecessors": ["17620224LA"]
+    "predecessors": [
+      "17620224LA"
+    ]
   },
-
-  "_section_known_acquisitions": "Confirmed acquisitions where names differ — verified from company history",
-
+  "_section_known_acquisitions": "Confirmed acquisitions where names differ \u2014 verified from company history",
   "17670317OH": {
     "note": "East Ohio Gas Comp Dominion East OH (2000+). Dominion Resources acquired East Ohio Gas Company around 2000 and renamed it.",
-    "predecessors": ["17603751OH"]
+    "predecessors": [
+      "17603751OH"
+    ]
   },
   "17694131OH": {
     "note": "Vectren Energy Delivery of Ohio (2002+). Same company as 'Vectren of Ohio', name extended after Vectren Corp reorganization.",
-    "predecessors": ["17603288OH"]
+    "predecessors": [
+      "17603288OH"
+    ]
   },
   "17640418MO": {
     "note": "Missouri Gas Energy MO (2004+). Southern Union Company operated Missouri distribution under the Missouri Gas Energy brand.",
-    "predecessors": ["17606730MO"]
+    "predecessors": [
+      "17606730MO"
+    ]
   },
   "17696331IA": {
-    "note": "Interstate Power and Light Company IA (2000+). Same utility as 'Interstate Pwr Co', subsidiary of IES Industries / Alliant Energy.",
-    "predecessors": ["17606336IA"]
+    "note": "Interstate Power and Light IA (own filings 2002+). Alliant merged Interstate Power Co (30,901 customers) and IES Utilities (159,041) into IPL in 2002; together 189,942 against the 191,268 IPL reports for 2002, a ratio of 0.993. Only Interstate Power Co had been mapped, about a sixth of the utility. IES stops at 2000 because of the truncated 2001 EIA source year, so 2001 is a partial sum and is skipped.",
+    "predecessors": [
+      "17606336IA",
+      "17616543IA"
+    ]
   },
   "17675803NH": {
     "note": "Liberty Utilities DBA Energy North NH (2012+). Liberty Utilities acquired EnergyNorth Inc.'s NH gas distribution operations.",
-    "predecessors": ["17604829NH"]
+    "predecessors": [
+      "17604829NH"
+    ]
   },
   "17692927MO": {
     "note": "Atmos Energy Corporation MO (2004+). Atmos acquired United Cities Gas Company in 1997, which had MO operations.",
-    "predecessors": ["17604076MO"]
+    "predecessors": [
+      "17604076MO"
+    ]
   },
   "17671155AR": {
     "note": "Black Hills Energy AR (2016+). Black Hills Corp acquired Source Gas Holdings in 2016, which included Arkansas Western Gas operations. Two predecessor IDs for same territory.",
-    "predecessors": ["17600509AR", "17600512AR"]
+    "predecessors": [
+      "17600509AR",
+      "17600512AR"
+    ]
+  },
+  "17680531MA": {
+    "note": "Eversource Gas Co of MA (2020+). Formerly Columbia Gas of Massachusetts; NiSource sold the MA distribution business to Eversource in 2020 following the 2018 Merrimack Valley gas explosions.",
+    "predecessors": [
+      "17616558MA"
+    ]
+  },
+  "17673850NM": {
+    "note": "New Mexico Gas Company (2009+). Formerly PNM Gas Services; PNM Resources sold its natural gas distribution business (renamed New Mexico Gas Company) in 2008/2009.",
+    "predecessors": [
+      "17617270NM"
+    ]
+  },
+  "17671862IL": {
+    "note": "Ameren Illinois. 1997-2004 is the SUM of its three Illinois gas utilities, none of them alone. For 2006-2009 Ameren filed only one division (~170k customers) while the other two still filed separately, so those years are ADDITIVE: its own figure plus the predecessors still reporting. That lands at 745-773k against 745,105 in 2010, its first year filing the whole system. 2005 is deliberately left out of the additive window \u2014 all three predecessors filed that year as well, so adding Ameren's own would double-count to ~905k against a true ~733k.",
+    "predecessors": [
+      {
+        "id": "17606308IL",
+        "from": 1997,
+        "to": 2009
+      },
+      {
+        "id": "17602170IL",
+        "from": 1997,
+        "to": 2009
+      },
+      {
+        "id": "17602171IL",
+        "from": 1997,
+        "to": 2009
+      }
+    ],
+    "additive": true,
+    "exclude_own": [
+      2005
+    ]
+  },
+  "17600343WV": {
+    "note": "Mountaineer Gas Company; same utility filed as \"Mountaineer Gas Co\" under a different EIA id.",
+    "predecessors": [
+      "17672110WV"
+    ]
+  },
+  "17618300IN": {
+    "note": "Ohio Valley Gas Inc; same utility filed as \"Ohio Valley Gas Corp\" under a different EIA id.",
+    "predecessors": [
+      "17610444IN"
+    ]
+  },
+  "17680615KY": {
+    "note": "Atmos Energy Corporation KY; identical name, new EIA id.",
+    "predecessors": [
+      "17614728KY"
+    ]
+  },
+  "17698926AZ": {
+    "note": "UNS Gas Inc AZ (2003+). UniSource acquired Citizens' Arizona gas operations in 2003. 2003 is filed THREE ways: UNS itself reports 42,079 residential customers while both Citizens filers report that year too, 72,869 and 3,735. Summed they give 118,683 against 118,617 for 2004 \u2014 within 0.06% \u2014 so 2003 is additive, not a handover. Shown alone, UNS read about a third of the utility, which is what produced its 2004 shelf.",
+    "predecessors": [
+      {
+        "id": "17620212AZ",
+        "from": 1997,
+        "to": 2003
+      },
+      {
+        "id": "17690318AZ",
+        "from": 1998,
+        "to": 2003
+      }
+    ],
+    "additive": true
+  },
+  "17672421MO": {
+    "note": "Empire District Gas MO (2006+). Empire District acquired Aquila Missouri gas operations in 2006; continuity 1.09.",
+    "predecessors": [
+      "17609601MO"
+    ]
+  },
+  "17676062MO": {
+    "note": "Summit Natural Gas of Missouri. Two predecessors, not one: Southern Missouri Gas (8,321 residential customers at 2011) and Missouri Gas Utility (2,395), both ending 2011, the year before Summit's own filings begin. With only the first mapped, 1997-2011 read 8,321 against 11,337 in 2012; summed they give 10,716, and Summit grew steadily to 12,702 the following year.",
+    "predecessors": [
+      "17670113MO",
+      "17673230MO"
+    ]
+  },
+  "17619858KY": {
+    "note": "Delta Natural Gas KY main filer (1997-2023). In 2023 it absorbed the small segment that had filed separately as 17676572KY (customers went 31,289 -> 34,220), and from 2024 the combined utility files under 17676572KY. That id is windowed to 2024+ so it supplies only the later years and is not mistaken for a predecessor of the earlier ones.",
+    "predecessors": [
+      {
+        "id": "17676572KY",
+        "from": 2024
+      }
+    ]
+  },
+  "17614088PA": {
+    "note": "UGI Utilities, which holds the UGI CENTRAL PENN GAS territory. Central Penn and Penn Natural Gas merged into it in 2018: UGI's own residential customers step 291,758 -> 504,954 that year, and 291,758 + Central Penn 68,582 + Penn Natural Gas 147,134 = 507,474, within 0.5% of it. So 1997-2017 is ADDITIVE \u2014 UGI's own filing plus both subsidiaries \u2014 which makes one continuous series for the footprint the polygon actually covers, instead of a 1.7x step at the merger.",
+    "additive": true,
+    "predecessors": [
+      {
+        "id": "17671661PA",
+        "from": 1997,
+        "to": 2017
+      },
+      {
+        "id": "17610893PA",
+        "from": 1997,
+        "to": 2017
+      }
+    ]
+  },
+  "17641129KS": {
+    "note": "Atmos Energy Kansas. Acquired United Cities Gas in 1997: Atmos gains 76,595 residential customers at the handover against United Cities' 74,207.",
+    "predecessors": [
+      "17600345KS"
+    ]
+  },
+  "17695242OH": {
+    "note": "Northeast Ohio Natural Gas. Absorbed Orwell Natural Gas in 2019: NEO gains 11,989 residential customers against Orwell's 11,073.",
+    "predecessors": [
+      "17695266OH"
+    ]
   }
 }

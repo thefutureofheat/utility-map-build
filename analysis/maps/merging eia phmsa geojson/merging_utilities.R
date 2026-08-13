@@ -162,6 +162,7 @@ eiacheckpct <- eiacheck %>% filter(cum_pct < 0.95)
 
 
 incidents <- readRDS("incident_master.rds")
+inc <- incidents %>% filter(inc_year == 2025)
 
 
 

@@ -284,126 +284,27 @@ REJECT_PASS2 = {
 # (phmsa_OPERATOR_NAME, phmsa_STOP, EIA_ID)
 # Used when fuzzy matching misses a correct pair due to name changes or low score.
 # Reviewed 2026-06-25.
+# ── Manual matches & rejects: loaded from name_map.json ───────────────────────
+# Previously a hard-coded MANUAL_MATCHES list. Now sourced from
+# ../eia_phmsa_timeseries_map/name_map.json so the territory/EIA/PHMSA name map
+# lives in one editable place, shared with the map's runtime override table.
+NAME_MAP = os.path.join(HERE, "../eia_phmsa_timeseries_map/name_map.json")
+
+with open(NAME_MAP) as _f:
+    _nm = json.load(_f)
+
+# (phmsa_OPERATOR_NAME, phmsa_STOP, EIA_ID)
 MANUAL_MATCHES = [
-    # Enbridge acquisitions: PHMSA updated to new name, EIA still uses legacy name
-    ("ENBRIDGE GAS UTAH/ WYOMING/IDAHO",   "UT", "17616302UT"),  # Questar Gas Company
-    ("ENBRIDGE GAS OHIO",                  "OH", "17670317OH"),  # East Ohio Gas / Dominion
-    ("ENBRIDGE GAS NORTH CAROLINA",        "NC", "17611460NC"),  # Public Svc Co of North Carolina
-    # National Grid rebranding (KeySpan, Niagara Mohawk → National Grid)
-    ("NIAGARA MOHAWK POWER CORP",          "NY", "17610204NY"),  # Niagara Mohawk DBA National Grid
-    ("KEYSPAN ENERGY DELIVERY - LONG ISLAND","NY","17617823NY"), # KeySpan Energy DBA National Grid NY
-    ("KEYSPAN ENERGY DELIVERY - NY CITY",  "NY", "17601565NY"),  # Brooklyn Union Gas DBA National Grid NY
-    # Utilities whose EIA name differs substantially from PHMSA name
-    ("BALTIMORE GAS AND ELECTRIC COMPANY", "MD", "17600813MD"),  # BGE (EIA abbreviation)
-    ("CPS ENERGY",                         "TX", "17602484TX"),  # San Antonio Pub Svc Bd
-    ("CITIZENS GAS & COKE UTILITY",        "IN", "17616537IN"),  # Citizens Energy Group
-    ("AMERENUE",                           "MO", "17602900MO"),  # Ameren Missouri
-    # Spire Missouri: PHMSA has East/West divisions, EIA is one entity → many-to-many
-    ("SPIRE MISSOURI INC. EAST",           "MO", "17616572MO"),  # Spire Missouri Inc
-    # Elizabethtown Gas (NJ): EIA uses Pivotal Utility Holdings name
-    ("ELIZABETHTOWN GAS CO",               "NJ", "17672173NJ"),
-    # Rhode Island Energy: long D/B/A name scores below threshold
-    ("THE NARRAGANSETT ELECTRIC COMPANY D/B/A RHODE ISLAND ENERGY", "RI", "17681346RI"),
-    # Unisource / UNS Gas: different name families
-    ("UNISOURCE ENERGY SERVICES",          "AZ", "17698926AZ"),  # UNS Gas Inc
-    # Municipal utilities: PHMSA uses formal city name, EIA uses dept name
-    ("COLORADO SPRINGS, CITY OF",          "CO", "17602695CO"),  # Colorado Springs Utilities
-    ("RICHMOND, CITY OF",                  "VA", "17611517VA"),  # Richmond City of Dept of Pub Util
-    ("PENSACOLA, ENERGY SERVICES OF",      "FL", "17610913FL"),  # Pensacola Energy
-    # Holding company name vs operating subsidiary name
-    ("NV Energy",                          "NV", "17612364NV"),  # Sierra Pacific Power Company
-    ("NORTHWEST ALABAMA GAS DISTRICT",     "AL", "17610347AL"),  # NW Alabama Gas Dist and Freebird Gas
-    ("ENERGY NORTH NATURAL GAS INC",       "NH", "17675803NH"),  # Liberty Utilities DBA Energy North
-    ("LIBERTY ENERGY (GEORGIA) CORP D/B/A LIBERTY UTILITIES GEORGIA","GA","17676210GA"),
-    # Navitas Utility Corp files EIA under its Oklahoma subsidiary name
-    ("NAVITAS UTILITY COPORATION",         "OK", "17600184OK"),  # Fort Cobb Fuel Authority (typo in PHMSA)
-    # Avista Corp (PHMSA) = Avista Utilities (EIA) across three states
-    ("AVISTA CORP",                        "WA", "17616595WA"),
-    ("AVISTA CORP",                        "OR", "17611125OR"),
-    ("AVISTA CORP",                        "ID", "17614616ID"),
-    # Wisconsin Gas: score 76, below threshold; EIA wrongly matched to WE Energies Electric
-    ("WISCONSIN GAS LLC DBA WE ENERGIES",  "WI", "17616597WI"),  # Wisconsin Gas Company
-    # Minnesota Energy Resources: EIA wrongly matched to CenterPoint
-    ("MINNESOTA ENERGY RESOURCES CORPORATION","MN","17676012MN"), # Minnesota Energy Resources Corp
-    # Legit losses from stop-word stripping (2026-07-03): same entity, name variant or abbreviation
-    # Alabama
-    ("DEKALB - CHEROKEE COUNTIES GAS DISTRICT","AL","17603332AL"),  # DeKalb Cherokee Counties
-    ("SOUTH ALABAMA UTILITIES",              "AL", "17602783AL"),   # South Alabama Gas
-    ("TRUSSVILLE, UTILITIES BOARD, CITY OF", "AL", "17613879AL"),   # Utilities Board of Trussville
-    # Colorado
-    ("COLORADO NATURAL GAS INC.",            "CO", "17695270CO"),   # Colorado Natural Gas Inc (trailing period)
-    ("PUBLIC SERVICE CO OF COLORADO",        "CO", "17611459CO"),   # Pub Service Co of Colorado
-    # Connecticut
-    ("SOUTHERN CONNECTICUT GAS CO",          "CT", "17619865CT"),   # Southern Connecticut Gas Company (ID 1)
-    ("SOUTHERN CONNECTICUT GAS CO",          "CT", "17671910CT"),   # Southern Connecticut Gas Company (ID 2)
-    # Florida
-    ("FLORIDA PUBLIC UTILITIES CO",          "FL", "17604384FL"),   # Florida Public Utilities
-    ("LAKE APOPKA NATURAL GAS DISTRICT",     "FL", "17612024FL"),   # Lake Apopka Natural Gas District
-    # Illinois
-    ("CHESTER GAS DEPT, CITY OF",            "IL", "17602225IL"),   # Chester City Of
-    ("ROODHOUSE ILLINOIS, CITY OF",          "IL", "17611702IL"),   # Roodhouse City Of
-    # Indiana: identical or near-identical names displaced by stop-word collisions
-    ("INDIANA NATURAL GAS CORP",             "IN", "17606365IN"),   # Indiana Natural Gas Corp
-    ("INDIANA GAS CO INC",                   "IN", "17606363IN"),   # Indiana Gas Company Inc
-    ("NORTHERN INDIANA PUBLIC SERVICE CO",   "IN", "17610324IN"),   # Northern Indiana Public Service Co
-    ("SOUTHERN INDIANA GAS & ELECTRIC CO",   "IN", "17612718IN"),   # Southern Indiana Gas and Electric
-    # Kansas
-    ("ATMOS ENERGY CORPORATION - COLORADO/KANSAS","KS","17641129KS"),# Atmos Energy KS
-    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "KS", "17674411KS"),   # Texas Kansas Oklahoma Gas LLC (ID 1)
-    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "KS", "17675551KS"),   # Texas Kansas Oklahoma Gas LLC (ID 2)
-    # Kentucky
-    ("BURKESVILLE GAS CO, INC.",             "KY", "17672622KY"),   # Burkesville Gas Co
-    ("NATURAL ENERGY UTILITY CORPORATION",   "KY", "17606832KY"),   # Natural Energy Util Corp
-    # Louisiana
-    ("MORGANZA, VILLAGE OF",                 "LA", "17609825LA"),   # Morganza Village Of
-    ("WEST BATON ROUGE PARISH NATURAL GAS SYSTEM","LA","17622141LA"),# West Baton Rouge Parish Nat Gas
-    # Michigan
-    ("UPPER MICHIGAN ENERGY RESOURCES CORP.","MI", "17616600MI"),   # Upper Michigan Energy Resources Corp
-    # Minnesota
-    ("COMMUNITY CO-OPS OF LAKE PARK",        "MN", "17678275MN"),   # Community Coops of Lake Park
-    ("NORTHERN STATES POWER CO OF MINNESOTA","MN", "17610336MN"),   # Northern States Power MN
-    # Mississippi
-    ("BELMONT NATURAL GAS SYSTEM, TOWN OF",  "MS", "17674475MS"),   # Belmont Natural Gas Town Of
-    ("SOUTHEAST UTILITIES LLC",              "MS", "17677151MS"),   # Southeast LLC
-    # North Dakota
-    ("DAKOTA NATURAL GAS LLC",               "ND", "17680505ND"),   # Dakota Natural Gas LLC
-    # Nebraska / South Dakota: NorthWestern Energy files separately per state
-    ("NORTHWESTERN CORPORATION",             "NE", "17610354NE"),   # Northwestern Energy NE
-    ("NORTHWESTERN CORPORATION",             "SD", "17617833SD"),   # Northwestern Energy SD
-    # New Mexico
-    ("NEW MEXICO GAS COMPANY",               "NM", "17673850NM"),   # New Mexico Gas Company
-    # Ohio: abbreviated vs full names
-    ("COLUMBIA GAS OF OHIO INC",             "OH", "17616235OH"),   # Columbia Gas of Ohio
-    ("MADISON ENERGY COOPERATIVE ASSOCIATION, INC. C/O UTILITY PIPELINE, LTD.","OH","17674368OH"),
-    ("NGO TRANSMISSION, INC.",               "OH", "17671961OH"),   # NGO Transmission Inc
-    ("NORTHEAST OHIO NATURAL GAS CORP",      "OH", "17695242OH"),   # Northeast Ohio Natural Gas
-    ("OHIO VALLEY GAS CORP",                 "OH", "17639005OH"),   # Ohio Valley Gas Corp
-    ("WATERVILLE GAS & OIL CO",              "OH", "17614637OH"),   # Waterville Gas and Oil Co
-    # Oklahoma: abbreviated vs full names, identical
-    ("EAST CENTRAL OKLAHOMA GAS AUTH",       "OK", "17640078OK"),   # East Central Oklahoma Gas Auth
-    ("ENABLE OKLAHOMA INTRASTATE TRANSMISSION, LLC","OK","17698506OK"),
-    ("NORTHEAST OKLAHOMA PUBLIC FACILITIES AUTH","OK","17640070OK"),# Northeast OK Pub Facilities Auth
-    # Texas: abbreviation/punctuation variants; Atmos TX many-to-many
-    ("ATMOS ENERGY CORPORATION - WEST TEXAS","TX", "17671662TX"),   # Atmos Energy TX (West Texas division)
-    ("CROSS PLAINS MUNICIPAL GAS COMPANY",   "TX", "17680422TX"),   # City of Cross Plains
-    ("CORIX UTILITIES (TEXAS)",              "TX", "17678276TX"),   # Corix Utilities Inc
-    ("EPCOR GAS TEXAS INC.",                 "TX", "17695364TX"),   # EPCOR Gas Texas Inc
-    ("TEXAS KANSAS OKLAHOMA GAS, LLC",       "TX", "17672321TX"),   # Texas Kansas Oklahoma Gas TX
-    ("TEXAS REPUBLIC UTILITY, LLC",          "TX", "17680630TX"),   # Texas Republic Utility LLC
-    # Virginia: Virginia Natural Gas Inc = Virginia Natural Gas (Hampton Roads utility)
-    ("VIRGINIA NATURAL GAS",                 "VA", "17651010VA"),   # Virginia Nat Gas Inc
-    # Washington
-    ("NORTHWEST NATURAL GAS CO",             "WA", "17616582WA"),   # Northwest Natural Gas WA
-    # Wisconsin
-    ("NORTHERN STATES POWER CO OF WISCONSIN","WI", "17616567WI"),   # Northern States Power WI
-    ("WISCONSIN PUBLIC SERVICE CORP",        "WI", "17694615WI"),   # Wisconsin Pub Svc Corp
-    # West Virginia
-    ("CARDINAL NATURAL GAS COMPANY",         "WV", "17608674WV"),   # Cardinal Natural Gas Co Lumberport
-    # Borderline losses confirmed same entity
-    ("LIBERTY UTILITIES (NEW ENGLAND NATURAL GAS COMPANY) CORP","MA","17604115MA"),
-    ("YORK COUNTY NATURAL GAS AUTH",         "SC", "17615203SC"),   # York CTY Natural Gas Authority
-    ("HORTON HIGHWAY UTILITY DISTRICT",      "TN", "17647102TN"),   # Horton HWY Util Dist
+    (e["phmsa_name"], e["state"], e["eia_id"])
+    for e in _nm["entries"] if e.get("phmsa_name")
 ]
+print(f"  loaded {len(MANUAL_MATCHES)} manual matches from name_map.json")
+
+# Rejects declared in name_map.json are folded into the per-pass reject sets below.
+_NM_REJECT_P1 = {(r["eia_name"], r["state"], r["phmsa_name"])
+                 for r in _nm.get("rejects", []) if r.get("pass") == 1}
+_NM_REJECT_P2 = {(r["eia_name"], r["state"], r["phmsa_name"])
+                 for r in _nm.get("rejects", []) if r.get("pass") == 2}
 
 def normalize(s):
     return str(s).upper().strip() if pd.notna(s) else ""
@@ -487,6 +388,10 @@ print(f"  {len(geo_phmsa)} unique (phmsa_OPERATOR_NAME, phmsa_STOP) pairs with P
 # no_match rows (territory polygons with no PHMSA operator) — keyed by NAME + LOCATION
 geo_nomatch = geo_df[geo_df["match_type"] == "no_match"].drop_duplicates(subset=["NAME", "LOCATION"]).copy()
 print(f"  {len(geo_nomatch)} no_match GeoJSON territories")
+
+# Fold in rejects declared in name_map.json
+REJECT_PASS1 |= _NM_REJECT_P1
+REJECT_PASS2 |= _NM_REJECT_P2
 
 # ── 4. Pass 0: Manual matches ─────────────────────────────────────────────────
 print("Pass 0: applying manual matches...")

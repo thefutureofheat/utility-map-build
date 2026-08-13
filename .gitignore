@@ -47,3 +47,7 @@ Thumbs.db
 
 # PMTiles archives — hosted on Cloudflare R2, not git
 *.pmtiles
+
+# Nested git repositories — tracked in their own right, never as gitlinks here
+analysis/maps/eia_phmsa_timeseries_map/utility-map/
+resources/Heating Fuel Mapping/

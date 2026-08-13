@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "eia-phmsa-map",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "analysis/maps/eia_phmsa_timeseries_map"],
+      "port": 8765,
+      "autoPort": false
+    }
+  ]
+}
