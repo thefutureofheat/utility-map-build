@@ -65,7 +65,7 @@ def is_distribution(entry, src):
 def load_visible():
     """Keys attached to a polygon — the shelves a map reader can actually meet."""
     import json as _j
-    gj = _j.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
+    gj = _j.load(open(os.path.join(MAPD, "intermediate/eia176_phmsa_for_mapping.geojson")))
     e, p = set(), set()
     for f in gj["features"]:
         if f.get("geometry") is None:

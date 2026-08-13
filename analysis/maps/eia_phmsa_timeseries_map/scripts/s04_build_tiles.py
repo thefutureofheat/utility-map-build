@@ -33,9 +33,9 @@ Usage:  python3 s04_build_tiles.py [--keep-temp]
 import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC  = os.path.join(HERE, "eia176_phmsa_for_mapping.geojson")
-TMP  = os.path.join(HERE, "_tiles_input.geojson")
-OUT  = os.path.join(HERE, "utilities.pmtiles")
+SRC  = os.path.join(HERE, "..", "intermediate", "eia176_phmsa_for_mapping.geojson")
+TMP  = os.path.join(HERE, "..", "intermediate", "_tiles_input.geojson")
+OUT  = os.path.join(HERE, "..", "intermediate", "utilities.pmtiles")
 
 # verbatim from the shipped tileset's generator_options
 TIPPE = ["tippecanoe", f"--output={OUT}", "--force", "--layer=utilities",

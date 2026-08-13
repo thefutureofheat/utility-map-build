@@ -67,7 +67,7 @@ def spikes(ph, field, min_scale=MIN_SCALE, multi_only=None):
 
 
 if __name__ == "__main__":
-    ph = json.load(open(os.path.join(MAPD, "phmsa_timeseries.json")))
+    ph = json.load(open(os.path.join(MAPD, "final/phmsa_timeseries.json")))
     rows = []
     for f, _ in TOTALS:
         rows += spikes(ph, f)

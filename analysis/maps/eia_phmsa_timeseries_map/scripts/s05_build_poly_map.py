@@ -24,7 +24,7 @@ unexplained change to poly_map.json a hard failure instead.
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAPD = HERE   # was HERE/".." when this lived in coverage_tools/
+MAPD = os.path.join(HERE, "..")   # the folder root; data sits in its subfolders
 
 # Researched successions that beat name_map's place-token guess. Each replaces a
 # territory_match entry that pointed at the pre-merger operator, or at a same-named
@@ -49,8 +49,8 @@ SUPPRESS = {
     "CITIZENS UTIL CO|CO": "coincident with COLORADO NATURAL GAS; data ends 2000",
 }
 
-tiled = json.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
-nm = json.load(open(os.path.join(MAPD, "name_map.json")))
+tiled = json.load(open(os.path.join(HERE, "..", "intermediate", "eia176_phmsa_for_mapping.geojson")))
+nm = json.load(open(os.path.join(HERE, "..", "inputs", "name_map.json")))
 
 
 def pkey(p):
@@ -101,7 +101,7 @@ for e in nm["entries"]:
     out[key] = rec
     applied.append((key, baked_eia, e.get("eia_id")))
 
-OUT_PATH = os.path.join(MAPD, "poly_map.json")
+OUT_PATH = os.path.join(HERE, "..", "final", "poly_map.json")
 
 # Manual layer last, so it wins over whatever name_map produced above.
 suppressed = [k for k in SUPPRESS if k in out]
@@ -148,5 +148,5 @@ if refused:
     print(f"  REFUSED (ambiguous)     : {refused}")
 if missing:
     print(f"  no such polygon         : {len(missing)} {missing[:5]}")
-print(f"\nwrote {os.path.join(MAPD, 'poly_map.json')}")
+print(f"\nwrote {os.path.join(HERE, "..", "final", "poly_map.json")}")
 print("Remember to copy poly_map.json into the deployment repo's docs/ and push.")

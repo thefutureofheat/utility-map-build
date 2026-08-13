@@ -1,0 +1,3681 @@
+{
+  "_comment": "Authoritative name map joining territory polygons (geo_NAME), EIA Form 176 filers (eia_id) and PHMSA operators (phmsa_name / phmsa_key). Consumed at build time by build_eia176_geojson_merged.py and at runtime by the map, which keys on 'territory'+'state' to assign or correct a polygon's EIA id and PHMSA key without rebuilding the vector tiles. Edit this file rather than hard-coding matches in Python.",
+  "_schema": {
+    "eia_id": "EIA Form 176 utility id; omitted when a territory has a PHMSA operator but no EIA filer",
+    "state": "2-letter state, matches EIA_state / phmsa_STOP",
+    "phmsa_name": "PHMSA OPERATOR_NAME, when known",
+    "phmsa_key": "<OPERATOR_ID>_<STOP>, when known",
+    "territory": "territory polygon NAME (geo_NAME); null if no polygon",
+    "rejects_eia_id": "optional: an EIA id this entry supersedes on that polygon",
+    "source": "manual | correction | territory_match"
+  },
+  "entries": [
+    {
+      "eia_id": "17616302UT",
+      "state": "UT",
+      "phmsa_name": "ENBRIDGE GAS UTAH/ WYOMING/IDAHO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17670317OH",
+      "state": "OH",
+      "phmsa_name": "ENBRIDGE GAS OHIO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17611460NC",
+      "state": "NC",
+      "phmsa_name": "ENBRIDGE GAS NORTH CAROLINA",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610204NY",
+      "state": "NY",
+      "phmsa_name": "NIAGARA MOHAWK POWER CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17617823NY",
+      "state": "NY",
+      "phmsa_name": "KEYSPAN ENERGY DELIVERY - LONG ISLAND",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17601565NY",
+      "state": "NY",
+      "phmsa_name": "KEYSPAN ENERGY DELIVERY - NY CITY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17600813MD",
+      "state": "MD",
+      "phmsa_name": "BALTIMORE GAS AND ELECTRIC COMPANY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17602484TX",
+      "state": "TX",
+      "phmsa_name": "CPS ENERGY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616537IN",
+      "state": "IN",
+      "phmsa_name": "CITIZENS GAS & COKE UTILITY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17602900MO",
+      "state": "MO",
+      "phmsa_name": "AMERENUE",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616572MO",
+      "state": "MO",
+      "phmsa_name": "SPIRE MISSOURI INC. EAST",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17672173NJ",
+      "state": "NJ",
+      "phmsa_name": "ELIZABETHTOWN GAS CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17681346RI",
+      "state": "RI",
+      "phmsa_name": "THE NARRAGANSETT ELECTRIC COMPANY D/B/A RHODE ISLAND ENERGY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17698926AZ",
+      "state": "AZ",
+      "phmsa_name": "UNISOURCE ENERGY SERVICES",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17602695CO",
+      "state": "CO",
+      "phmsa_name": "COLORADO SPRINGS, CITY OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17611517VA",
+      "state": "VA",
+      "phmsa_name": "RICHMOND, CITY OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610913FL",
+      "state": "FL",
+      "phmsa_name": "PENSACOLA, ENERGY SERVICES OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17612364NV",
+      "state": "NV",
+      "phmsa_name": "NV Energy",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610347AL",
+      "state": "AL",
+      "phmsa_name": "NORTHWEST ALABAMA GAS DISTRICT",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17675803NH",
+      "state": "NH",
+      "phmsa_name": "ENERGY NORTH NATURAL GAS INC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17676210GA",
+      "state": "GA",
+      "phmsa_name": "LIBERTY ENERGY (GEORGIA) CORP D/B/A LIBERTY UTILITIES GEORGIA",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17600184OK",
+      "state": "OK",
+      "phmsa_name": "NAVITAS UTILITY COPORATION",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616595WA",
+      "state": "WA",
+      "phmsa_name": "AVISTA CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17611125OR",
+      "state": "OR",
+      "phmsa_name": "AVISTA CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17614616ID",
+      "state": "ID",
+      "phmsa_name": "AVISTA CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616597WI",
+      "state": "WI",
+      "phmsa_name": "WISCONSIN GAS LLC DBA WE ENERGIES",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17676012MN",
+      "state": "MN",
+      "phmsa_name": "MINNESOTA ENERGY RESOURCES CORPORATION",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17603332AL",
+      "state": "AL",
+      "phmsa_name": "DEKALB - CHEROKEE COUNTIES GAS DISTRICT",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17602783AL",
+      "state": "AL",
+      "phmsa_name": "SOUTH ALABAMA UTILITIES",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17613879AL",
+      "state": "AL",
+      "phmsa_name": "TRUSSVILLE, UTILITIES BOARD, CITY OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17695270CO",
+      "state": "CO",
+      "phmsa_name": "COLORADO NATURAL GAS INC.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17611459CO",
+      "state": "CO",
+      "phmsa_name": "PUBLIC SERVICE CO OF COLORADO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17619865CT",
+      "state": "CT",
+      "phmsa_name": "SOUTHERN CONNECTICUT GAS CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17671910CT",
+      "state": "CT",
+      "phmsa_name": "SOUTHERN CONNECTICUT GAS CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17604384FL",
+      "state": "FL",
+      "phmsa_name": "FLORIDA PUBLIC UTILITIES CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17612024FL",
+      "state": "FL",
+      "phmsa_name": "LAKE APOPKA NATURAL GAS DISTRICT",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17602225IL",
+      "state": "IL",
+      "phmsa_name": "CHESTER GAS DEPT, CITY OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17611702IL",
+      "state": "IL",
+      "phmsa_name": "ROODHOUSE ILLINOIS, CITY OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17606365IN",
+      "state": "IN",
+      "phmsa_name": "INDIANA NATURAL GAS CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17606363IN",
+      "state": "IN",
+      "phmsa_name": "INDIANA GAS CO INC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610324IN",
+      "state": "IN",
+      "phmsa_name": "NORTHERN INDIANA PUBLIC SERVICE CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17612718IN",
+      "state": "IN",
+      "phmsa_name": "SOUTHERN INDIANA GAS & ELECTRIC CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17641129KS",
+      "state": "KS",
+      "phmsa_name": "ATMOS ENERGY CORPORATION - COLORADO/KANSAS",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17674411KS",
+      "state": "KS",
+      "phmsa_name": "TEXAS KANSAS OKLAHOMA GAS, LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17675551KS",
+      "state": "KS",
+      "phmsa_name": "TEXAS KANSAS OKLAHOMA GAS, LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17672622KY",
+      "state": "KY",
+      "phmsa_name": "BURKESVILLE GAS CO, INC.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17606832KY",
+      "state": "KY",
+      "phmsa_name": "NATURAL ENERGY UTILITY CORPORATION",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17609825LA",
+      "state": "LA",
+      "phmsa_name": "MORGANZA, VILLAGE OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17622141LA",
+      "state": "LA",
+      "phmsa_name": "WEST BATON ROUGE PARISH NATURAL GAS SYSTEM",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616600MI",
+      "state": "MI",
+      "phmsa_name": "UPPER MICHIGAN ENERGY RESOURCES CORP.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17678275MN",
+      "state": "MN",
+      "phmsa_name": "COMMUNITY CO-OPS OF LAKE PARK",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610336MN",
+      "state": "MN",
+      "phmsa_name": "NORTHERN STATES POWER CO OF MINNESOTA",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17674475MS",
+      "state": "MS",
+      "phmsa_name": "BELMONT NATURAL GAS SYSTEM, TOWN OF",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17677151MS",
+      "state": "MS",
+      "phmsa_name": "SOUTHEAST UTILITIES LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17680505ND",
+      "state": "ND",
+      "phmsa_name": "DAKOTA NATURAL GAS LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610354NE",
+      "state": "NE",
+      "phmsa_name": "NORTHWESTERN CORPORATION",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17617833SD",
+      "state": "SD",
+      "phmsa_name": "NORTHWESTERN CORPORATION",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17673850NM",
+      "state": "NM",
+      "phmsa_name": "NEW MEXICO GAS COMPANY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616235OH",
+      "state": "OH",
+      "phmsa_name": "COLUMBIA GAS OF OHIO INC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17674368OH",
+      "state": "OH",
+      "phmsa_name": "MADISON ENERGY COOPERATIVE ASSOCIATION, INC. C/O UTILITY PIPELINE, LTD.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17671961OH",
+      "state": "OH",
+      "phmsa_name": "NGO TRANSMISSION, INC.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17695242OH",
+      "state": "OH",
+      "phmsa_name": "NORTHEAST OHIO NATURAL GAS CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17639005OH",
+      "state": "OH",
+      "phmsa_name": "OHIO VALLEY GAS CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17614637OH",
+      "state": "OH",
+      "phmsa_name": "WATERVILLE GAS & OIL CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17640078OK",
+      "state": "OK",
+      "phmsa_name": "EAST CENTRAL OKLAHOMA GAS AUTH",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17698506OK",
+      "state": "OK",
+      "phmsa_name": "ENABLE OKLAHOMA INTRASTATE TRANSMISSION, LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17640070OK",
+      "state": "OK",
+      "phmsa_name": "NORTHEAST OKLAHOMA PUBLIC FACILITIES AUTH",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17671662TX",
+      "state": "TX",
+      "phmsa_name": "ATMOS ENERGY CORPORATION - WEST TEXAS",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17680422TX",
+      "state": "TX",
+      "phmsa_name": "CROSS PLAINS MUNICIPAL GAS COMPANY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17678276TX",
+      "state": "TX",
+      "phmsa_name": "CORIX UTILITIES (TEXAS)",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17695364TX",
+      "state": "TX",
+      "phmsa_name": "EPCOR GAS TEXAS INC.",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17672321TX",
+      "state": "TX",
+      "phmsa_name": "TEXAS KANSAS OKLAHOMA GAS, LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17680630TX",
+      "state": "TX",
+      "phmsa_name": "TEXAS REPUBLIC UTILITY, LLC",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17651010VA",
+      "state": "VA",
+      "phmsa_name": "VIRGINIA NATURAL GAS",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616582WA",
+      "state": "WA",
+      "phmsa_name": "NORTHWEST NATURAL GAS CO",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17616567WI",
+      "state": "WI",
+      "phmsa_name": "NORTHERN STATES POWER CO OF WISCONSIN",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17694615WI",
+      "state": "WI",
+      "phmsa_name": "WISCONSIN PUBLIC SERVICE CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17608674WV",
+      "state": "WV",
+      "phmsa_name": "CARDINAL NATURAL GAS COMPANY",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17604115MA",
+      "state": "MA",
+      "phmsa_name": "LIBERTY UTILITIES (NEW ENGLAND NATURAL GAS COMPANY) CORP",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17615203SC",
+      "state": "SC",
+      "phmsa_name": "YORK COUNTY NATURAL GAS AUTH",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17647102TN",
+      "state": "TN",
+      "phmsa_name": "HORTON HIGHWAY UTILITY DISTRICT",
+      "territory": null,
+      "source": "manual",
+      "note": "carried over from MANUAL_MATCHES"
+    },
+    {
+      "eia_id": "17610322IL",
+      "state": "IL",
+      "phmsa_name": "NORTHERN ILLINOIS GAS CO",
+      "phmsa_key": "13710_IL",
+      "territory": "NICOR GAS COMPANY",
+      "source": "correction",
+      "note": "NICOR Gas. Fuzzy matching picked EIA 17606306IL 'Illinois Gas Company' (8,056 res customers) for the NICOR territory, which actually serves 1.95M. Reject that pair and pin the real NICOR Gas EIA id.",
+      "rejects_eia_id": "17606306IL"
+    },
+    {
+      "eia_id": "17601986KY",
+      "state": "KY",
+      "phmsa_name": "CARROLLTON GAS DISTRICT SYSTEM, CITY OF",
+      "phmsa_key": "2116_KY",
+      "territory": "CARROLLTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CARROLLTON CITY OF <-> CARROLLTON GAS DISTRICT SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CARROLLTON, CITY OF'"
+    },
+    {
+      "eia_id": "17603654MN",
+      "state": "MN",
+      "phmsa_name": "CITY OF DULUTH PUBLIC WORKS & UTILITIES",
+      "phmsa_key": "3590_MN",
+      "territory": "DULUTH, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "DULUTH CITY OF <-> CITY OF DULUTH PUBLIC WORKS & UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DULUTH, CITY OF'"
+    },
+    {
+      "eia_id": "17613346AL",
+      "state": "AL",
+      "phmsa_name": "SYLACAUGA GAS SYSTEM",
+      "phmsa_key": "18784_AL",
+      "territory": "SYLACAUGA UTIL BOARD",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "SYLACAUGA UTILITIES BOARD <-> SYLACAUGA GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SYLACAUGA UTIL BOARD'"
+    },
+    {
+      "eia_id": "17613382FL",
+      "state": "FL",
+      "phmsa_name": "TALLAHASSEE, CITY OF",
+      "phmsa_key": "19030_FL",
+      "territory": "TALLAHASSEE MUNICIPAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "TALLAHASSEE MUNICIPAL GAS SYSTEM <-> TALLAHASSEE, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'TALLAHASSEE MUNICIPAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17695316NE",
+      "state": "NE",
+      "phmsa_name": "FREMONT DEPT OF UTIL - GAS DIV",
+      "phmsa_key": "5613_NE",
+      "territory": "FREMONT DEPT. OF UTILITIES",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "FREMONT DEPT OF UTILITIES <-> FREMONT DEPT OF UTIL - GAS DIV; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FREMONT DEPT. OF UTILITIES'"
+    },
+    {
+      "eia_id": "17600048GA",
+      "state": "GA",
+      "phmsa_name": "WARNER ROBINS GAS SYSTEM",
+      "phmsa_key": "22154_GA",
+      "territory": "WARNER ROBINS, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "WARNER ROBINS CITY OF <-> WARNER ROBINS GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WARNER ROBINS, CITY OF'"
+    },
+    {
+      "eia_id": "17612244NC",
+      "state": "NC",
+      "phmsa_name": "SHELBY GAS DEPT, CITY OF",
+      "phmsa_key": "18264_NC",
+      "territory": "SHELBY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SHELBY CITY OF <-> SHELBY GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHELBY, CITY OF'"
+    },
+    {
+      "eia_id": "17605422OH",
+      "state": "OH",
+      "phmsa_name": "HAMILTON GAS DEPT, CITY OF",
+      "phmsa_key": "7040_OH",
+      "territory": "HAMILTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HAMILTON CITY OF <-> HAMILTON GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HAMILTON, CITY OF'"
+    },
+    {
+      "eia_id": "17608114GA",
+      "state": "GA",
+      "phmsa_name": "LAGRANGE GAS DEPT, CITY OF",
+      "phmsa_key": "11080_GA",
+      "territory": "LAGRANGE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LAGRANGE CITY OF <-> LAGRANGE GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LAGRANGE, CITY OF'"
+    },
+    {
+      "eia_id": "17600618AL",
+      "state": "AL",
+      "phmsa_name": "ATHENS GAS DEPARTMENT",
+      "phmsa_key": "766_AL",
+      "territory": "ATHENS GAS DEPT, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "ATHENS GAS DEPT CITY OF <-> ATHENS GAS DEPARTMENT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ATHENS GAS DEPT, CITY OF'"
+    },
+    {
+      "eia_id": "17603332AL",
+      "state": "AL",
+      "phmsa_name": "DEKALB - CHEROKEE COUNTIES GAS DISTRICT",
+      "phmsa_key": "3200_AL",
+      "territory": "DEKALB CHEROKEE-COUNTIES",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "DEKALB CHEROKEE COUNTIES <-> DEKALB - CHEROKEE COUNTIES GAS DISTRICT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DEKALB CHEROKEE-COUNTIES'"
+    },
+    {
+      "eia_id": "17614947NC",
+      "state": "NC",
+      "phmsa_name": "WILSON GAS DEPT, CITY OF",
+      "phmsa_key": "22679_NC",
+      "territory": "WILSON ENERGY",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "WILSON ENERGY <-> WILSON GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WILSON ENERGY'"
+    },
+    {
+      "eia_id": "17602926TN",
+      "state": "TN",
+      "phmsa_name": "COOKEVILLE GAS DEPT, CITY OF",
+      "phmsa_key": "2764_TN",
+      "territory": "COOKEVILLE GAS DEPARTMENT",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "COOKEVILLE GAS DEPARTMENT <-> COOKEVILLE GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'COOKEVILLE GAS DEPARTMENT'"
+    },
+    {
+      "eia_id": "17609733NC",
+      "state": "NC",
+      "phmsa_name": "MONROE NATURAL GAS DEPT, CITY OF",
+      "phmsa_key": "12672_NC",
+      "territory": "MONROE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MONROE CITY OF <-> MONROE NATURAL GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONROE, CITY OF'"
+    },
+    {
+      "eia_id": "17602300PA",
+      "state": "PA",
+      "phmsa_name": "CHAMBERSBURG GAS DEPT",
+      "phmsa_key": "2236_PA",
+      "territory": "CHAMBERSBURG, BOROUGH OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "CHAMBERSBURG BOROUGH OF <-> CHAMBERSBURG GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CHAMBERSBURG, BOROUGH OF'"
+    },
+    {
+      "eia_id": "17614975GA",
+      "state": "GA",
+      "phmsa_name": "WINDER NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "22707_GA",
+      "territory": "WINDER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WINDER CITY OF <-> WINDER NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WINDER, CITY OF'"
+    },
+    {
+      "eia_id": "17611568MS",
+      "state": "MS",
+      "phmsa_name": "RIPLEY GAS SYSTEM",
+      "phmsa_key": "17480_MS",
+      "territory": "RIPLEY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "RIPLEY CITY OF <-> RIPLEY GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'RIPLEY, CITY OF'"
+    },
+    {
+      "eia_id": "17609958KY",
+      "state": "KY",
+      "phmsa_name": "MURRAY NATURAL GAS SYSTEM",
+      "phmsa_key": "12918_KY",
+      "territory": "MURRAY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MURRAY CITY OF <-> MURRAY NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MURRAY, CITY OF'"
+    },
+    {
+      "eia_id": "17610948MN",
+      "state": "MN",
+      "phmsa_name": "PERHAM MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "15371_MN",
+      "territory": "PERHAM, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PERHAM CITY OF <-> PERHAM MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PERHAM, CITY OF'"
+    },
+    {
+      "eia_id": "17613620GA",
+      "state": "GA",
+      "phmsa_name": "THOMSON GAS SYSTEM, CITY OF",
+      "phmsa_key": "19390_GA",
+      "territory": "THOMSON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "THOMSON CITY OF <-> THOMSON GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'THOMSON, CITY OF'"
+    },
+    {
+      "eia_id": "17613992SC",
+      "state": "SC",
+      "phmsa_name": "UNION UTILITY DEPT, CITY OF",
+      "phmsa_key": "20170_SC",
+      "territory": "UNION, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "UNION CITY OF <-> UNION UTILITY DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'UNION, CITY OF'"
+    },
+    {
+      "eia_id": "17610359CT",
+      "state": "CT",
+      "phmsa_name": "NORWICH DEPT OF PUBLIC UTILITIES, CITY OF",
+      "phmsa_key": "13860_CT",
+      "territory": "NORWICH PUB UTILITIES",
+      "source": "territory_match",
+      "match_score": 93,
+      "note": "NORWICH PUBLIC UTILITIES <-> NORWICH DEPT OF PUBLIC UTILITIES, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'NORWICH PUB UTILITIES'"
+    },
+    {
+      "eia_id": "17601605TN",
+      "state": "TN",
+      "phmsa_name": "BROWNSVILLE UTILITIES",
+      "phmsa_key": "1840_TN",
+      "territory": "BROWNSVILLE ENERGY AUTHORITY",
+      "source": "territory_match",
+      "match_score": 90,
+      "note": "BROWNSVILLE ENERGY AUTH <-> BROWNSVILLE UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BROWNSVILLE ENERGY AUTHORITY'"
+    },
+    {
+      "eia_id": "17615121GA",
+      "state": "GA",
+      "phmsa_name": "WRENS NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "22903_GA",
+      "territory": "WRENS, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "WRENS CITY OF <-> WRENS NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WRENS, CITY OF'"
+    },
+    {
+      "eia_id": "17610975MO",
+      "state": "MO",
+      "phmsa_name": "PERRYVILLE MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "15413_MO",
+      "territory": "PERRYVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PERRYVILLE CITY OF <-> PERRYVILLE MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PERRYVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17614329MN",
+      "state": "MN",
+      "phmsa_name": "VIRGINIA DEPT OF PUBLIC UTILITY, CITY OF",
+      "phmsa_key": "21340_MN",
+      "territory": "VIRGINIA PUBLIC UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "VIRGINIA PUBLIC UTILITIES <-> VIRGINIA DEPT OF PUBLIC UTILITY, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'VIRGINIA PUBLIC UTILITIES'"
+    },
+    {
+      "eia_id": "17605562GA",
+      "state": "GA",
+      "phmsa_name": "HARTWELL GAS DEPT",
+      "phmsa_key": "7120_GA",
+      "territory": "HARTWELL, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HARTWELL CITY OF <-> HARTWELL GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HARTWELL, CITY OF'"
+    },
+    {
+      "eia_id": "17606498IN",
+      "state": "IN",
+      "phmsa_name": "JASPER MUNICIPAL UTILITIES",
+      "phmsa_key": "9140_IN",
+      "territory": "JASPER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "JASPER CITY OF <-> JASPER MUNICIPAL UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'JASPER, CITY OF'"
+    },
+    {
+      "eia_id": "17619024IN",
+      "state": "IN",
+      "phmsa_name": "WESTFIELD GAS CORP",
+      "phmsa_key": "22504_IN",
+      "territory": "CITIZENS GAS OF WESTFIELD",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "CITIZENS GAS OF WESTFIELD <-> WESTFIELD GAS CORP; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CITIZENS GAS OF WESTFIELD'"
+    },
+    {
+      "eia_id": "17606920NC",
+      "state": "NC",
+      "phmsa_name": "KINGS MOUNTAIN NATURAL GAS SYSTEM",
+      "phmsa_key": "10270_NC",
+      "territory": "KINGS MOUNTAIN, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "KINGS MOUNTAIN CITY OF <-> KINGS MOUNTAIN NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KINGS MOUNTAIN, CITY OF'"
+    },
+    {
+      "eia_id": "17614984KS",
+      "state": "KS",
+      "phmsa_name": "WINFIELD GAS DEPT, CITY OF",
+      "phmsa_key": "22725_KS",
+      "territory": "WINFIELD, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WINFIELD CITY OF <-> WINFIELD GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WINFIELD, CITY OF'"
+    },
+    {
+      "eia_id": "17605604GA",
+      "state": "GA",
+      "phmsa_name": "HAWKINSVILLE, CITY OF",
+      "phmsa_key": "7175_GA",
+      "territory": "HAWKINSVILLE NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "HAWKINSVILLE NATURAL GAS SYSTEM CITY <-> HAWKINSVILLE, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HAWKINSVILLE NATURAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17613694GA",
+      "state": "GA",
+      "phmsa_name": "TIFTON, CITY OF",
+      "phmsa_key": "19450_GA",
+      "territory": "TIFTON NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "TIFTON NATURAL GAS SYSTEM <-> TIFTON, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'TIFTON NATURAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17647043TN",
+      "state": "TN",
+      "phmsa_name": "MUNFORD GAS DEPT",
+      "phmsa_key": "12697_TN",
+      "territory": "MUNFORD, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MUNFORD CITY OF <-> MUNFORD GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MUNFORD, CITY OF'"
+    },
+    {
+      "eia_id": "17601934GA",
+      "state": "GA",
+      "phmsa_name": "CAMILLA GAS SYSTEM, CITY OF",
+      "phmsa_key": "2036_GA",
+      "territory": "CAMILLA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CAMILLA CITY OF <-> CAMILLA GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CAMILLA, CITY OF'"
+    },
+    {
+      "eia_id": "17613029GA",
+      "state": "GA",
+      "phmsa_name": "FORT VALLEY GAS DEPARTMENT, CITY OF",
+      "phmsa_key": "5490_GA",
+      "territory": "FORT VALLEY UTILITY COMMISSION",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "FORT VALLEY UTILITY COMMISSION <-> FORT VALLEY GAS DEPARTMENT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FORT VALLEY UTILITY COMMISSION'"
+    },
+    {
+      "eia_id": "17613604GA",
+      "state": "GA",
+      "phmsa_name": "THOMASVILLE WATER & LIGHT DEPT, CITY OF",
+      "phmsa_key": "19380_GA",
+      "territory": "THOMASVILLE UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "THOMASVILLE UTILITIES <-> THOMASVILLE WATER & LIGHT DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'THOMASVILLE UTILITIES'"
+    },
+    {
+      "eia_id": "17603995WA",
+      "state": "WA",
+      "phmsa_name": "ENUMCLAW GAS DEPT, CITY OF",
+      "phmsa_key": "4500_WA",
+      "territory": "ENUMCLAW, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "ENUMCLAW CITY OF <-> ENUMCLAW GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ENUMCLAW, CITY OF'"
+    },
+    {
+      "eia_id": "17619004IN",
+      "state": "IN",
+      "phmsa_name": "RENSSELAER MUNICIPAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "17230_IN",
+      "territory": "RENSSELAER GAS UTIL. DEPT.",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "RENSSELAER GAS UTIL DEPT <-> RENSSELAER MUNICIPAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'RENSSELAER GAS UTIL. DEPT.'"
+    },
+    {
+      "eia_id": "17613952MN",
+      "state": "MN",
+      "phmsa_name": "TWO HARBORS CITY MUNICIPAL GAS DEPT",
+      "phmsa_key": "12903_MN",
+      "territory": "TWO HARBORS, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "TWO HARBORS CITY OF <-> TWO HARBORS CITY MUNICIPAL GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'TWO HARBORS, CITY OF'"
+    },
+    {
+      "eia_id": "17609776GA",
+      "state": "GA",
+      "phmsa_name": "MONROE WATER LIGHT & GAS COMMISSION",
+      "phmsa_key": "22229_GA",
+      "territory": "MONROE UTILITIES, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "MONROE UTILITIES CITY OF <-> MONROE WATER LIGHT & GAS COMMISSION; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONROE UTILITIES, CITY OF'"
+    },
+    {
+      "eia_id": "17601344TN",
+      "state": "TN",
+      "phmsa_name": "BOLIVAR GAS DEPT",
+      "phmsa_key": "1616_TN",
+      "territory": "BOLIVAR, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BOLIVAR CITY OF <-> BOLIVAR GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BOLIVAR, CITY OF'"
+    },
+    {
+      "eia_id": "17605766KY",
+      "state": "KY",
+      "phmsa_name": "HICKMAN GAS DEPT, CITY OF",
+      "phmsa_key": "7255_KY",
+      "territory": "HICKMAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HICKMAN CITY OF <-> HICKMAN GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HICKMAN, CITY OF'"
+    },
+    {
+      "eia_id": "17606340KS",
+      "state": "KS",
+      "phmsa_name": "IOLA MUNICIPAL GAS CO",
+      "phmsa_key": "8220_KS",
+      "territory": "IOLA, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "CITY OF IOLA <-> IOLA MUNICIPAL GAS CO; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'IOLA, CITY OF'"
+    },
+    {
+      "eia_id": "17608788GA",
+      "state": "GA",
+      "phmsa_name": "MADISON GAS SYSTEM, CITY OF",
+      "phmsa_key": "12024_GA",
+      "territory": "MADISON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MADISON CITY OF <-> MADISON GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MADISON, CITY OF'"
+    },
+    {
+      "eia_id": "17611343AL",
+      "state": "AL",
+      "phmsa_name": "RED BAY NATURAL GAS SYSTEM, TOWN OF",
+      "phmsa_key": "17130_AL",
+      "territory": "RED BAY WATER & GAS",
+      "source": "territory_match",
+      "match_score": 94,
+      "note": "RED BAY WATER AND GAS <-> RED BAY NATURAL GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'RED BAY WATER & GAS'"
+    },
+    {
+      "eia_id": "17614298LA",
+      "state": "LA",
+      "phmsa_name": "VIDALIA GAS DEPT, CITY OF",
+      "phmsa_key": "21240_LA",
+      "territory": "VIDALIA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "VIDALIA CITY OF <-> VIDALIA GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'VIDALIA, CITY OF'"
+    },
+    {
+      "eia_id": "17614999SC",
+      "state": "SC",
+      "phmsa_name": "WINNSBORO MUNICIPAL GAS SYSTEM, TOWN OF",
+      "phmsa_key": "22735_SC",
+      "territory": "WINNSBORO, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WINNSBORO TOWN OF <-> WINNSBORO MUNICIPAL GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WINNSBORO, TOWN OF'"
+    },
+    {
+      "eia_id": "17611529KY",
+      "state": "KY",
+      "phmsa_name": "RICHMOND NATURAL GAS & SEWAGE WKS",
+      "phmsa_key": "17390_KY",
+      "territory": "RICHMOND UTILITY BOARD",
+      "source": "territory_match",
+      "match_score": 91,
+      "note": "RICHMOND UTILITIES BOARD <-> RICHMOND NATURAL GAS & SEWAGE WKS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'RICHMOND UTILITY BOARD'"
+    },
+    {
+      "eia_id": "17611930TN",
+      "state": "TN",
+      "phmsa_name": "SAVANNAH PUBLIC UTILITY DEPT",
+      "phmsa_key": "18124_TN",
+      "territory": "SAVANNAH, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SAVANNAH CITY OF <-> SAVANNAH PUBLIC UTILITY DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SAVANNAH, CITY OF'"
+    },
+    {
+      "eia_id": "17608331KY",
+      "state": "KY",
+      "phmsa_name": "LEITCHFIELD GAS SYSTEM UTILITIES",
+      "phmsa_key": "11368_KY",
+      "territory": "LEITCHFIELD UTILITY",
+      "source": "territory_match",
+      "match_score": 91,
+      "note": "LEITCHFIELD UTIL <-> LEITCHFIELD GAS SYSTEM UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LEITCHFIELD UTILITY'"
+    },
+    {
+      "eia_id": "17648202TX",
+      "state": "TX",
+      "phmsa_name": "TOMBALL GAS DEPT, CITY OF",
+      "phmsa_key": "19520_TX",
+      "territory": "TOMBALL, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "TOMBALL CITY OF <-> TOMBALL GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'TOMBALL, CITY OF'"
+    },
+    {
+      "eia_id": "17601060SC",
+      "state": "SC",
+      "phmsa_name": "BENNETTSVILLE ELECTRIC & GAS, CITY OF",
+      "phmsa_key": "1304_SC",
+      "territory": "BENNETTSVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "BENNETTSVILLE CITY OF <-> BENNETTSVILLE ELECTRIC & GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BENNETTSVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17612625NM",
+      "state": "NM",
+      "phmsa_name": "SOCORRO NATURAL GAS CO",
+      "phmsa_key": "18380_NM",
+      "territory": "SOCORRO, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SOCORRO CITY OF <-> SOCORRO NATURAL GAS CO; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SOCORRO, CITY OF'"
+    },
+    {
+      "eia_id": "17608795LA",
+      "state": "LA",
+      "phmsa_name": "MADISONVILLE GAS SYSTEM",
+      "phmsa_key": "12036_LA",
+      "territory": "MADISONVILLE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "MADISONVILLE TOWN OF <-> MADISONVILLE GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MADISONVILLE, TOWN OF'"
+    },
+    {
+      "eia_id": "17609519GA",
+      "state": "GA",
+      "phmsa_name": "MILLEN NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "12522_GA",
+      "territory": "MILLEN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MILLEN CITY OF <-> MILLEN NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MILLEN, CITY OF'"
+    },
+    {
+      "eia_id": "17612242AL",
+      "state": "AL",
+      "phmsa_name": "SHEFFIELD GAS DEPARTMENT",
+      "phmsa_key": "18252_AL",
+      "territory": "SHEFFIELD UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "SHEFFIELD UTILITIES <-> SHEFFIELD GAS DEPARTMENT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHEFFIELD UTILITIES'"
+    },
+    {
+      "eia_id": "17681218MO",
+      "state": "MO",
+      "phmsa_name": "KENNETT MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "10156_MO",
+      "territory": "KENNETT BOARD OF PUBLIC WORKS",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "KENNETT BOARD OF PUBLIC WORKS <-> KENNETT MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KENNETT BOARD OF PUBLIC WORKS'"
+    },
+    {
+      "eia_id": "17617909MS",
+      "state": "MS",
+      "phmsa_name": "PICAYUNE UTILITIES DEPT, CITY OF",
+      "phmsa_key": "15497_MS",
+      "territory": "PICAYUNE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PICAYUNE CITY OF <-> PICAYUNE UTILITIES DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PICAYUNE, CITY OF'"
+    },
+    {
+      "eia_id": "17610132KS",
+      "state": "KS",
+      "phmsa_name": "NEODESHA GAS DEPT, CITY OF",
+      "phmsa_key": "13210_KS",
+      "territory": "NEODESHA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "NEODESHA CITY OF <-> NEODESHA GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'NEODESHA, CITY OF'"
+    },
+    {
+      "eia_id": "17608696TX",
+      "state": "TX",
+      "phmsa_name": "CHIRENO MUNICIPAL GAS, CITY OF",
+      "phmsa_key": "2352_TX",
+      "territory": "CHIRENO, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CHIRENO CITY OF <-> CHIRENO MUNICIPAL GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CHIRENO, CITY OF'"
+    },
+    {
+      "eia_id": "17609769GA",
+      "state": "GA",
+      "phmsa_name": "MONTICELLO GAS SYSTEM",
+      "phmsa_key": "12756_GA",
+      "territory": "MONTICELLO, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MONTICELLO CITY OF <-> MONTICELLO GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONTICELLO, CITY OF'"
+    },
+    {
+      "eia_id": "17619676TX",
+      "state": "TX",
+      "phmsa_name": "SEALY GAS DEPT, CITY OF",
+      "phmsa_key": "18160_TX",
+      "territory": "SEALY, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "SEALY CITY OF <-> SEALY GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SEALY, CITY OF'"
+    },
+    {
+      "eia_id": "17618617AL",
+      "state": "AL",
+      "phmsa_name": "CITY OF CALERA NATURAL GAS",
+      "phmsa_key": "2020_AL",
+      "territory": "CALERA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CALERA CITY OF <-> CITY OF CALERA NATURAL GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CALERA, CITY OF'"
+    },
+    {
+      "eia_id": "17611284LA",
+      "state": "LA",
+      "phmsa_name": "PORT ALLEN MUNICIPAL SYSTEM",
+      "phmsa_key": "15763_LA",
+      "territory": "PORT ALLEN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PORT ALLEN CITY OF <-> PORT ALLEN MUNICIPAL SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PORT ALLEN, CITY OF'"
+    },
+    {
+      "eia_id": "17605411KS",
+      "state": "KS",
+      "phmsa_name": "HALSTEAD GAS DEPT, CITY OF",
+      "phmsa_key": "7030_KS",
+      "territory": "HALSTEAD MUNICIPAL GAS DEPT",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "HALSTEAD MUN GAS DEPT <-> HALSTEAD GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HALSTEAD MUNICIPAL GAS DEPT'"
+    },
+    {
+      "eia_id": "17601131MO",
+      "state": "MO",
+      "phmsa_name": "BETHANY MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "1400_MO",
+      "territory": "BETHANY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BETHANY CITY OF <-> BETHANY MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BETHANY, CITY OF'"
+    },
+    {
+      "eia_id": "17608389IN",
+      "state": "IN",
+      "phmsa_name": "LINTON MUNICIPAL GAS",
+      "phmsa_key": "11536_IN",
+      "territory": "LINTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LINTON CITY OF <-> LINTON MUNICIPAL GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LINTON, CITY OF'"
+    },
+    {
+      "eia_id": "17621923MS",
+      "state": "MS",
+      "phmsa_name": "SENATOBIA MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "18178_MS",
+      "territory": "SENATOBIA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SENATOBIA CITY OF <-> SENATOBIA MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SENATOBIA, CITY OF'"
+    },
+    {
+      "eia_id": "17619899KY",
+      "state": "KY",
+      "phmsa_name": "KUTTAWA NATURAL GAS, CITY OF",
+      "phmsa_key": "10350_KY",
+      "territory": "KUTTAWA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF KUTTAWA <-> KUTTAWA NATURAL GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KUTTAWA, CITY OF'"
+    },
+    {
+      "eia_id": "17608097TN",
+      "state": "TN",
+      "phmsa_name": "LAFAYETTE GAS & UTILITIES DEPT, CITY OF",
+      "phmsa_key": "11064_TN",
+      "territory": "LAFAYETTE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LAFAYETTE CITY OF <-> LAFAYETTE GAS & UTILITIES DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LAFAYETTE, CITY OF'"
+    },
+    {
+      "eia_id": "17629047MO",
+      "state": "MO",
+      "phmsa_name": "SHELBINA GAS DEPT, CITY OF",
+      "phmsa_key": "18256_MO",
+      "territory": "SHELBINA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SHELBINA CITY OF <-> SHELBINA GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHELBINA, CITY OF'"
+    },
+    {
+      "eia_id": "17600688IN",
+      "state": "IN",
+      "phmsa_name": "AURORA UTILITIES",
+      "phmsa_key": "891_IN",
+      "territory": "AURORA UTILITY SYSTEM",
+      "source": "territory_match",
+      "match_score": 91,
+      "note": "AURORA UTILITIES SYSTEM <-> AURORA UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'AURORA UTILITY SYSTEM'"
+    },
+    {
+      "eia_id": "17600782LA",
+      "state": "LA",
+      "phmsa_name": "BAKER UTILITY SYSTEM",
+      "phmsa_key": "1064_LA",
+      "territory": "BAKER, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "BAKER CITY OF <-> BAKER UTILITY SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BAKER, CITY OF'"
+    },
+    {
+      "eia_id": "17605052LA",
+      "state": "LA",
+      "phmsa_name": "GONZALES GAS CO, TOWN OF",
+      "phmsa_key": "6440_LA",
+      "territory": "GONZALES,  CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF GONZALES <-> GONZALES GAS CO, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GONZALES,  CITY OF'"
+    },
+    {
+      "eia_id": "17618620IA",
+      "state": "IA",
+      "phmsa_name": "TIPTON MUNICIPAL UTILITIES",
+      "phmsa_key": "19470_IA",
+      "territory": "TIPTON, CITY OF",
+      "source": "correction",
+      "match_score": 97,
+      "note": "Tipton, City of IA. The upstream fuzzy match had paired this EIA filer with PHMSA TITONKA MUNICIPAL GAS SYSTEM (19476_IA) - a different Iowa town. Repointed to TIPTON MUNICIPAL UTILITIES (19470_IA): 1,532 service lines against 1,529 customers."
+    },
+    {
+      "eia_id": "17604832LA",
+      "state": "LA",
+      "phmsa_name": "EAST BATON ROUGE PARISH, GAS UTIL DIST # 1 OF",
+      "phmsa_key": "6219_LA",
+      "territory": "GUD EAST BATON ROUGE PARISH",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "EAST BATON ROUGE PARISH GUD 1 <-> EAST BATON ROUGE PARISH, GAS UTIL DIST # 1 OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GUD EAST BATON ROUGE PARISH'"
+    },
+    {
+      "eia_id": "17673904IA",
+      "state": "IA",
+      "phmsa_name": "ROCK RAPIDS MUNC UTIL",
+      "phmsa_key": "17583_IA",
+      "territory": "ROCK RAPIDS MUNICIPAL UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "ROCK RAPIDS <-> ROCK RAPIDS MUNC UTIL; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ROCK RAPIDS MUNICIPAL UTILITIES'"
+    },
+    {
+      "eia_id": "17621806GA",
+      "state": "GA",
+      "phmsa_name": "VIENNA NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "21250_GA",
+      "territory": "VIENNA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "VIENNA CITY OF <-> VIENNA NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'VIENNA, CITY OF'"
+    },
+    {
+      "eia_id": "17621014KY",
+      "state": "KY",
+      "phmsa_name": "EDMONTON GAS CO",
+      "phmsa_key": "4260_KY",
+      "territory": "EDMONTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "EDMONTON CITY OF <-> EDMONTON GAS CO; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'EDMONTON, CITY OF'"
+    },
+    {
+      "eia_id": "17617863KS",
+      "state": "KS",
+      "phmsa_name": "LYONS GAS DEPT, CITY OF",
+      "phmsa_key": "11944_KS",
+      "territory": "LYONS, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "LYONS CITY OF <-> LYONS GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LYONS, CITY OF'"
+    },
+    {
+      "eia_id": "17618619GA",
+      "state": "GA",
+      "phmsa_name": "SYLVANIA GAS SYSTEMS, CITY OF",
+      "phmsa_key": "18792_GA",
+      "territory": "SYLVANIA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SYLVANIA CITY OF <-> SYLVANIA GAS SYSTEMS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SYLVANIA, CITY OF'"
+    },
+    {
+      "eia_id": "17621916KY",
+      "state": "KY",
+      "phmsa_name": "FLEMINGSBURG UTILITIES SYSTEM",
+      "phmsa_key": "5230_KY",
+      "territory": "FLEMINGSBURG, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "FLEMINGSBURG CITY OF <-> FLEMINGSBURG UTILITIES SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FLEMINGSBURG, CITY OF'"
+    },
+    {
+      "eia_id": "17611576FL",
+      "state": "FL",
+      "phmsa_name": "QUINCY MUNICIPAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "16010_FL",
+      "territory": "QUINCY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "QUINCY CITY OF <-> QUINCY MUNICIPAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'QUINCY, CITY OF'"
+    },
+    {
+      "eia_id": "17604796KS",
+      "state": "KS",
+      "phmsa_name": "GARNETT MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "6100_KS",
+      "territory": "GARNETT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "GARNETT CITY OF <-> GARNETT MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GARNETT, CITY OF'"
+    },
+    {
+      "eia_id": "17605014MS",
+      "state": "MS",
+      "phmsa_name": "GLOSTER MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "6410_MS",
+      "territory": "GLOSTER, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "GLOSTER TOWN OF <-> GLOSTER MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GLOSTER, TOWN OF'"
+    },
+    {
+      "eia_id": "17601247IA",
+      "state": "IA",
+      "phmsa_name": "BLOOMFIELD MUNICIPAL GAS, CITY OF",
+      "phmsa_key": "1536_IA",
+      "territory": "BLOOMFIELD, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BLOOMFIELD CITY OF <-> BLOOMFIELD MUNICIPAL GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BLOOMFIELD, CITY OF'"
+    },
+    {
+      "eia_id": "17618625MO",
+      "state": "MO",
+      "phmsa_name": "MONTGOMERY, CITY OF",
+      "phmsa_key": "12744_MO",
+      "territory": "MONTGOMERY CITY GAS COMPANY",
+      "source": "territory_match",
+      "match_score": 93,
+      "note": "MONTGOMERY CITY GAS CO <-> MONTGOMERY, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONTGOMERY CITY GAS COMPANY'"
+    },
+    {
+      "eia_id": "17608627KS",
+      "state": "KS",
+      "phmsa_name": "LOUISBURG NATURAL GAS UTILITIES, CITY OF",
+      "phmsa_key": "11784_KS",
+      "territory": "LOUISBURG, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LOUISBURG CITY OF <-> LOUISBURG NATURAL GAS UTILITIES, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LOUISBURG, CITY OF'"
+    },
+    {
+      "eia_id": "17605407TN",
+      "state": "TN",
+      "phmsa_name": "HALLS GAS DEPT, TOWN OF",
+      "phmsa_key": "7025_TN",
+      "territory": "HALLS MUNICIPAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "HALLS MUNICIPAL GAS SYSTEM <-> HALLS GAS DEPT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HALLS MUNICIPAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17617908MN",
+      "state": "MN",
+      "phmsa_name": "WARREN GAS DEPT, CITY OF",
+      "phmsa_key": "22168_MN",
+      "territory": "WARREN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WARREN CITY OF <-> WARREN GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WARREN, CITY OF'"
+    },
+    {
+      "eia_id": "17605607MN",
+      "state": "MN",
+      "phmsa_name": "HAWLEY UTILITIES COMM",
+      "phmsa_key": "7180_MN",
+      "territory": "HAWLEY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HAWLEY CITY OF <-> HAWLEY UTILITIES COMM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HAWLEY, CITY OF'"
+    },
+    {
+      "eia_id": "17614220KY",
+      "state": "KY",
+      "phmsa_name": "VANCEBURG UTILITIES GAS DEPT",
+      "phmsa_key": "21120_KY",
+      "territory": "VANCEBURG ELECTRIC PLANT BOARD",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "VANCEBURG ELECTRIC PLANT BOARD OF <-> VANCEBURG UTILITIES GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'VANCEBURG ELECTRIC PLANT BOARD'"
+    },
+    {
+      "eia_id": "17609824KY",
+      "state": "KY",
+      "phmsa_name": "MORGANTOWN NATURAL GAS SYSTEM",
+      "phmsa_key": "12780_KY",
+      "territory": "MORGANTOWN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MORGANTOWN CITY OF <-> MORGANTOWN NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MORGANTOWN, CITY OF'"
+    },
+    {
+      "eia_id": "17605594IA",
+      "state": "IA",
+      "phmsa_name": "HAWARDEN GAS DEPT, CITY OF",
+      "phmsa_key": "7165_IA",
+      "territory": "HAWARDEN MUNICIPAL UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "HAWARDEN MUNICIPAL UTILITIES <-> HAWARDEN GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HAWARDEN MUNICIPAL UTILITIES'"
+    },
+    {
+      "eia_id": "17621901TX",
+      "state": "TX",
+      "phmsa_name": "GARY, CITY OF",
+      "phmsa_key": "6110_TX",
+      "territory": "GARY NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "GARY NATURAL GAS SYSTEM <-> GARY, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GARY NATURAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17613082GA",
+      "state": "GA",
+      "phmsa_name": "QUITMAN GAS DEPT, CITY OF",
+      "phmsa_key": "16020_GA",
+      "territory": "QUITMAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "QUITMAN CITY OF <-> QUITMAN GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'QUITMAN, CITY OF'"
+    },
+    {
+      "eia_id": "17608374TN",
+      "state": "TN",
+      "phmsa_name": "LINDEN NATURAL GAS SYSTEM, TOWN OF",
+      "phmsa_key": "11520_TN",
+      "territory": "LINDEN, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LINDEN TOWN OF <-> LINDEN NATURAL GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LINDEN, TOWN OF'"
+    },
+    {
+      "eia_id": "17619717TX",
+      "state": "TX",
+      "phmsa_name": "UVALDE GAS DEPT, CITY OF",
+      "phmsa_key": "20320_TX",
+      "territory": "UVALDE GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "UVALDE GAS SYSTEM <-> UVALDE GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'UVALDE GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17680423TX",
+      "state": "TX",
+      "phmsa_name": "BRADY MUNICIPAL GAS CORP, CITY OF",
+      "phmsa_key": "1688_TX",
+      "territory": "BRADY, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "CITY OF BRADY <-> BRADY MUNICIPAL GAS CORP, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BRADY, CITY OF'"
+    },
+    {
+      "eia_id": "17600937MS",
+      "state": "MS",
+      "phmsa_name": "BAY ST LOUIS MUNICIPLE GAS, CITY OF",
+      "phmsa_key": "1200_MS",
+      "territory": "BAY ST. LOUIS, CITY OF",
+      "source": "territory_match",
+      "match_score": 95,
+      "note": "BAY ST LOUIS CITY OF <-> BAY ST LOUIS MUNICIPLE GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BAY ST. LOUIS, CITY OF'"
+    },
+    {
+      "eia_id": "17610191LA",
+      "state": "LA",
+      "phmsa_name": "NEW ROADS GAS SYSTEM, TOWN OF",
+      "phmsa_key": "13370_LA",
+      "territory": "NEW ROADS, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF NEW ROADS <-> NEW ROADS GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'NEW ROADS, CITY OF'"
+    },
+    {
+      "eia_id": "17695328MN",
+      "state": "MN",
+      "phmsa_name": "BAGLEY NATURAL GAS, CITY OF",
+      "phmsa_key": "31099_MN",
+      "territory": "BAGLEY PUBLIC UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "BAGLEY PUBLIC UTILITIES <-> BAGLEY NATURAL GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BAGLEY PUBLIC UTILITIES'"
+    },
+    {
+      "eia_id": "17611216MO",
+      "state": "MO",
+      "phmsa_name": "PLATTSBURG GAS DEPT",
+      "phmsa_key": "15686_MO",
+      "territory": "PLATTSBURG, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PLATTSBURG CITY OF <-> PLATTSBURG GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PLATTSBURG, CITY OF'"
+    },
+    {
+      "eia_id": "17606198KS",
+      "state": "KS",
+      "phmsa_name": "HUMBOLDT CITY GAS DEPT",
+      "phmsa_key": "7645_KS",
+      "territory": "HUMBOLDT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HUMBOLDT CITY OF <-> HUMBOLDT CITY GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HUMBOLDT, CITY OF'"
+    },
+    {
+      "eia_id": "17608417KY",
+      "state": "KY",
+      "phmsa_name": "LEWISPORT NATURAL GAS SYSTEM",
+      "phmsa_key": "11410_KY",
+      "territory": "LEWISPORT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LEWISPORT CITY OF <-> LEWISPORT NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LEWISPORT, CITY OF'"
+    },
+    {
+      "eia_id": "17601117NC",
+      "state": "NC",
+      "phmsa_name": "BESSEMER CITY MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "1384_NC",
+      "territory": "BESSEMER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BESSEMER CITY OF <-> BESSEMER CITY MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BESSEMER, CITY OF'"
+    },
+    {
+      "eia_id": "17614704GA",
+      "state": "GA",
+      "phmsa_name": "WEST POINT GAS SYSTEM",
+      "phmsa_key": "22427_GA",
+      "territory": "WEST POINT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WEST POINT CITY OF <-> WEST POINT GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WEST POINT, CITY OF'"
+    },
+    {
+      "eia_id": "17600235KS",
+      "state": "KS",
+      "phmsa_name": "ALMA GAS DISTRIBUTION SYSTEM, CITY OF",
+      "phmsa_key": "333_KS",
+      "territory": "ALMA, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "ALMA CITY OF <-> ALMA GAS DISTRIBUTION SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ALMA, CITY OF'"
+    },
+    {
+      "eia_id": "17612806GA",
+      "state": "GA",
+      "phmsa_name": "SPARTA NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "18564_GA",
+      "territory": "SPARTA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SPARTA CITY OF <-> SPARTA NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SPARTA, CITY OF'"
+    },
+    {
+      "eia_id": "17605402MN",
+      "state": "MN",
+      "phmsa_name": "HALLOCK GAS DEPT, VILLAGE OF",
+      "phmsa_key": "7020_MN",
+      "territory": "HALLOCK, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HALLOCK CITY OF <-> HALLOCK GAS DEPT, VILLAGE OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HALLOCK, CITY OF'"
+    },
+    {
+      "eia_id": "17600183TN",
+      "state": "TN",
+      "phmsa_name": "LORETTO GAS SYSTEM, CITY OF",
+      "phmsa_key": "11752_TN",
+      "territory": "LORETTO, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LORETTO CITY OF <-> LORETTO GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LORETTO, CITY OF'"
+    },
+    {
+      "eia_id": "17608183AL",
+      "state": "AL",
+      "phmsa_name": "LANETT GAS DEPT, CITY OF",
+      "phmsa_key": "11216_AL",
+      "territory": "LANETT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LANETT CITY OF <-> LANETT GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LANETT, CITY OF'"
+    },
+    {
+      "eia_id": "17606497IN",
+      "state": "IN",
+      "phmsa_name": "JASONVILLE GAS UTILITY",
+      "phmsa_key": "9120_IN",
+      "territory": "JASONVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "JASONVILLE CITY OF <-> JASONVILLE GAS UTILITY; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'JASONVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17674414UT",
+      "state": "UT",
+      "phmsa_name": "MONA TOWN",
+      "phmsa_key": "30509_UT",
+      "territory": "MONA, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "MONA CITY OF <-> MONA TOWN; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONA, CITY OF'"
+    },
+    {
+      "eia_id": "17622071LA",
+      "state": "LA",
+      "phmsa_name": "DEQUINCY GAS DEPARTMENT",
+      "phmsa_key": "3325_LA",
+      "territory": "DEQUINCY GAS CO./JR ENERGY",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "DEQUINCY GAS CO <-> DEQUINCY GAS DEPARTMENT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DEQUINCY GAS CO./JR ENERGY'"
+    },
+    {
+      "eia_id": "17619866KS",
+      "state": "KS",
+      "phmsa_name": "CHENEY MUNICIPAL UTILITY",
+      "phmsa_key": "2297_KS",
+      "territory": "CHENEY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CHENEY CITY OF <-> CHENEY MUNICIPAL UTILITY; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CHENEY, CITY OF'"
+    },
+    {
+      "eia_id": "17606516LA",
+      "state": "LA",
+      "phmsa_name": "JENA GAS SYSTEM, TOWN OF",
+      "phmsa_key": "9210_LA",
+      "territory": "JENA, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "JENA TOWN OF <-> JENA GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'JENA, TOWN OF'"
+    },
+    {
+      "eia_id": "17674465MN",
+      "state": "MN",
+      "phmsa_name": "GOODHUE MUNICIPAL GAS, CITY OF",
+      "phmsa_key": "30961_MN",
+      "territory": "GOODHUE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "GOODHUE CITY OF <-> GOODHUE MUNICIPAL GAS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GOODHUE, CITY OF'"
+    },
+    {
+      "eia_id": "17619671TX",
+      "state": "TX",
+      "phmsa_name": "HEMPSTEAD, CITY OF",
+      "phmsa_key": "7210_TX",
+      "territory": "HEMPSTEAD GAS DEPT, CITY OF",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "HEMPSTEAD CITY OF <-> HEMPSTEAD, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HEMPSTEAD GAS DEPT, CITY OF'"
+    },
+    {
+      "eia_id": "17601100MO",
+      "state": "MO",
+      "phmsa_name": "BERNIE MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "1360_MO",
+      "territory": "BERNIE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BERNIE CITY OF <-> BERNIE MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BERNIE, CITY OF'"
+    },
+    {
+      "eia_id": "17600588MS",
+      "state": "MS",
+      "phmsa_name": "ASHLAND MUNICIPAL GAS, TOWN OF",
+      "phmsa_key": "729_MS",
+      "territory": "ASHLAND, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "ASHLAND TOWN OF <-> ASHLAND MUNICIPAL GAS, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ASHLAND, TOWN OF'"
+    },
+    {
+      "eia_id": "17621927AL",
+      "state": "AL",
+      "phmsa_name": "SUMITON GAS BOARD",
+      "phmsa_key": "18708_AL",
+      "territory": "SUMITON, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SUMITON TOWN OF <-> SUMITON GAS BOARD; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SUMITON, TOWN OF'"
+    },
+    {
+      "eia_id": "17602535KY",
+      "state": "KY",
+      "phmsa_name": "CLAY NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "2472_KY",
+      "territory": "CLAY, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "CLAY CITY OF <-> CLAY NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CLAY, CITY OF'"
+    },
+    {
+      "eia_id": "17612933FL",
+      "state": "FL",
+      "phmsa_name": "STARKE NATURAL GAS DEPT, CITY OF",
+      "phmsa_key": "18620_FL",
+      "territory": "STARKE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "STARKE CITY OF <-> STARKE NATURAL GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'STARKE, CITY OF'"
+    },
+    {
+      "eia_id": "17606729LA",
+      "state": "LA",
+      "phmsa_name": "KAPLAN GAS DEPT, CITY OF",
+      "phmsa_key": "10060_LA",
+      "territory": "KAPLAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "KAPLAN CITY OF <-> KAPLAN GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KAPLAN, CITY OF'"
+    },
+    {
+      "eia_id": "17602625GA",
+      "state": "GA",
+      "phmsa_name": "COCHRAN GAS SYSTEM, CITY OF",
+      "phmsa_key": "2536_GA",
+      "territory": "COCHRAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "COCHRAN CITY OF <-> COCHRAN GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'COCHRAN, CITY OF'"
+    },
+    {
+      "eia_id": "17619692NE",
+      "state": "NE",
+      "phmsa_name": "LYONS GAS SYSTEM, CITY OF",
+      "phmsa_key": "11952_NE",
+      "territory": "LYONS, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "LYONS CITY OF <-> LYONS GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LYONS, CITY OF'"
+    },
+    {
+      "eia_id": "17600492MN",
+      "state": "MN",
+      "phmsa_name": "ARGYLE MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "585_MN",
+      "territory": "ARGYLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "ARGYLE CITY OF <-> ARGYLE MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ARGYLE, CITY OF'"
+    },
+    {
+      "eia_id": "17617881MO",
+      "state": "MO",
+      "phmsa_name": "PARIS GAS SYSTEM, CITY OF",
+      "phmsa_key": "15119_MO",
+      "territory": "PARIS, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "PARIS CITY OF <-> PARIS GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PARIS, CITY OF'"
+    },
+    {
+      "eia_id": "17609850TX",
+      "state": "TX",
+      "phmsa_name": "MORTON GAS SYSTEM, CITY OF",
+      "phmsa_key": "12798_TX",
+      "territory": "MORTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MORTON CITY OF <-> MORTON GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MORTON, CITY OF'"
+    },
+    {
+      "eia_id": "17600238NE",
+      "state": "NE",
+      "phmsa_name": "ALMA NATURAL  GAS SYSTEMS, CITY OF",
+      "phmsa_key": "342_NE",
+      "territory": "ALMA, CITY OF NAT. GAS CO.",
+      "source": "territory_match",
+      "match_score": 94,
+      "note": "ALMA NAT GAS CO CITY OF <-> ALMA NATURAL  GAS SYSTEMS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ALMA, CITY OF NAT. GAS CO.'"
+    },
+    {
+      "eia_id": "17619048IA",
+      "state": "IA",
+      "phmsa_name": "PRESTON MUNICIPAL GAS UTILITIES",
+      "phmsa_key": "15848_IA",
+      "territory": "PRESTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PRESTON CITY OF <-> PRESTON MUNICIPAL GAS UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PRESTON, CITY OF'"
+    },
+    {
+      "eia_id": "17614445AL",
+      "state": "AL",
+      "phmsa_name": "WADLEY GAS SYSTEMS",
+      "phmsa_key": "22014_AL",
+      "territory": "WADLEY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WADLEY CITY OF <-> WADLEY GAS SYSTEMS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WADLEY, CITY OF'"
+    },
+    {
+      "eia_id": "17695476MO",
+      "state": "MO",
+      "phmsa_name": "WHEATON MUNICIPAL GAS",
+      "phmsa_key": "30561_MO",
+      "territory": "WHEATON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WHEATON CITY OF <-> WHEATON MUNICIPAL GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WHEATON, CITY OF'"
+    },
+    {
+      "eia_id": "17619818CO",
+      "state": "CO",
+      "phmsa_name": "IGNACIO MUNICIPAL GAS",
+      "phmsa_key": "8020_CO",
+      "territory": "IGNACIO, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "IGNACIO TOWN OF <-> IGNACIO MUNICIPAL GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'IGNACIO, TOWN OF'"
+    },
+    {
+      "eia_id": "17602023TX",
+      "state": "TX",
+      "phmsa_name": "CASTROVILLE UTILITY SYSTEM",
+      "phmsa_key": "2152_TX",
+      "territory": "CASTROVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CASTROVILLE CITY OF <-> CASTROVILLE UTILITY SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CASTROVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17610491KY",
+      "state": "KY",
+      "phmsa_name": "OLIVE HILL NATURAL GAS SYSTEM",
+      "phmsa_key": "14280_KY",
+      "territory": "OLIVE HILL, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "OLIVE HILL CITY OF <-> OLIVE HILL NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'OLIVE HILL, CITY OF'"
+    },
+    {
+      "eia_id": "17621069KY",
+      "state": "KY",
+      "phmsa_name": "BROOKSVILLE UTILITIES, TOWN OF",
+      "phmsa_key": "1816_KY",
+      "territory": "BROOKSVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BROOKSVILLE CITY OF <-> BROOKSVILLE UTILITIES, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BROOKSVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17608514AL",
+      "state": "AL",
+      "phmsa_name": "LIVINGSTON UTILITIES BOARD, CITY OF",
+      "phmsa_key": "11595_AL",
+      "territory": "LIVINGSTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LIVINGSTON CITY OF <-> LIVINGSTON UTILITIES BOARD, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LIVINGSTON, CITY OF'"
+    },
+    {
+      "eia_id": "17621093KY",
+      "state": "KY",
+      "phmsa_name": "WESTERN LEWIS RECTORVILLE GAS & WATER DISTRICT",
+      "phmsa_key": "22468_KY",
+      "territory": "WESTERN LEWIS-RECTORVILLE GAS",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "WESTERN LEWIS RECTORVILLE GAS DIST <-> WESTERN LEWIS RECTORVILLE GAS & WATER DISTRICT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WESTERN LEWIS-RECTORVILLE GAS'"
+    },
+    {
+      "eia_id": "17612215MS",
+      "state": "MS",
+      "phmsa_name": "SHANNON MUNICIPLE GAS SYSTEM",
+      "phmsa_key": "18224_MS",
+      "territory": "SHANNON, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SHANNON TOWN OF <-> SHANNON MUNICIPLE GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHANNON, TOWN OF'"
+    },
+    {
+      "eia_id": "17695290IA",
+      "state": "IA",
+      "phmsa_name": "FAIRBANK, CITY OF",
+      "phmsa_key": "860_IA",
+      "territory": "FAIRBANK MUNICIPAL UTILITY",
+      "source": "territory_match",
+      "match_score": 90,
+      "note": "FAIRBANK MUNICIPAL GAS <-> FAIRBANK, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FAIRBANK MUNICIPAL UTILITY'"
+    },
+    {
+      "eia_id": "17610410GA",
+      "state": "GA",
+      "phmsa_name": "OCILLA GAS DEPT, CITY OF",
+      "phmsa_key": "14070_GA",
+      "territory": "OCILLA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "OCILLA CITY OF <-> OCILLA GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'OCILLA, CITY OF'"
+    },
+    {
+      "eia_id": "17610818TX",
+      "state": "TX",
+      "phmsa_name": "PEARSALL GAS DEPT, CITY OF",
+      "phmsa_key": "15189_TX",
+      "territory": "PEARSALL, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PEARSALL CITY OF <-> PEARSALL GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PEARSALL, CITY OF'"
+    },
+    {
+      "eia_id": "17617849TX",
+      "state": "TX",
+      "phmsa_name": "SWEENY GAS SYSTEM, CITY OF",
+      "phmsa_key": "18764_TX",
+      "territory": "SWEENY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SWEENY CITY OF <-> SWEENY GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SWEENY, CITY OF'"
+    },
+    {
+      "eia_id": "17619859TX",
+      "state": "TX",
+      "phmsa_name": "SUNDOWN GAS SYSTEMS, CITY OF",
+      "phmsa_key": "18728_TX",
+      "territory": "SUNDOWN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF SUNDOWN <-> SUNDOWN GAS SYSTEMS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SUNDOWN, CITY OF'"
+    },
+    {
+      "eia_id": "17601715KS",
+      "state": "KS",
+      "phmsa_name": "BURLINGAME MUNICIPAL SYSTEM",
+      "phmsa_key": "1912_KS",
+      "territory": "BURLINGAME, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF BURLINGAME <-> BURLINGAME MUNICIPAL SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BURLINGAME, CITY OF'"
+    },
+    {
+      "eia_id": "17610173IN",
+      "state": "IN",
+      "phmsa_name": "NEW HARMONY GAS DEPT, TOWN OF",
+      "phmsa_key": "13280_IN",
+      "territory": "NEW HARMONY MUN. GAS UTILITY",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "NEW HARMONY MUN GAS UTILITY <-> NEW HARMONY GAS DEPT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'NEW HARMONY MUN. GAS UTILITY'"
+    },
+    {
+      "eia_id": "17620004KS",
+      "state": "KS",
+      "phmsa_name": "GARDEN PLAIN GAS SYSTEM, CITY OF",
+      "phmsa_key": "6080_KS",
+      "territory": "GARDEN PLAIN MUNICIPAL GAS CO",
+      "source": "territory_match",
+      "match_score": 90,
+      "note": "GARDEN PLAIN MUN GAS CO <-> GARDEN PLAIN GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GARDEN PLAIN MUNICIPAL GAS CO'"
+    },
+    {
+      "eia_id": "17619708LA",
+      "state": "LA",
+      "phmsa_name": "HORNBECK GAS DEPT, CITY OF",
+      "phmsa_key": "7360_LA",
+      "territory": "HORNBECK, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HORNBECK TOWN OF <-> HORNBECK GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HORNBECK, TOWN OF'"
+    },
+    {
+      "eia_id": "17695282NE",
+      "state": "NE",
+      "phmsa_name": "CITY OF SCRIBNER UTILITIES",
+      "phmsa_key": "31483_NE",
+      "territory": "SCRIBNER MUNICIPAL GAS",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "SCRIBNER MUNICIPAL GAS <-> CITY OF SCRIBNER UTILITIES; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SCRIBNER MUNICIPAL GAS'"
+    },
+    {
+      "eia_id": "17603884TX",
+      "state": "TX",
+      "phmsa_name": "ELDORADO MUNICIPAL SYSTEM",
+      "phmsa_key": "4272_TX",
+      "territory": "ELDORADO CITY OF",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "ELDORADO CITY OF <-> ELDORADO MUNICIPAL SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ELDORADO CITY OF'"
+    },
+    {
+      "eia_id": "17609803LA",
+      "state": "LA",
+      "phmsa_name": "MOREAUVILLE GAS DEPT",
+      "phmsa_key": "12768_LA",
+      "territory": "MOREAUVILLE, VILLAGE OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "MOREAUVILLE VILLAGE OF <-> MOREAUVILLE GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MOREAUVILLE, VILLAGE OF'"
+    },
+    {
+      "eia_id": "17613031TX",
+      "state": "TX",
+      "phmsa_name": "STINNETT GAS DEPT, CITY OF",
+      "phmsa_key": "18648_TX",
+      "territory": "STINNETT, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "STINNETT CITY OF <-> STINNETT GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'STINNETT, CITY OF'"
+    },
+    {
+      "eia_id": "17619825AL",
+      "state": "AL",
+      "phmsa_name": "VINA GAS SYSTEM, TOWN OF",
+      "phmsa_key": "21300_AL",
+      "territory": "VINA NATURAL GAS, TOWN OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "VINA TOWN OF NATURAL GAS <-> VINA GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'VINA NATURAL GAS, TOWN OF'"
+    },
+    {
+      "eia_id": "17614860KY",
+      "state": "KY",
+      "phmsa_name": "WICKLIFFE NATURAL GAS SYSTEM",
+      "phmsa_key": "22602_KY",
+      "territory": "WICKLIFFE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WICKLIFFE CITY OF <-> WICKLIFFE NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WICKLIFFE, CITY OF'"
+    },
+    {
+      "eia_id": "17607026LA",
+      "state": "LA",
+      "phmsa_name": "KROTZ SPRINGS GAS SYSTEM",
+      "phmsa_key": "10340_LA",
+      "territory": "KROTZ SPRINGS, CITY OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "KROTZ SPRINGS CITY OF <-> KROTZ SPRINGS GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KROTZ SPRINGS, CITY OF'"
+    },
+    {
+      "eia_id": "17619046IA",
+      "state": "IA",
+      "phmsa_name": "CLEARFIELD MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "2480_IA",
+      "territory": "CLEARFIELD NATURAL GAS CO.",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "CLEARFIELD NAT GAS CO <-> CLEARFIELD MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CLEARFIELD NATURAL GAS CO.'"
+    },
+    {
+      "eia_id": "17610847GA",
+      "state": "GA",
+      "phmsa_name": "PELHAM NATURAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "15203_GA",
+      "territory": "PELHAM, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PELHAM CITY OF <-> PELHAM NATURAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PELHAM, CITY OF'"
+    },
+    {
+      "eia_id": "17608925LA",
+      "state": "LA",
+      "phmsa_name": "MARINGOUIN GAS SYSTEM",
+      "phmsa_key": "12162_LA",
+      "territory": "MARINGOUIN, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MARINGOUIN TOWN OF <-> MARINGOUIN GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MARINGOUIN, TOWN OF'"
+    },
+    {
+      "eia_id": "17611267NE",
+      "state": "NE",
+      "phmsa_name": "PONCA GAS DEPT",
+      "phmsa_key": "15742_NE",
+      "territory": "PONCA PUBLIC UTILITIES",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "PONCA PUBLIC UTILITIES <-> PONCA GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PONCA PUBLIC UTILITIES'"
+    },
+    {
+      "eia_id": "17608856IA",
+      "state": "IA",
+      "phmsa_name": "MANILLA MUNICIPAL GAS DEPT",
+      "phmsa_key": "12090_IA",
+      "territory": "MANILLA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MANILLA CITY OF <-> MANILLA MUNICIPAL GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MANILLA, CITY OF'"
+    },
+    {
+      "eia_id": "17619821KS",
+      "state": "KS",
+      "phmsa_name": "HOWARD MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "7610_KS",
+      "territory": "HOWARD, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HOWARD CITY OF <-> HOWARD MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HOWARD, CITY OF'"
+    },
+    {
+      "eia_id": "17629301MO",
+      "state": "MO",
+      "phmsa_name": "BISMARCK GAS SYSTEM, CITY OF",
+      "phmsa_key": "1456_MO",
+      "territory": "BISMARK, CITY OF",
+      "source": "territory_match",
+      "match_score": 94,
+      "note": "Bismarck MO; territory file spells it 'Bismark'"
+    },
+    {
+      "eia_id": "17601027AL",
+      "state": "AL",
+      "phmsa_name": "DORA GAS BOARD, TOWN OF",
+      "phmsa_key": "3490_AL",
+      "territory": "DORA GAS BOARD",
+      "source": "territory_match",
+      "match_score": 88,
+      "note": "DORA GAS BD <-> DORA GAS BOARD, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DORA GAS BOARD'"
+    },
+    {
+      "eia_id": "17613863TN",
+      "state": "TN",
+      "phmsa_name": "TROY GAS SYSTEM, TOWN OF",
+      "phmsa_key": "19710_TN",
+      "territory": "TROY, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "TROY TOWN OF <-> TROY GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'TROY, TOWN OF'"
+    },
+    {
+      "eia_id": "17611285LA",
+      "state": "LA",
+      "phmsa_name": "PORT BARRE MUNICIPAL SYSTEM",
+      "phmsa_key": "15770_LA",
+      "territory": "PORT BARRE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PORT BARRE TOWN OF <-> PORT BARRE MUNICIPAL SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PORT BARRE, TOWN OF'"
+    },
+    {
+      "eia_id": "17648043TX",
+      "state": "TX",
+      "phmsa_name": "DILLEY GAS SYSTEM, CITY OF",
+      "phmsa_key": "3410_TX",
+      "territory": "DILLEY, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "DILLEY CITY OF <-> DILLEY GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DILLEY, CITY OF'"
+    },
+    {
+      "eia_id": "17601721OK",
+      "state": "OK",
+      "phmsa_name": "BURLINGTON GAS SYSTEM , CITY OF",
+      "phmsa_key": "1920_OK",
+      "territory": "BURLINGTON, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BURLINGTON TOWN OF <-> BURLINGTON GAS SYSTEM , CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BURLINGTON, TOWN OF'"
+    },
+    {
+      "eia_id": "17605670TX",
+      "state": "TX",
+      "phmsa_name": "HEMPHILL MUNICIPLE SYSTEM, CITY OF",
+      "phmsa_key": "7205_TX",
+      "territory": "HEMPHILL, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HEMPHILL CITY OF <-> HEMPHILL MUNICIPLE SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HEMPHILL, CITY OF'"
+    },
+    {
+      "eia_id": "17602193MS",
+      "state": "MS",
+      "phmsa_name": "CENTREVILLE MUNICIPAL GAS, TOWN OF",
+      "phmsa_key": "2232_MS",
+      "territory": "CENTREVILLE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CENTREVILLE TOWN OF <-> CENTREVILLE MUNICIPAL GAS, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CENTREVILLE, TOWN OF'"
+    },
+    {
+      "eia_id": "17619808KS",
+      "state": "KS",
+      "phmsa_name": "LEBO MUNICIPAL GAS SYSTEM",
+      "phmsa_key": "11344_KS",
+      "territory": "LEBO, CITY OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "LEBO CITY OF <-> LEBO MUNICIPAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LEBO, CITY OF'"
+    },
+    {
+      "eia_id": "17605291LA",
+      "state": "LA",
+      "phmsa_name": "GUEYDAN MUNICIPAL PLANT, TOWN OF",
+      "phmsa_key": "6840_LA",
+      "territory": "GUEYDAN, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "GUEYDAN TOWN OF <-> GUEYDAN MUNICIPAL PLANT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GUEYDAN, TOWN OF'"
+    },
+    {
+      "eia_id": "17600538LA",
+      "state": "LA",
+      "phmsa_name": "ARNAUDVILLE MUNICIPLE SYSTEM, TOWN OF",
+      "phmsa_key": "675_LA",
+      "territory": "ARNAUDVILLE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "TOWN OF ARNAUDVILLE <-> ARNAUDVILLE MUNICIPLE SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ARNAUDVILLE, TOWN OF'"
+    },
+    {
+      "eia_id": "17608530TN",
+      "state": "TN",
+      "phmsa_name": "LOBELVILLE GAS CO",
+      "phmsa_key": "11624_TN",
+      "territory": "LOBELVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LOBELVILLE CITY OF <-> LOBELVILLE GAS CO; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LOBELVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17600187IA",
+      "state": "IA",
+      "phmsa_name": "SABULA MUNICIPAL GAS",
+      "phmsa_key": "18016_IA",
+      "territory": "SABULA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SABULA CITY OF <-> SABULA MUNICIPAL GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SABULA, CITY OF'"
+    },
+    {
+      "eia_id": "17610395TN",
+      "state": "TN",
+      "phmsa_name": "OBION GAS SYSTEM, TOWN OF",
+      "phmsa_key": "14040_TN",
+      "territory": "OBION, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "OBION TOWN OF <-> OBION GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'OBION, TOWN OF'"
+    },
+    {
+      "eia_id": "17619824TN",
+      "state": "TN",
+      "phmsa_name": "COLLINWOOD GAS DEPT",
+      "phmsa_key": "2556_TN",
+      "territory": "COLLINWOOD, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF COLLINWOOD <-> COLLINWOOD GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'COLLINWOOD, CITY OF'"
+    },
+    {
+      "eia_id": "17610196TX",
+      "state": "TX",
+      "phmsa_name": "NEWTON GAS SYSTEM, CITY OF",
+      "phmsa_key": "13460_TX",
+      "territory": "NEWTON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "NEWTON CITY OF <-> NEWTON GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'NEWTON, CITY OF'"
+    },
+    {
+      "eia_id": "17614658MS",
+      "state": "MS",
+      "phmsa_name": "WAVELAND WATER & GAS DEPT, CITY OF",
+      "phmsa_key": "22259_MS",
+      "territory": "WAVELAND, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WAVELAND CITY OF <-> WAVELAND WATER & GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WAVELAND, CITY OF'"
+    },
+    {
+      "eia_id": "17605111LA",
+      "state": "LA",
+      "phmsa_name": "GRAND COUTEAU MUNICIPAL SYSTEM",
+      "phmsa_key": "6500_LA",
+      "territory": "GRAND COTEAU, TOWN OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "GRAND COTEAU TOWN OF <-> GRAND COUTEAU MUNICIPAL SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GRAND COTEAU, TOWN OF'"
+    },
+    {
+      "eia_id": "17606341LA",
+      "state": "LA",
+      "phmsa_name": "IOTA GAS DEPT, TOWN OF",
+      "phmsa_key": "8230_LA",
+      "territory": "IOTA, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "IOTA TOWN OF <-> IOTA GAS DEPT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'IOTA, TOWN OF'"
+    },
+    {
+      "eia_id": "17647047TN",
+      "state": "TN",
+      "phmsa_name": "MASON MUNICIPLE GAS SYSTEM",
+      "phmsa_key": "12222_TN",
+      "territory": "MASON NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "MASON NATURAL GAS <-> MASON MUNICIPLE GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MASON NATURAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17612520LA",
+      "state": "LA",
+      "phmsa_name": "SLAUGHTER MUNICIPAL GAS SYSTEM, TOWN OF",
+      "phmsa_key": "18352_LA",
+      "territory": "SLAUGHTER, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "TOWN OF SLAUGHTER <-> SLAUGHTER MUNICIPAL GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SLAUGHTER, TOWN OF'"
+    },
+    {
+      "eia_id": "17600491KS",
+      "state": "KS",
+      "phmsa_name": "ARGONIA MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "576_KS",
+      "territory": "ARGONIA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "ARGONIA CITY OF <-> ARGONIA MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ARGONIA, CITY OF'"
+    },
+    {
+      "eia_id": "17608445MS",
+      "state": "MS",
+      "phmsa_name": "LIBERTY MUNICIPLE SYSTEM, TOWN OF",
+      "phmsa_key": "11480_MS",
+      "territory": "LIBERTY, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LIBERTY TOWN OF <-> LIBERTY MUNICIPLE SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LIBERTY, TOWN OF'"
+    },
+    {
+      "eia_id": "17612387LA",
+      "state": "LA",
+      "phmsa_name": "SIMMESPORT NATURAL GAS SYSTEM, TOWN OF",
+      "phmsa_key": "18328_LA",
+      "territory": "SIMMESPORT, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SIMMESPORT TOWN OF <-> SIMMESPORT NATURAL GAS SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SIMMESPORT, TOWN OF'"
+    },
+    {
+      "eia_id": "17696318TN",
+      "state": "TN",
+      "phmsa_name": "BURNSVILLE/COUNCE GAS CO, INC.",
+      "phmsa_key": "30863_TN",
+      "territory": "COUNCE NATURAL GAS CORP",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "COUNCE GAS CORP <-> BURNSVILLE/COUNCE GAS CO, INC.; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'COUNCE NATURAL GAS CORP'"
+    },
+    {
+      "eia_id": "17622023LA",
+      "state": "LA",
+      "phmsa_name": "LIVONIA, VILLAGE OF",
+      "phmsa_key": "11606_LA",
+      "territory": "LIVONIA GAS & WATER POWER",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "LIVONIA GAS AND WATER <-> LIVONIA, VILLAGE OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LIVONIA GAS & WATER POWER'"
+    },
+    {
+      "eia_id": "17622069LA",
+      "state": "LA",
+      "phmsa_name": "WHITE CASTLE, TOWN OF",
+      "phmsa_key": "22546_LA",
+      "territory": "WHITE CASTLE MUNICIPAL GAS",
+      "source": "territory_match",
+      "match_score": 89,
+      "note": "WHITE CASTLE MUN GAS <-> WHITE CASTLE, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WHITE CASTLE MUNICIPAL GAS'"
+    },
+    {
+      "eia_id": "17607010TX",
+      "state": "TX",
+      "phmsa_name": "KOUNTZE MUNICIPAL GAS SYSTEM, CITY OF",
+      "phmsa_key": "10330_TX",
+      "territory": "KOUNTZE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "KOUNTZE CITY OF <-> KOUNTZE MUNICIPAL GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'KOUNTZE, CITY OF'"
+    },
+    {
+      "eia_id": "17604420LA",
+      "state": "LA",
+      "phmsa_name": "FOREST HILL GAS SYSTEM",
+      "phmsa_key": "5370_LA",
+      "territory": "FOREST HILL, VILLAGE OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "FOREST HILL VILLAGE OF <-> FOREST HILL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FOREST HILL, VILLAGE OF'"
+    },
+    {
+      "eia_id": "17629014MO",
+      "state": "MO",
+      "phmsa_name": "MADISON GAS DEPT, CITY OF",
+      "phmsa_key": "12012_MO",
+      "territory": "MADISON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MADISON CITY OF <-> MADISON GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MADISON, CITY OF'"
+    },
+    {
+      "eia_id": "17617083IL",
+      "state": "IL",
+      "phmsa_name": "EQUALITY, VILLAGE OF",
+      "phmsa_key": "4507_IL",
+      "territory": "EQUALITY MUNICIPAL GAS SYSTEM",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "EQUALITY MUNICIPAL GAS <-> EQUALITY, VILLAGE OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'EQUALITY MUNICIPAL GAS SYSTEM'"
+    },
+    {
+      "eia_id": "17620079KS",
+      "state": "KS",
+      "phmsa_name": "WETMORE GAS DEPT, CITY OF",
+      "phmsa_key": "22532_KS",
+      "territory": "WETMORE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WETMORE CITY OF <-> WETMORE GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WETMORE, CITY OF'"
+    },
+    {
+      "eia_id": "17619803OK",
+      "state": "OK",
+      "phmsa_name": "CORN GAS DEPT",
+      "phmsa_key": "2792_OK",
+      "territory": "CORN, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "CORN TOWN OF <-> CORN GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CORN, TOWN OF'"
+    },
+    {
+      "eia_id": "17600178TN",
+      "state": "TN",
+      "phmsa_name": "HENNING GAS DEPT",
+      "phmsa_key": "7225_TN",
+      "territory": "HENNING, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HENNING TOWN OF <-> HENNING GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HENNING, TOWN OF'"
+    },
+    {
+      "eia_id": "17602218AL",
+      "state": "AL",
+      "phmsa_name": "CHEROKEE WATERWORKS & GAS BOARD",
+      "phmsa_key": "2300_AL",
+      "territory": "CHEROKEE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CHEROKEE TOWN OF <-> CHEROKEE WATERWORKS & GAS BOARD; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'CHEROKEE, TOWN OF'"
+    },
+    {
+      "eia_id": "17601446LA",
+      "state": "LA",
+      "phmsa_name": "BOYCE MUNICIPAL SYSTEM, TOWN OF",
+      "phmsa_key": "1680_LA",
+      "territory": "BOYCE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "TOWN OF BOYCE <-> BOYCE MUNICIPAL SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BOYCE, TOWN OF'"
+    },
+    {
+      "eia_id": "17621807GA",
+      "state": "GA",
+      "phmsa_name": "SHELLMAN GAS DEPT, TOWN OF",
+      "phmsa_key": "18288_GA",
+      "territory": "SHELLMAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SHELLMAN CITY OF <-> SHELLMAN GAS DEPT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHELLMAN, CITY OF'"
+    },
+    {
+      "eia_id": "17610638LA",
+      "state": "LA",
+      "phmsa_name": "PALMETTO GAS SYSTEM",
+      "phmsa_key": "15077_LA",
+      "territory": "PALMETTO, VILLAGE OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PALMETTO VILLAGE OF <-> PALMETTO GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PALMETTO, VILLAGE OF'"
+    },
+    {
+      "eia_id": "17608370LA",
+      "state": "LA",
+      "phmsa_name": "LEONVILLE GAS SYSTEM",
+      "phmsa_key": "11392_LA",
+      "territory": "LEONVILLE, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "LEONVILLE TOWN OF <-> LEONVILLE GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'LEONVILLE, TOWN OF'"
+    },
+    {
+      "eia_id": "17601441GA",
+      "state": "GA",
+      "phmsa_name": "BOWMAN GAS SYSTEM, CITY OF",
+      "phmsa_key": "1672_GA",
+      "territory": "BOWMAN, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BOWMAN CITY OF <-> BOWMAN GAS SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BOWMAN, CITY OF'"
+    },
+    {
+      "eia_id": "17605477OK",
+      "state": "OK",
+      "phmsa_name": "HARDESTY MUNICIPAL SYSTEM, TOWN OF",
+      "phmsa_key": "7065_OK",
+      "territory": "HARDESTY, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HARDESTY TOWN OF <-> HARDESTY MUNICIPAL SYSTEM, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HARDESTY, TOWN OF'"
+    },
+    {
+      "eia_id": "17601250KS",
+      "state": "KS",
+      "phmsa_name": "DENISON GAS SYSTEMS, CITY OF",
+      "phmsa_key": "3297_KS",
+      "territory": "DENISON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "DENISON CITY OF <-> DENISON GAS SYSTEMS, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DENISON, CITY OF'"
+    },
+    {
+      "eia_id": "17600048AL",
+      "state": "AL",
+      "phmsa_name": "FLORALA UTILITY BOARD, CITY OF",
+      "phmsa_key": "5290_AL",
+      "territory": "FLORALA GAS DEPARTMENT",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "FLORALA GAS DEPARTMENT <-> FLORALA UTILITY BOARD, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'FLORALA GAS DEPARTMENT'"
+    },
+    {
+      "eia_id": "17613038TX",
+      "state": "TX",
+      "phmsa_name": "STOCKDALE NATURAL GAS SYSTEM",
+      "phmsa_key": "18652_TX",
+      "territory": "STOCKDALE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "STOCKDALE CITY OF <-> STOCKDALE NATURAL GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'STOCKDALE, CITY OF'"
+    },
+    {
+      "eia_id": "17620082KS",
+      "state": "KS",
+      "phmsa_name": "HAVENSVILLE GAS",
+      "phmsa_key": "30557_KS",
+      "territory": "HARVEYVILLE, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "HARVEYVILLE CITY OF <-> HAVENSVILLE GAS; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HARVEYVILLE, CITY OF'"
+    },
+    {
+      "eia_id": "17609246KS",
+      "state": "KS",
+      "phmsa_name": "MCFARLAND MUNICIPAL SYSTEMS INC",
+      "phmsa_key": "12276_KS",
+      "territory": "MCFARLAND, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "MCFARLAND CITY OF <-> MCFARLAND MUNICIPAL SYSTEMS INC; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MCFARLAND, CITY OF'"
+    },
+    {
+      "eia_id": "17612219KS",
+      "state": "KS",
+      "phmsa_name": "SHARON GAS DEPT, CITY OF",
+      "phmsa_key": "18228_KS",
+      "territory": "SHARON, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SHARON CITY OF <-> SHARON GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SHARON, CITY OF'"
+    },
+    {
+      "eia_id": "17622075LA",
+      "state": "LA",
+      "phmsa_name": "VERNON PARISH, GAS UTIL DIST # 1 OF",
+      "phmsa_key": "6235_LA",
+      "territory": "GUD VERNON PARISH",
+      "source": "territory_match",
+      "match_score": 100,
+      "note": "VERNON PARISH GUD 1 <-> VERNON PARISH, GAS UTIL DIST # 1 OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GUD VERNON PARISH'"
+    },
+    {
+      "eia_id": "17621922KS",
+      "state": "KS",
+      "phmsa_name": "SAWYER GAS DEPT, CITY OF",
+      "phmsa_key": "18132_KS",
+      "territory": "SAWYER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "SAWYER CITY OF <-> SAWYER GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SAWYER, CITY OF'"
+    },
+    {
+      "eia_id": "17601310KS",
+      "state": "KS",
+      "phmsa_name": "HARDTNER CITY GAS DEPT",
+      "phmsa_key": "7077_KS",
+      "territory": "HARDTNER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "CITY OF HARDTNER <-> HARDTNER CITY GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'HARDTNER, CITY OF'"
+    },
+    {
+      "eia_id": "17616592TX",
+      "state": "TX",
+      "phmsa_name": "PINELAND GAS DEPT, CITY OF",
+      "phmsa_key": "15581_TX",
+      "territory": "PINELAND, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PINELAND CITY OF <-> PINELAND GAS DEPT, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PINELAND, CITY OF'"
+    },
+    {
+      "eia_id": "17603004KS",
+      "state": "KS",
+      "phmsa_name": "PALMER MUNICIPAL SYSTEM, CITY OF",
+      "phmsa_key": "15070_KS",
+      "territory": "PALMER, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "PALMER CITY OF <-> PALMER MUNICIPAL SYSTEM, CITY OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'PALMER, CITY OF'"
+    },
+    {
+      "eia_id": "17611652AL",
+      "state": "AL",
+      "phmsa_name": "ROCKFORD GAS BOARD, TOWN OF",
+      "phmsa_key": "17590_AL",
+      "territory": "ROCKFORD, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "ROCKFORD TOWN OF <-> ROCKFORD GAS BOARD, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'ROCKFORD, TOWN OF'"
+    },
+    {
+      "eia_id": "17600175MS",
+      "state": "MS",
+      "phmsa_name": "BEAUMONT MUNICIPAL GAS, TOWN OF",
+      "phmsa_key": "1224_MS",
+      "territory": "BEAUMONT, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "BEAUMONT TOWN OF <-> BEAUMONT MUNICIPAL GAS, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'BEAUMONT, TOWN OF'"
+    },
+    {
+      "eia_id": "17674461OK",
+      "state": "OK",
+      "phmsa_name": "SLICK PUBLIC WORKS AUTH",
+      "phmsa_key": "18360_OK",
+      "territory": "SLICK, TOWN OF",
+      "source": "territory_match",
+      "match_score": 96,
+      "note": "SLICK TOWN OF <-> SLICK PUBLIC WORKS AUTH; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'SLICK, TOWN OF'"
+    },
+    {
+      "eia_id": "17605113TX",
+      "state": "TX",
+      "phmsa_name": "GRANDFALLS UTILITY SYSTEM",
+      "phmsa_key": "6540_TX",
+      "territory": "GRANDFALLS, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "GRANDFALLS CITY OF <-> GRANDFALLS UTILITY SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'GRANDFALLS, CITY OF'"
+    },
+    {
+      "eia_id": "17614941OK",
+      "state": "OK",
+      "phmsa_name": "WILLOW GAS DEPT, TOWN OF",
+      "phmsa_key": "22665_OK",
+      "territory": "WILLOW, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "WILLOW TOWN OF <-> WILLOW GAS DEPT, TOWN OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WILLOW, TOWN OF'"
+    },
+    {
+      "eia_id": "17609775LA",
+      "state": "LA",
+      "phmsa_name": "MONTPELIER GAS SYSTEM",
+      "phmsa_key": "12758_LA",
+      "territory": "MONTPELIER, VILLAGE OF",
+      "source": "territory_match",
+      "match_score": 98,
+      "note": "MONTPELIER VILLAGE OF <-> MONTPELIER GAS SYSTEM; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'MONTPELIER, VILLAGE OF'"
+    },
+    {
+      "eia_id": "17648138TX",
+      "state": "TX",
+      "phmsa_name": "DAISETTA WATER & GAS DEPT",
+      "phmsa_key": "3070_TX",
+      "territory": "DAISETTA, CITY OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "DAISETTA CITY OF <-> DAISETTA WATER & GAS DEPT; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'DAISETTA, CITY OF'"
+    },
+    {
+      "eia_id": "17619703LA",
+      "state": "LA",
+      "phmsa_name": "WASHINGTON PARISH, GAS UTIL DIST # 2 OF",
+      "phmsa_key": "6240_LA",
+      "territory": "WASHINGTON, TOWN OF",
+      "source": "territory_match",
+      "match_score": 97,
+      "note": "TOWN OF WASHINGTON <-> WASHINGTON PARISH, GAS UTIL DIST # 2 OF; matched correctly but its territory row had no geometry, re-homed onto unused polygon 'WASHINGTON, TOWN OF'"
+    },
+    {
+      "eia_id": "17619858KY",
+      "state": "KY",
+      "phmsa_name": "DELTA NATURAL GAS CO INC",
+      "phmsa_key": "3260_KY",
+      "territory": "DELTA NATURAL GAS CO.",
+      "source": "correction",
+      "note": "Delta Natural Gas KY. The polygon was joined to EIA 17676572KY, which from 2013-2022 is only a small ~2,900-customer segment of the Delta family, so the territory displayed 2,995 residential customers for 2015 when the utility served 29,506, and nothing at all before 2013. 17619858KY is the main filer (1997-2023, ~30,000 customers). 17676572KY becomes the surviving filer in 2024 and is windowed to that year onward as a predecessor.",
+      "rejects_eia_id": "17676572KY"
+    },
+    {
+      "eia_id": "17610438OH",
+      "state": "OH",
+      "phmsa_name": "OHIO GAS CO",
+      "phmsa_key": "14130_OH",
+      "territory": "EAST OHIO GAS CO/DOMINION",
+      "source": "correction",
+      "rejects_eia_id": "17610436OH",
+      "note": "Ohio Gas Co. The polygon was joined to EIA 17610436OH OHIO CUMBERLAND GAS CO (2,558 customers) against 51,479 PHMSA service lines - the same subset-token trap as NICOR, since OHIO GAS CO is contained in OHIO CUMBERLAND GAS CO. 17610438OH OHIO GAS COMPANY reports 51,590 customers, a 1.00 match. This territory name also hosts Dominion East Ohio, so the entry is keyed by phmsa_key."
+    },
+    {
+      "eia_id": "17618055IN",
+      "state": "IN",
+      "phmsa_name": "SOUTHEAST INDIANA NATURAL GAS CO",
+      "phmsa_key": "18464_IN",
+      "territory": "SOUTH EASTERN INDIANA NATURAL",
+      "source": "correction",
+      "rejects_eia_id": "17606363IN",
+      "note": "South Eastern Indiana Nat Gas. The polygon carried EIA 17606363IN INDIANA GAS COMPANY INC (654,398 customers) against 2,661 service lines - a 248x overstatement. 17618055IN SOUTH EASTERN INDIANA NAT GAS reports 2,208 customers, a 0.83 match. Indiana Gas Company itself (PHMSA 8070_IN, 639k services, 13,577 miles) has no territory polygon available, so it stays unmapped."
+    },
+    {
+      "state": "KS",
+      "territory": "UNITED CITIES GAS COMPANY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA UNITED CITIES GAS CO. PHMSA UNITED CITIES GAS CO.",
+      "eia_id": "17600345KS",
+      "phmsa_key": "20211_KS",
+      "phmsa_name": "UNITED CITIES GAS CO"
+    },
+    {
+      "state": "CO",
+      "territory": "CITIZENS UTIL CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA CITIZENS UTILITY COMPANY.",
+      "phmsa_key": "2420_CO",
+      "phmsa_name": "CITIZENS UTILITY COMPANY"
+    },
+    {
+      "state": "WY",
+      "territory": "ENERGY WEST WYOMING",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ENERGY WEST WYOMING. ",
+      "eia_id": "17602627WY"
+    },
+    {
+      "state": "AZ",
+      "territory": "GRAHAM COUNTY UTILITIES, INC.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA GRAHAM COUNTY UTILITIES INC. PHMSA GRAHAM COUNTY UTIL INC.",
+      "eia_id": "17614896AZ",
+      "phmsa_key": "6484_AZ",
+      "phmsa_name": "GRAHAM COUNTY UTIL INC"
+    },
+    {
+      "state": "UT",
+      "territory": "NAVAJO TRIBAL UTILITY AUTHORITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA NAVAJO TRIBAL UTIL AUTH. PHMSA NAVAJO TRIBAL UTILITY AUTH.",
+      "eia_id": "17619833UT",
+      "phmsa_key": "13160_UT",
+      "phmsa_name": "NAVAJO TRIBAL UTILITY AUTH"
+    },
+    {
+      "state": "PA",
+      "territory": "EQUITABLE GAS CO. (PEOPLES NATURAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA EQUITABLE GAS CO. ",
+      "eia_id": "17617365PA"
+    },
+    {
+      "state": "OK",
+      "territory": "CASHION PUBLIC WORKS AUTHORITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA CASHION PUB WKS AUTH. ",
+      "eia_id": "17619846OK"
+    },
+    {
+      "state": "AL",
+      "territory": "YORK, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA YORK CITY OF. ",
+      "eia_id": "17622778AL"
+    },
+    {
+      "state": "OK",
+      "territory": "KEYES UTILITY AUTHORITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA KEYES UTILITY AUTHORITY. ",
+      "eia_id": "17606866OK"
+    },
+    {
+      "state": "TX",
+      "territory": "FALFURRIAS, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA FALFURRIAS UTIL CITY OF. ",
+      "eia_id": "17617880TX"
+    },
+    {
+      "state": "TX",
+      "territory": "WHITE DEER, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA WHITE DEER CITY OF. PHMSA WHITE DEER, CITY OF.",
+      "eia_id": "17614813TX",
+      "phmsa_key": "22553_TX",
+      "phmsa_name": "WHITE DEER, CITY OF"
+    },
+    {
+      "state": "LA",
+      "territory": "TANGIPAHOA, PARISH OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA TANGIPAHOA, VILLAGE OF.",
+      "phmsa_key": "19090_LA",
+      "phmsa_name": "TANGIPAHOA, VILLAGE OF"
+    },
+    {
+      "state": "GA",
+      "territory": "LUMPKIN, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LUMPKIN CITY OF. ",
+      "eia_id": "17608675GA"
+    },
+    {
+      "state": "TX",
+      "territory": "ROMA, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ROMA CITY OF. ",
+      "eia_id": "17619704TX"
+    },
+    {
+      "state": "OK",
+      "territory": "JAY UTIL ITY AUTHORITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA JAY UTILITIES AUTHORITY. ",
+      "eia_id": "17601989OK"
+    },
+    {
+      "state": "LA",
+      "territory": "OBERLIN, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA OBERLIN TOWN OF. PHMSA OBERLIN, TOWN OF.",
+      "eia_id": "17619727LA",
+      "phmsa_key": "14035_LA",
+      "phmsa_name": "OBERLIN, TOWN OF"
+    },
+    {
+      "state": "GA",
+      "territory": "DALTON UTILITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA DALTON UTILITIES. ",
+      "eia_id": "17603202GA"
+    },
+    {
+      "state": "NM",
+      "territory": "LAS CRUCES MUNICIPAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LAS CRUCES MUN GAS. ",
+      "eia_id": "17608222NM"
+    },
+    {
+      "state": "WV",
+      "territory": "SOUTHERN PUBLIC SVC CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SOUTHERN PUBLIC SERVICE CO. PHMSA SOUTHERN PUBLIC SERVICE CO.",
+      "eia_id": "17612746WV",
+      "phmsa_key": "18520_WV",
+      "phmsa_name": "SOUTHERN PUBLIC SERVICE CO"
+    },
+    {
+      "state": "GA",
+      "territory": "CAIRO NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA CAIRO NAT GAS SYS. ",
+      "eia_id": "17600047GA"
+    },
+    {
+      "state": "TN",
+      "territory": "HARTSVILLE GAS CO.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA HARTSVILLE GAS COMPANY.",
+      "phmsa_key": "7115_TN",
+      "phmsa_name": "HARTSVILLE GAS COMPANY"
+    },
+    {
+      "state": "MO",
+      "territory": "ATMOS ENERGY CORPORATION",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ATMOS ENERGY CORPORATION. PHMSA ATMOS ENERGY CORPORATION - KY/MID-STATES (MID-STATES).",
+      "eia_id": "17692927MO",
+      "phmsa_key": "20211_MO",
+      "phmsa_name": "ATMOS ENERGY CORPORATION - KY/MID-STATES (MID-STATES)"
+    },
+    {
+      "state": "OK",
+      "territory": "AFTON PUBLIC WKS. AUTH.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA AFTON PUBLIC WORKS AUTHORITY. ",
+      "eia_id": "17620238OK"
+    },
+    {
+      "state": "TX",
+      "territory": "ROBSTOWN UTILITY SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ROBSTOWN UTIL SYS. ",
+      "eia_id": "17616593TX"
+    },
+    {
+      "state": "GA",
+      "territory": "ASHBURN NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ASHBURN NAT GAS SYS. ",
+      "eia_id": "17613095GA"
+    },
+    {
+      "state": "LA",
+      "territory": "ESTHERWOOD, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA ESTHERWOOD, VILLAGE OF.",
+      "phmsa_key": "4550_LA",
+      "phmsa_name": "ESTHERWOOD, VILLAGE OF"
+    },
+    {
+      "state": "WA",
+      "territory": "BUCKLEY, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA BUCKLEY CITY OF. ",
+      "eia_id": "17601647WA"
+    },
+    {
+      "state": "GA",
+      "territory": "ADAIRSVILLE NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ADAIRSVILLE NAT GAS SYS. ",
+      "eia_id": "17600081GA"
+    },
+    {
+      "state": "OK",
+      "territory": "COPAN PUBLIC WORKS AUTHORITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA COPAN PUBLIC WORKS AUTHORITY. ",
+      "eia_id": "17602970OK"
+    },
+    {
+      "state": "TX",
+      "territory": "STERLING NATURAL GAS, INC.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA STERLING NATURAL GAS INC.",
+      "phmsa_key": "17058_TX",
+      "phmsa_name": "STERLING NATURAL GAS INC"
+    },
+    {
+      "state": "GA",
+      "territory": "BYRON, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA BYRON CITY OF. PHMSA BYRON, CITY OF.",
+      "eia_id": "17617384GA",
+      "phmsa_key": "1984_GA",
+      "phmsa_name": "BYRON, CITY OF"
+    },
+    {
+      "state": "IA",
+      "territory": "WEST BEND MUNICIPAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA WEST BEND MUN GAS. ",
+      "eia_id": "17614680IA"
+    },
+    {
+      "state": "FL",
+      "territory": "FLORALA GAS DEPARTMENT",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA FLORALA GAS DEPARTMENT. ",
+      "eia_id": "17612004FL"
+    },
+    {
+      "state": "MS",
+      "territory": "CORINTH GAS & WATER DEPT",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA CORINTH CITY OF GAS AND WATER. ",
+      "eia_id": "17603000MS"
+    },
+    {
+      "state": "GA",
+      "territory": "COVINGTON NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA COVINGTON NAT GAS SYS. ",
+      "eia_id": "17603049GA"
+    },
+    {
+      "state": "IA",
+      "territory": "WHITTEMORE MUNICIPAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA WHITTEMORE MUN GAS. ",
+      "eia_id": "17614849IA"
+    },
+    {
+      "state": "NE",
+      "territory": "FALLS CITY, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA FALLS CITY CITY OF. ",
+      "eia_id": "17609408NE"
+    },
+    {
+      "state": "MA",
+      "territory": "BLACKSTONE GAS CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA BLACKSTONE GAS CO. PHMSA BLACKSTONE GAS CO.",
+      "eia_id": "17625015MA",
+      "phmsa_key": "1504_MA",
+      "phmsa_name": "BLACKSTONE GAS CO"
+    },
+    {
+      "state": "MS",
+      "territory": "HOLLY SPRINGS, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA HOLLY SPRINGS CITY OF. ",
+      "eia_id": "17605931MS"
+    },
+    {
+      "state": "MS",
+      "territory": "RALEIGH GAS CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA RALEIGH NATURAL GAS SYSTEM.",
+      "phmsa_key": "17040_MS",
+      "phmsa_name": "RALEIGH NATURAL GAS SYSTEM"
+    },
+    {
+      "state": "IL",
+      "territory": "TAMMS MUNICIPAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA TAMMS MUNICIPAL GAS SYSTEM, VILLAGE OF.",
+      "phmsa_key": "19070_IL",
+      "phmsa_name": "TAMMS MUNICIPAL GAS SYSTEM, VILLAGE OF"
+    },
+    {
+      "state": "AL",
+      "territory": "LOXLEY, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LOXLEY TOWN OF. PHMSA LOXLEY, TOWN OF.",
+      "eia_id": "17608660AL",
+      "phmsa_key": "11864_AL",
+      "phmsa_name": "LOXLEY, TOWN OF"
+    },
+    {
+      "state": "IL",
+      "territory": "KARNAK MUNICIPAL GAS UTILITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA KARNAK MUNICIPAL GAS UTILITY.",
+      "phmsa_key": "10070_IL",
+      "phmsa_name": "KARNAK MUNICIPAL GAS UTILITY"
+    },
+    {
+      "state": "TX",
+      "territory": "LYTLE, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LYTLE CITY OF. ",
+      "eia_id": "17608723TX"
+    },
+    {
+      "state": "MO",
+      "territory": "ORONOGO MUN GAS CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ORONOGO MUN GAS CO. ",
+      "eia_id": "17609922MO"
+    },
+    {
+      "state": "MS",
+      "territory": "WALNUT, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA WALNUT TOWN OF. ",
+      "eia_id": "17614498MS"
+    },
+    {
+      "state": "IN",
+      "territory": "GRANDVIEW MUN. GAS UTILITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA GRANDVIEW MUN GAS UTIL. ",
+      "eia_id": "17617867IN"
+    },
+    {
+      "state": "MS",
+      "territory": "SHUQUALAK, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SHUQUALAK TOWN OF. ",
+      "eia_id": "17612353MS"
+    },
+    {
+      "state": "MS",
+      "territory": "METCALFE NATURAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA METCALFE NAT GAS SYS. ",
+      "eia_id": "17628002MS"
+    },
+    {
+      "state": "IN",
+      "territory": "LAPEL MUN. WATER & GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LAPEL MUNICIPAL WATER AND GAS. ",
+      "eia_id": "17608201IN"
+    },
+    {
+      "state": "MS",
+      "territory": "ARTESIA MUN GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ARTESIA MUN GAS. ",
+      "eia_id": "17628037MS"
+    },
+    {
+      "state": "OH",
+      "territory": "SOUTHEASTERN NATURAL GAS CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SOUTHEASTERN NATURAL GAS CO. PHMSA SOUTHEASTERN NATURAL GAS CO.",
+      "eia_id": "17613398OH",
+      "phmsa_key": "18465_OH",
+      "phmsa_name": "SOUTHEASTERN NATURAL GAS CO"
+    },
+    {
+      "state": "TN",
+      "territory": "TRIMBLE GAS DEPT.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA TRIMBLE GAS DEPT. ",
+      "eia_id": "17613830TN"
+    },
+    {
+      "state": "OH",
+      "territory": "VERONA NATURAL GAS CO.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA VERONA NATURAL GAS COMPANY.",
+      "phmsa_key": "30633_OH",
+      "phmsa_name": "VERONA NATURAL GAS COMPANY"
+    },
+    {
+      "state": "VA",
+      "territory": "BLUEFIELD GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA APPALACHIAN NATURAL GAS DISTRIBUTION COMPANY, BLUEFIELD DIVISION.",
+      "phmsa_key": "2672_VA",
+      "phmsa_name": "APPALACHIAN NATURAL GAS DISTRIBUTION COMPANY, BLUEFIELD DIVISION"
+    },
+    {
+      "state": "CO",
+      "territory": "EASTERN COLORADO UTILITY CO.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA EASTERN COLORADO UTIL CO. PHMSA EASTERN COLORADO UTILITY CO.",
+      "eia_id": "17603762CO",
+      "phmsa_key": "4100_CO",
+      "phmsa_name": "EASTERN COLORADO UTILITY CO"
+    },
+    {
+      "state": "NY",
+      "territory": "ST. LAWRENCE GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LIBERTY UTILITIES-ST LAWRENCE GAS. ",
+      "eia_id": "17611894NY"
+    },
+    {
+      "state": "KY",
+      "territory": "BARLOW MUNICIPAL GAS CO.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA BARLOW MUN GAS CO. ",
+      "eia_id": "17601119KY"
+    },
+    {
+      "state": "KY",
+      "territory": "FERGUSON GAS SERVICE",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA FERGUSON GAS CO.",
+      "phmsa_key": "5144_KY",
+      "phmsa_name": "FERGUSON GAS CO"
+    },
+    {
+      "state": "KY",
+      "territory": "JOHNSON COUNTY GAS COMPANY INC",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA JOHNSON COUNTY GAS CO INC. PHMSA JOHNSON COUNTY GAS CO INC.",
+      "eia_id": "17672629KY",
+      "phmsa_key": "9260_KY",
+      "phmsa_name": "JOHNSON COUNTY GAS CO INC"
+    },
+    {
+      "state": "WY",
+      "territory": "MGTC INC",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA MGTC INC. ",
+      "eia_id": "17619745WY"
+    },
+    {
+      "state": "LA",
+      "territory": "ELIZABETH NATURAL GAS INC.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ELIZABETH NATURAL GAS. PHMSA ELIZABETH NATURAL GAS INC.",
+      "eia_id": "17694501LA",
+      "phmsa_key": "4343_LA",
+      "phmsa_name": "ELIZABETH NATURAL GAS INC"
+    },
+    {
+      "state": "TN",
+      "territory": "CLAY GAS UTILITY DISTRICT",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA CLAY GAS UTILITY DISTRICT. PHMSA CLAY GAS UTILITY DISTRIST.",
+      "eia_id": "17674479TN",
+      "phmsa_key": "31315_TN",
+      "phmsa_name": "CLAY GAS UTILITY DISTRIST"
+    },
+    {
+      "state": "PA",
+      "territory": "ORWELL NATURAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ORWELL/WALKER NATURAL GAS. PHMSA ORWELL NATURAL GAS PA DIVISION.",
+      "eia_id": "17672380PA",
+      "phmsa_key": "22070_PA",
+      "phmsa_name": "ORWELL NATURAL GAS PA DIVISION"
+    },
+    {
+      "state": "TX",
+      "territory": "TEXAS WESTERN MUNICIPAL GAS CORPORATION",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA TEXAS WESTERN MUN GAS. PHMSA TEXAS WESTERN MUNICIPAL GAS CORP.",
+      "eia_id": "17648162TX",
+      "phmsa_key": "19340_TX",
+      "phmsa_name": "TEXAS WESTERN MUNICIPAL GAS CORP"
+    },
+    {
+      "state": "TX",
+      "territory": "LOS YBANEZ, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LOS YBANEZ CITY OF. PHMSA CITY OF LOS YBANEZ.",
+      "eia_id": "17648970TX",
+      "phmsa_key": "11780_TX",
+      "phmsa_name": "CITY OF LOS YBANEZ"
+    },
+    {
+      "state": "TX",
+      "territory": "MITCHELL COUNTY UTILITY COMPANY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA MITCHELL COUNTY UTILITY CO. PHMSA MITCHELL COUNTY UTILITY CO.",
+      "eia_id": "17648150TX",
+      "phmsa_key": "12618_TX",
+      "phmsa_name": "MITCHELL COUNTY UTILITY CO"
+    },
+    {
+      "state": "KS",
+      "territory": "ROZEL MUNICIPAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ROZEL MUN GAS. PHMSA ROZEL MUNICIPAL GAS SYSTEM, CITY OF.",
+      "eia_id": "17622749KS",
+      "phmsa_key": "17730_KS",
+      "phmsa_name": "ROZEL MUNICIPAL GAS SYSTEM, CITY OF"
+    },
+    {
+      "state": "AK",
+      "territory": "FAIRBANKS NATURAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA FAIRBANKS NATURAL GAS.",
+      "phmsa_key": "99128_AK",
+      "phmsa_name": "FAIRBANKS NATURAL GAS"
+    },
+    {
+      "state": "MI",
+      "territory": "AURORA GAS COMPANY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA AURORA GAS COMPANY. PHMSA AURORA GAS CO.",
+      "eia_id": "17695250MI",
+      "phmsa_key": "885_MI",
+      "phmsa_name": "AURORA GAS CO"
+    },
+    {
+      "state": "MI",
+      "territory": "WISCONSIN PUBLIC SERVICE CORP",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA WISCONSIN PUBLIC SERVICE CORP.",
+      "phmsa_key": "22791_MI",
+      "phmsa_name": "WISCONSIN PUBLIC SERVICE CORP"
+    },
+    {
+      "state": "IA",
+      "territory": "ALTON MUNICIPAL UTILITIES",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ALTON MUNICIPAL UTILITIES. ",
+      "eia_id": "17674470IA"
+    },
+    {
+      "state": "OH",
+      "territory": "BRAINARD GAS CORPORATION",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA BRAINARD GAS CORP. PHMSA BRAINARD GAS CORP.",
+      "eia_id": "17695236OH",
+      "phmsa_key": "31366_OH",
+      "phmsa_name": "BRAINARD GAS CORP"
+    },
+    {
+      "state": "OH",
+      "territory": "ORWELL NATURAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ORWELL NATURAL GAS. PHMSA ORWELL NATURAL GAS CO.",
+      "eia_id": "17695266OH",
+      "phmsa_key": "14341_OH",
+      "phmsa_name": "ORWELL NATURAL GAS CO"
+    },
+    {
+      "state": "OH",
+      "territory": "WILLIAMSPORT, VILLAGE OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA WILLIAMSPORT VILLAGE OF. ",
+      "eia_id": "17614928OH"
+    },
+    {
+      "state": "PA",
+      "territory": "SWISSVALE OIL & GAS CO.",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SWISSVALE OIL AND GAS COMPANY. ",
+      "eia_id": "17613343PA"
+    },
+    {
+      "state": "LA",
+      "territory": "ST JOSEPH MUNICIPAL NATURAL GAS",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ST JOSEPH MUN NAT GAS. ",
+      "eia_id": "17622060LA"
+    },
+    {
+      "state": "LA",
+      "territory": "GLENMORA, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA GLENMORA TOWN OF. ",
+      "eia_id": "17604998LA"
+    },
+    {
+      "state": "KS",
+      "territory": "AURORA, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA AURORA CITY OF. ",
+      "eia_id": "17620010KS"
+    },
+    {
+      "state": "KS",
+      "territory": "SYLVIA, TOWN OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SYLVIA TOWN OF. ",
+      "eia_id": "17613349KS"
+    },
+    {
+      "state": "IL",
+      "territory": "PITTSBURG GAS COMPANY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA PITTSBURG GAS CO. ",
+      "eia_id": "17600040IL"
+    },
+    {
+      "state": "MO",
+      "territory": "MONROE CITY GAS DEPARTMENT",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA MONROE CITY GAS DEPT. ",
+      "eia_id": "17617878MO"
+    },
+    {
+      "state": "IL",
+      "territory": "CREAL SPRINGS GAS UTILITY",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA CREAL SPRINGS GAS UTILITY, CITY OF.",
+      "phmsa_key": "2868_IL",
+      "phmsa_name": "CREAL SPRINGS GAS UTILITY, CITY OF"
+    },
+    {
+      "state": "IL",
+      "territory": "SIMS MUNICIPAL GAS SYSTEM, VILLAGE OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA VILLAGE OF SIMS. PHMSA SIMS MUNICIPAL GAS SYSTEM, VILLAGE OF.",
+      "eia_id": "17600036IL",
+      "phmsa_key": "18332_IL",
+      "phmsa_name": "SIMS MUNICIPAL GAS SYSTEM, VILLAGE OF"
+    },
+    {
+      "state": "KS",
+      "territory": "MULBERRY MUNICIPAL GAS SYSTEM",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA MULBERRY MUNICIPAL NATURAL GAS SYS. ",
+      "eia_id": "17620301KS"
+    },
+    {
+      "state": "KS",
+      "territory": "ATTICA, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ATTICA CITY OF. ",
+      "eia_id": "17620088KS"
+    },
+    {
+      "state": "TN",
+      "territory": "ATHENS GAS DEPT, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA ATHENS GAS DEPT CITY OF. ",
+      "eia_id": "17671860TN"
+    },
+    {
+      "state": "TX",
+      "territory": "PURE UTILITIES",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA PURE UTILITIES LC. PHMSA PURE UTILITIES LC.",
+      "eia_id": "17695244TX",
+      "phmsa_key": "18649_TX",
+      "phmsa_name": "PURE UTILITIES LC"
+    },
+    {
+      "state": "KS",
+      "territory": "LAKIN, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA LAKIN CITY OF. ",
+      "eia_id": "17695326KS"
+    },
+    {
+      "state": "TX",
+      "territory": "SPEARMAN, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA SPEARMAN CITY OF. ",
+      "eia_id": "17612816TX"
+    },
+    {
+      "state": "GA",
+      "territory": "GREENSBORO, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA GREENSBORO CITY OF. ",
+      "eia_id": "17605209GA"
+    },
+    {
+      "state": "GA",
+      "territory": "UNION POINT, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA UNION POINT CITY OF. ",
+      "eia_id": "17614041GA"
+    },
+    {
+      "state": "MS",
+      "territory": "PASCAGOULA, CITY OF",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. EIA PASCAGOULA CITY OF. ",
+      "eia_id": "17610761MS"
+    },
+    {
+      "state": "PA",
+      "territory": "HONESDALE GAS CO",
+      "source": "territory_match",
+      "note": "Unclaimed territory polygon matched to same-state data by place-token nesting. PHMSA HONESDALE GAS CO.",
+      "phmsa_key": "7340_PA",
+      "phmsa_name": "HONESDALE GAS CO"
+    }
+  ],
+  "rejects": [
+    {
+      "eia_name": "ILLINOIS GAS COMPANY",
+      "state": "IL",
+      "phmsa_name": "NORTHERN ILLINOIS GAS CO",
+      "pass": 1,
+      "note": "NICOR's territory. Illinois Gas Company is a separate, much smaller utility."
+    },
+    {
+      "eia_name": "ILLINOIS GAS COMPANY",
+      "state": "IL",
+      "phmsa_name": "UNIVERSITY OF ILLINOIS - LATERAL",
+      "pass": 2,
+      "note": "subset-token false positive at score 100"
+    }
+  ]
+}

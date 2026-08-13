@@ -24,9 +24,9 @@ import os, json, math
 import pandas as pd
 
 HERE            = os.path.dirname(os.path.abspath(__file__))
-SRC             = os.path.join(HERE, "phmsa_all_years.csv")
-PREDECESSOR_MAP = os.path.join(HERE, "phmsa_predecessor_map.json")
-OUT_DIR         = HERE
+SRC             = os.path.join(HERE, "..", "intermediate", "phmsa_all_years.csv")
+PREDECESSOR_MAP = os.path.join(HERE, "..", "inputs", "phmsa_predecessor_map.json")
+OUT_DIR         = os.path.join(HERE, "..", "final")
 OUT_FILE        = os.path.join(OUT_DIR, "phmsa_timeseries.json")
 
 # ---------------------------------------------------------------------------

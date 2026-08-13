@@ -28,8 +28,7 @@ from rapidfuzz import fuzz, process
 from collections import defaultdict
 
 HERE     = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "..")
-GEOJSON  = os.path.join(HERE, "gas_territories_phmsa_2024.geojson")
+GEOJSON  = os.path.join(HERE, "..", "intermediate", "gas_territories_phmsa_2024.geojson")
 
 PASS1_THRESHOLD = 80  # EIA → PHMSA
 PASS2_THRESHOLD = 75  # PHMSA → EIA (reverse pass for unmatched PHMSA operators)
@@ -288,7 +287,7 @@ REJECT_PASS2 = {
 # Previously a hard-coded MANUAL_MATCHES list. Now sourced from
 # ../eia_phmsa_timeseries_map/name_map.json so the territory/EIA/PHMSA name map
 # lives in one editable place, shared with the map's runtime override table.
-NAME_MAP = os.path.join(HERE, "../eia_phmsa_timeseries_map/name_map.json")
+NAME_MAP = os.path.join(HERE, "..", "inputs", "name_map.json")
 
 with open(NAME_MAP) as _f:
     _nm = json.load(_f)
@@ -339,7 +338,7 @@ def safe(v):
 
 # ── 1. Load & filter EIA 176 ──────────────────────────────────────────────────
 print("Loading EIA 176 data...")
-df = pd.read_csv(os.path.join(HERE, "../../../resources/eia176/processed/all_data_176_labeled.csv"))
+df = pd.read_csv(os.path.join(HERE, "../../../../resources/eia176/processed/all_data_176_labeled.csv"))
 latest_year = df["YEAR"].max()
 df = df[df["YEAR"] == latest_year].copy()
 print(f"  Filtered to year {latest_year}: {len(df):,} rows, {df['ID'].nunique()} companies")
@@ -671,7 +670,7 @@ features = (
     make_features(nomatch_out, "geo_nomatch")
 )
 
-out = os.path.join(HERE, "eia176_geojson_merged.geojson")
+out = os.path.join(HERE, "..", "intermediate", "eia176_geojson_merged.geojson")
 with open(out, "w") as f:
     json.dump({"type": "FeatureCollection", "features": features}, f)
 

@@ -56,9 +56,9 @@ def concern(succ_name, pred_name, ns, ratio):
 
 def reach():
     """Entities the map can display, so a mapping actually improves coverage."""
-    gj = json.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
-    pmap = json.load(open(os.path.join(MAPD, "poly_map.json")))
-    idmap = json.load(open(os.path.join(MAPD, "id_map.json")))
+    gj = json.load(open(os.path.join(MAPD, "intermediate/eia176_phmsa_for_mapping.geojson")))
+    pmap = json.load(open(os.path.join(MAPD, "final/poly_map.json")))
+    idmap = json.load(open(os.path.join(MAPD, "inputs/id_map.json")))
     rev = {v: k for k, v in idmap.items()}
     e, p = set(), set()
     for f in gj["features"]:
@@ -162,9 +162,9 @@ def run(path, label, metric, mapped_fn, reachable):
 
 if __name__ == "__main__":
     re_e, re_p = reach()
-    rows = run(os.path.join(MAPD, "phmsa_timeseries.json"), "PHMSA", "MMILES_TOTAL",
+    rows = run(os.path.join(MAPD, "final/phmsa_timeseries.json"), "PHMSA", "MMILES_TOTAL",
                "phmsa_predecessor_map.json", re_p)
-    rows += run(os.path.join(MAPD, "eia_timeseries.json"), "EIA", "Residential Sales [VL]",
+    rows += run(os.path.join(MAPD, "final/eia_timeseries.json"), "EIA", "Residential Sales [VL]",
                 "predecessor_map.json", re_e)
     df = pd.DataFrame(rows)
     order = {"STRONG": 0, "SUM": 1, "WEAK": 2}

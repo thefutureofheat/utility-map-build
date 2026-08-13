@@ -8,6 +8,48 @@ Source data lives in `../../../resources/`, one folder per provider — see
 [`resources/README.md`](../../../resources/README.md). **This folder is where sources get
 combined.** No merging happens in the data folders; all of it happens here.
 
+## Layout
+
+```
+eia_phmsa_map.html    the map itself — the file you edit
+README.md             this
+DATA_DICTIONARY.md    column reference for the state download (also deployed)
+
+scripts/        the twelve pipeline steps, sNN_ in run order
+inputs/         hand-curated files that encode research — see below
+intermediate/   build byproducts; nothing here is deployed
+final/          the data files the map fetches
+final/downloads/  the per-state CSVs offered by the Data Download panel
+coverage_tools/ diagnostics, not pipeline
+utility-map/    a clone of the deploy repo — see below
+old/            superseded work
+```
+
+Scripts resolve everything relative to their own location, so run them from `scripts/`:
+
+```
+cd scripts && python3 s08_build_eia_timeseries_json.py
+```
+
+`inputs/` is separated from `final/` even though four of its files are also deployed,
+because the distinction that matters is **who wrote them**. Everything in `intermediate/`
+and `final/` is reproducible by re-running a script; everything in `inputs/` is a human
+decision that would be lost.
+
+## utility-map/
+
+A clone of a **separate GitHub repository**, `github.com/thefutureofheat/utility-map`,
+containing nothing but `docs/`. GitHub Pages serves that repo at the live URL, and `docs/`
+is its publish directory — so this folder is the deployment target, not part of the build.
+
+`s11_deploy.py` copies files into `utility-map/docs/`; you then commit and push **from inside
+that folder**, which has its own history. The outer repo gitignores it, because nesting a
+repo inside another records a useless commit pointer rather than the contents.
+
+Local preview serves `utility-map/docs/` rather than this folder, since `docs/` is flat by
+construction and is what the map's relative `fetch()` calls expect. It still cannot render
+the panel — R2 only allows the github.io origin — so it is useful for layout, not behaviour.
+
 ## The pipeline
 
 Scripts run in numbered order. The prefix is `sNN_` rather than `NN_` because four of them
@@ -15,18 +57,18 @@ are imported as modules by others, and `import 01_foo` is a Python syntax error.
 
 | # | script | reads | writes |
 |---|---|---|---|
-| 01 | `s01_merge_phmsa_geojson.py` | territory + county geojson, PHMSA 2024 | `gas_territories_with_location.geojson`, `gas_territories_phmsa_2024.geojson` |
-| 02 | `s02_build_eia176_geojson_merged.py` | that, + EIA 176 | `eia176_geojson_merged.geojson` |
-| 03 | `s03_build_eia176_phmsa_for_mapping.py` | both of the above | `eia176_phmsa_for_mapping.geojson` |
-| 04 | `s04_build_tiles.py` | that | `utilities.pmtiles` → **upload to R2 by hand** |
-| 05 | `s05_build_poly_map.py` | that, + `name_map.json` | `poly_map.json` |
-| 06 | `s06_build_phmsa_timeseries.py` | PHMSA annual reports, all 29 files | `phmsa_all_years.csv` |
-| 07 | `s07_build_phmsa_timeseries_json.py` | that, + `phmsa_predecessor_map.json` | `phmsa_timeseries.json` |
-| 08 | `s08_build_eia_timeseries_json.py` | EIA labelled panel, + `predecessor_map.json` | `eia_timeseries.json` |
-| 09 | `s09_build_affordability.py` | the three income panels | `affordability.json` |
-| 10 | `s10_build_state_download.py` | PHMSA raw + EIA panel + geojson | `utility_data_<ST>.csv` |
-| 11 | `s11_deploy.py` | all of the above | copies into `utility-map/docs/` |
-| 12 | `s12_verify_deploy.py` | the live site | confirms it matches `origin/main` |
+| 01 | `s01_merge_phmsa_geojson.py` | `utility_territories/raw/*.geojson`, PHMSA `GD AR 2024.csv` | `gas_territories_with_location.geojson`, `gas_territories_phmsa_2024.geojson` |
+| 02 | `s02_build_eia176_geojson_merged.py` | `gas_territories_phmsa_2024.geojson`, `all_data_176_labeled.csv` | `eia176_geojson_merged.geojson` |
+| 03 | `s03_build_eia176_phmsa_for_mapping.py` | `eia176_geojson_merged.geojson`, `gas_territories_phmsa_2024.geojson` | `eia176_phmsa_for_mapping.geojson` |
+| 04 | `s04_build_tiles.py` | `eia176_phmsa_for_mapping.geojson` | `utilities.pmtiles` → **upload to R2 by hand** |
+| 05 | `s05_build_poly_map.py` | `eia176_phmsa_for_mapping.geojson`, `name_map.json` | `poly_map.json` |
+| 06 | `s06_build_phmsa_timeseries.py` | all 29 PHMSA annual files in `phmsa_gd_annual/raw/` | `phmsa_all_years.csv` |
+| 07 | `s07_build_phmsa_timeseries_json.py` | `phmsa_all_years.csv`, `phmsa_predecessor_map.json` | `phmsa_timeseries.json` |
+| 08 | `s08_build_eia_timeseries_json.py` | `all_data_176_labeled.csv`, `predecessor_map.json` | `eia_timeseries.json` |
+| 09 | `s09_build_affordability.py` | `income_minwage_panel.csv`, `smi_panel.csv`, `fpl_panel.csv` | `affordability.json` |
+| 10 | `s10_build_state_download.py` | PHMSA annual files, `all_data_176_labeled.csv`, `eia176_geojson_merged.geojson`, the predecessor maps | `utility_data_<ST>.csv` |
+| 11 | `s11_deploy.py` | everything in the MANIFEST | copies into `utility-map/docs/` |
+| 12 | `s12_verify_deploy.py` | the live site, `origin/main` | nothing; exits 0 if they match |
 
 Steps 01–05 are the geometry chain and 06–08 the timeseries chain; they are independent of
 each other until the map loads. **You rarely run all twelve.** A data refresh usually means
@@ -85,9 +127,21 @@ account for, because that is how curated links get silently lost.
 
 ## coverage_tools/
 
-Diagnostics, not pipeline. Run them when you suspect a data problem; they are what found
-most of the ones documented in the code. `coverage_tools/old/` holds one-off investigations
-that read `/tmp` scratch files or folders that no longer exist.
+Diagnostics, not pipeline — nothing the map needs. They read the build's own artifacts and
+answer "is this data right?":
+
+| script | asks |
+|---|---|
+| `coverage.py`, `cov_phmsa.py` | how much of each source actually reached the map |
+| `merge_audit.py` | is the EIA↔PHMSA join sound |
+| `shelf_audit.py` | are there implausibly flat stretches in a utility's series |
+| `spike_audit.py` | are there implausible jumps |
+| `verify_filters.py` | do the map's layer filters match the tileset |
+| `join_sweep.py`, `pred_shortlist.py`, `generate_predecessor_candidates.py` | which utilities look like unmatched predecessors, for review |
+| `mk_coverage_report.py` | renders the coverage CSVs as an HTML report |
+
+They found most of the data problems now documented in the code. `coverage_tools/old/` holds
+six one-off investigations that read `/tmp` scratch files or folders that no longer exist.
 
 ## Documentation
 

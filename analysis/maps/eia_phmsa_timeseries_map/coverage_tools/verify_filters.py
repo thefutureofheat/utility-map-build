@@ -53,8 +53,8 @@ def ev(e, p):
 
 
 def main():
-    tiled = json.load(open(f"{MAPD}/eia176_phmsa_for_mapping.geojson"))
-    pmap = json.load(open(f"{MAPD}/poly_map.json"))
+    tiled = json.load(open(f"{MAPD}/intermediate/eia176_phmsa_for_mapping.geojson"))
+    pmap = json.load(open(f"{MAPD}/final/poly_map.json"))
     keys = list(pmap.keys())
 
     # expressions as the page builds them

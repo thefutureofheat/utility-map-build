@@ -17,8 +17,8 @@ m = importlib.util.module_from_spec(spec); sys.modules["bpt"] = m
 spec.loader.exec_module(m)
 
 # reachable PHMSA operator keys
-gj = json.load(open(f"{MAPD}/eia176_phmsa_for_mapping.geojson"))
-pmap = json.load(open(f"{MAPD}/poly_map.json"))
+gj = json.load(open(f"{MAPD}/intermediate/eia176_phmsa_for_mapping.geojson"))
+pmap = json.load(open(f"{MAPD}/final/poly_map.json"))
 reach = set()
 for f in gj["features"]:
     p = f["properties"]
@@ -29,7 +29,7 @@ for f in gj["features"]:
     o, s = p.get("phmsa_OPERATOR_ID"), p.get("phmsa_STOP")
     if o is not None and s:
         reach.add(f"{int(o)}_{s}")
-pm = json.load(open(f"{MAPD}/phmsa_predecessor_map.json"))
+pm = json.load(open(f"{MAPD}/inputs/phmsa_predecessor_map.json"))
 for k, v in pm.items():
     if k.startswith("_") or not isinstance(v, dict):
         continue

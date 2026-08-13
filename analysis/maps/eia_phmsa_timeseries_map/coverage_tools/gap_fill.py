@@ -43,9 +43,9 @@ MIN_MI   = 100      # below this, size is coincidence: every small municipal is 
 
 
 def load():
-    ph = json.load(open(os.path.join(MAPD, "phmsa_timeseries.json")))
-    gj = json.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
-    pmap = json.load(open(os.path.join(MAPD, "poly_map.json")))
+    ph = json.load(open(os.path.join(MAPD, "final/phmsa_timeseries.json")))
+    gj = json.load(open(os.path.join(MAPD, "intermediate/eia176_phmsa_for_mapping.geojson")))
+    pmap = json.load(open(os.path.join(MAPD, "final/poly_map.json")))
     mapped, with_geom = set(), set()
     for f in gj["features"]:
         p = f["properties"]

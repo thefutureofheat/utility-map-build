@@ -1,0 +1,1219 @@
+{
+ "ADAIRSVILLE NATURAL GAS SYSTEM|GA": {
+  "e": "17600081GA"
+ },
+ "AFTON PUBLIC WKS. AUTH.|OK": {
+  "e": "17620238OK"
+ },
+ "ALMA, CITY OF NAT. GAS CO.|NE": {
+  "e": "17600238NE",
+  "p": "342_NE"
+ },
+ "ALMA, CITY OF|KS": {
+  "e": "17600235KS",
+  "p": "333_KS"
+ },
+ "ALTON MUNICIPAL UTILITIES|IA": {
+  "e": "17674470IA"
+ },
+ "ARGONIA, CITY OF|KS": {
+  "e": "17600491KS",
+  "p": "576_KS"
+ },
+ "ARGYLE, CITY OF|MN": {
+  "e": "17600492MN",
+  "p": "585_MN"
+ },
+ "ARNAUDVILLE, TOWN OF|LA": {
+  "e": "17600538LA",
+  "p": "675_LA"
+ },
+ "ARTESIA MUN GAS|MS": {
+  "e": "17628037MS"
+ },
+ "ASHBURN NATURAL GAS SYSTEM|GA": {
+  "e": "17613095GA"
+ },
+ "ASHLAND, TOWN OF|MS": {
+  "e": "17600588MS",
+  "p": "729_MS"
+ },
+ "ATHENS GAS DEPT, CITY OF|AL": {
+  "e": "17600618AL",
+  "p": "766_AL"
+ },
+ "ATHENS GAS DEPT, CITY OF|TN": {
+  "e": "17671860TN"
+ },
+ "ATMOS ENERGY CORPORATION|MO": {
+  "e": "17692927MO",
+  "p": "20211_MO"
+ },
+ "ATTICA, CITY OF|KS": {
+  "e": "17620088KS"
+ },
+ "AURORA GAS COMPANY|MI": {
+  "e": "17695250MI",
+  "p": "885_MI"
+ },
+ "AURORA UTILITY SYSTEM|IN": {
+  "e": "17600688IN",
+  "p": "891_IN"
+ },
+ "AURORA, CITY OF|KS": {
+  "e": "17620010KS"
+ },
+ "BAGLEY PUBLIC UTILITIES|MN": {
+  "e": "17695328MN",
+  "p": "31099_MN"
+ },
+ "BAKER, CITY OF|LA": {
+  "e": "17600782LA",
+  "p": "1064_LA"
+ },
+ "BARLOW MUNICIPAL GAS CO.|KY": {
+  "e": "17601119KY"
+ },
+ "BAY ST. LOUIS, CITY OF|MS": {
+  "e": "17600937MS",
+  "p": "1200_MS"
+ },
+ "BEAUMONT, TOWN OF|MS": {
+  "e": "17600175MS",
+  "p": "1224_MS"
+ },
+ "BENNETTSVILLE, CITY OF|SC": {
+  "e": "17601060SC",
+  "p": "1304_SC"
+ },
+ "BERNIE, CITY OF|MO": {
+  "e": "17601100MO",
+  "p": "1360_MO"
+ },
+ "BESSEMER, CITY OF|NC": {
+  "e": "17601117NC",
+  "p": "1384_NC"
+ },
+ "BETHANY, CITY OF|MO": {
+  "e": "17601131MO",
+  "p": "1400_MO"
+ },
+ "BISMARK, CITY OF|MO": {
+  "e": "17629301MO",
+  "p": "1456_MO"
+ },
+ "BLACKSTONE GAS CO|MA": {
+  "e": "17625015MA",
+  "p": "1504_MA"
+ },
+ "BLOOMFIELD, CITY OF|IA": {
+  "e": "17601247IA",
+  "p": "1536_IA"
+ },
+ "BLUEFIELD GAS|VA": {
+  "p": "2672_VA"
+ },
+ "BOLIVAR, CITY OF|TN": {
+  "e": "17601344TN",
+  "p": "1616_TN"
+ },
+ "BOWMAN, CITY OF|GA": {
+  "e": "17601441GA",
+  "p": "1672_GA"
+ },
+ "BOYCE, TOWN OF|LA": {
+  "e": "17601446LA",
+  "p": "1680_LA"
+ },
+ "BRADY, CITY OF|TX": {
+  "e": "17680423TX",
+  "p": "1688_TX"
+ },
+ "BRAINARD GAS CORPORATION|OH": {
+  "e": "17695236OH",
+  "p": "31366_OH"
+ },
+ "BROOKSVILLE, CITY OF|KY": {
+  "e": "17621069KY",
+  "p": "1816_KY"
+ },
+ "BROWNSVILLE ENERGY AUTHORITY|TN": {
+  "e": "17601605TN",
+  "p": "1840_TN"
+ },
+ "BUCKLEY, CITY OF|WA": {
+  "e": "17601647WA"
+ },
+ "BURLINGAME, CITY OF|KS": {
+  "e": "17601715KS",
+  "p": "1912_KS"
+ },
+ "BURLINGTON, TOWN OF|OK": {
+  "e": "17601721OK",
+  "p": "1920_OK"
+ },
+ "BYRON, CITY OF|GA": {
+  "e": "17617384GA",
+  "p": "1984_GA"
+ },
+ "CAIRO NATURAL GAS SYSTEM|GA": {
+  "e": "17600047GA"
+ },
+ "CALERA, CITY OF|AL": {
+  "e": "17618617AL",
+  "p": "2020_AL"
+ },
+ "CAMILLA, CITY OF|GA": {
+  "e": "17601934GA",
+  "p": "2036_GA"
+ },
+ "CARROLLTON, CITY OF|KY": {
+  "e": "17601986KY",
+  "p": "2116_KY"
+ },
+ "CASHION PUBLIC WORKS AUTHORITY|OK": {
+  "e": "17619846OK"
+ },
+ "CASTROVILLE, CITY OF|TX": {
+  "e": "17602023TX",
+  "p": "2152_TX"
+ },
+ "CENTREVILLE, TOWN OF|MS": {
+  "e": "17602193MS",
+  "p": "2232_MS"
+ },
+ "CHAMBERSBURG, BOROUGH OF|PA": {
+  "e": "17602300PA",
+  "p": "2236_PA"
+ },
+ "CHENEY, CITY OF|KS": {
+  "e": "17619866KS",
+  "p": "2297_KS"
+ },
+ "CHEROKEE, TOWN OF|AL": {
+  "e": "17602218AL",
+  "p": "2300_AL"
+ },
+ "CHIRENO, CITY OF|TX": {
+  "e": "17608696TX",
+  "p": "2352_TX"
+ },
+ "CITIZENS GAS OF WESTFIELD|IN": {
+  "e": "17619024IN",
+  "p": "22504_IN"
+ },
+ "CLAY GAS UTILITY DISTRICT|TN": {
+  "e": "17674479TN",
+  "p": "31315_TN"
+ },
+ "CLAY, CITY OF|KY": {
+  "e": "17602535KY",
+  "p": "2472_KY"
+ },
+ "CLEARFIELD NATURAL GAS CO.|IA": {
+  "e": "17619046IA",
+  "p": "2480_IA"
+ },
+ "COCHRAN, CITY OF|GA": {
+  "e": "17602625GA",
+  "p": "2536_GA"
+ },
+ "COLLINWOOD, CITY OF|TN": {
+  "e": "17619824TN",
+  "p": "2556_TN"
+ },
+ "COOKEVILLE GAS DEPARTMENT|TN": {
+  "e": "17602926TN",
+  "p": "2764_TN"
+ },
+ "COPAN PUBLIC WORKS AUTHORITY|OK": {
+  "e": "17602970OK"
+ },
+ "CORINTH GAS & WATER DEPT|MS": {
+  "e": "17603000MS"
+ },
+ "CORN, TOWN OF|OK": {
+  "e": "17619803OK",
+  "p": "2792_OK"
+ },
+ "COUNCE NATURAL GAS CORP|TN": {
+  "e": "17696318TN",
+  "p": "30863_TN"
+ },
+ "COVINGTON NATURAL GAS SYSTEM|GA": {
+  "e": "17603049GA"
+ },
+ "CREAL SPRINGS GAS UTILITY|IL": {
+  "p": "2868_IL"
+ },
+ "DAISETTA, CITY OF|TX": {
+  "e": "17648138TX",
+  "p": "3070_TX"
+ },
+ "DALTON UTILITY|GA": {
+  "e": "17603202GA"
+ },
+ "DEKALB CHEROKEE-COUNTIES|AL": {
+  "e": "17603332AL",
+  "p": "3200_AL"
+ },
+ "DELTA NATURAL GAS CO.|KY": {
+  "e": "17619858KY",
+  "p": "3260_KY"
+ },
+ "DENISON, CITY OF|KS": {
+  "e": "17601250KS",
+  "p": "3297_KS"
+ },
+ "DEQUINCY GAS CO./JR ENERGY|LA": {
+  "e": "17622071LA",
+  "p": "3325_LA"
+ },
+ "DILLEY, CITY OF|TX": {
+  "e": "17648043TX",
+  "p": "3410_TX"
+ },
+ "DORA GAS BOARD|AL": {
+  "e": "17601027AL",
+  "p": "3490_AL"
+ },
+ "DULUTH, CITY OF|MN": {
+  "e": "17603654MN",
+  "p": "3590_MN"
+ },
+ "EAST OHIO GAS CO/DOMINION|OH|14130_OH": {
+  "e": "17610438OH",
+  "p": "14130_OH"
+ },
+ "EASTERN COLORADO UTILITY CO.|CO": {
+  "e": "17603762CO",
+  "p": "4100_CO"
+ },
+ "EDMONTON, CITY OF|KY": {
+  "e": "17621014KY",
+  "p": "4260_KY"
+ },
+ "ELDORADO CITY OF|TX": {
+  "e": "17603884TX",
+  "p": "4272_TX"
+ },
+ "ELIZABETH NATURAL GAS INC.|LA": {
+  "e": "17694501LA",
+  "p": "4343_LA"
+ },
+ "ENERGY WEST WYOMING|WY": {
+  "e": "17602627WY"
+ },
+ "ENUMCLAW, CITY OF|WA": {
+  "e": "17603995WA",
+  "p": "4500_WA"
+ },
+ "EQUALITY MUNICIPAL GAS SYSTEM|IL": {
+  "e": "17617083IL",
+  "p": "4507_IL"
+ },
+ "EQUITABLE GAS CO. (PEOPLES NATURAL GAS|PA": {
+  "e": "17617365PA"
+ },
+ "ESTHERWOOD, TOWN OF|LA": {
+  "p": "4550_LA"
+ },
+ "FAIRBANK MUNICIPAL UTILITY|IA": {
+  "e": "17695290IA",
+  "p": "860_IA"
+ },
+ "FAIRBANKS NATURAL GAS|AK": {
+  "e": "17695268AK",
+  "p": "39257_AK"
+ },
+ "FALFURRIAS, CITY OF|TX": {
+  "e": "17617880TX"
+ },
+ "FALLS CITY, CITY OF|NE": {
+  "e": "17609408NE"
+ },
+ "FERGUSON GAS SERVICE|KY": {
+  "p": "5144_KY"
+ },
+ "FLEMINGSBURG, CITY OF|KY": {
+  "e": "17621916KY",
+  "p": "5230_KY"
+ },
+ "FLORALA GAS DEPARTMENT|AL": {
+  "e": "17600048AL",
+  "p": "5290_AL"
+ },
+ "FLORALA GAS DEPARTMENT|FL": {
+  "e": "17612004FL"
+ },
+ "FOREST HILL, VILLAGE OF|LA": {
+  "e": "17604420LA",
+  "p": "5370_LA"
+ },
+ "FORT VALLEY UTILITY COMMISSION|GA": {
+  "e": "17613029GA",
+  "p": "5490_GA"
+ },
+ "FREMONT DEPT. OF UTILITIES|NE": {
+  "e": "17695316NE",
+  "p": "5613_NE"
+ },
+ "GARDEN PLAIN MUNICIPAL GAS CO|KS": {
+  "e": "17620004KS",
+  "p": "6080_KS"
+ },
+ "GARNETT, CITY OF|KS": {
+  "e": "17604796KS",
+  "p": "6100_KS"
+ },
+ "GARY NATURAL GAS SYSTEM|TX": {
+  "e": "17621901TX",
+  "p": "6110_TX"
+ },
+ "GLENMORA, TOWN OF|LA": {
+  "e": "17604998LA"
+ },
+ "GLOSTER, TOWN OF|MS": {
+  "e": "17605014MS",
+  "p": "6410_MS"
+ },
+ "GONZALES,  CITY OF|LA": {
+  "e": "17605052LA",
+  "p": "6440_LA"
+ },
+ "GOODHUE, CITY OF|MN": {
+  "e": "17674465MN",
+  "p": "30961_MN"
+ },
+ "GRAHAM COUNTY UTILITIES, INC.|AZ": {
+  "e": "17614896AZ",
+  "p": "6484_AZ"
+ },
+ "GRAND COTEAU, TOWN OF|LA": {
+  "e": "17605111LA",
+  "p": "6500_LA"
+ },
+ "GRANDFALLS, CITY OF|TX": {
+  "e": "17605113TX",
+  "p": "6540_TX"
+ },
+ "GRANDVIEW MUN. GAS UTILITY|IN": {
+  "e": "17617867IN"
+ },
+ "GREENSBORO, CITY OF|GA": {
+  "e": "17605209GA"
+ },
+ "GUD EAST BATON ROUGE PARISH|LA": {
+  "e": "17604832LA",
+  "p": "6219_LA"
+ },
+ "GUD VERNON PARISH|LA": {
+  "e": "17622075LA",
+  "p": "6235_LA"
+ },
+ "GUEYDAN, TOWN OF|LA": {
+  "e": "17605291LA",
+  "p": "6840_LA"
+ },
+ "HALLOCK, CITY OF|MN": {
+  "e": "17605402MN",
+  "p": "7020_MN"
+ },
+ "HALLS MUNICIPAL GAS SYSTEM|TN": {
+  "e": "17605407TN",
+  "p": "7025_TN"
+ },
+ "HALSTEAD MUNICIPAL GAS DEPT|KS": {
+  "e": "17605411KS",
+  "p": "7030_KS"
+ },
+ "HAMILTON, CITY OF|OH": {
+  "e": "17605422OH",
+  "p": "7040_OH"
+ },
+ "HARDESTY, TOWN OF|OK": {
+  "e": "17605477OK",
+  "p": "7065_OK"
+ },
+ "HARDTNER, CITY OF|KS": {
+  "e": "17601310KS",
+  "p": "7077_KS"
+ },
+ "HARTSVILLE GAS CO.|TN": {
+  "p": "7115_TN"
+ },
+ "HARTWELL, CITY OF|GA": {
+  "e": "17605562GA",
+  "p": "7120_GA"
+ },
+ "HARVEYVILLE, CITY OF|KS": {
+  "e": "17620082KS",
+  "p": "30557_KS"
+ },
+ "HAWARDEN MUNICIPAL UTILITIES|IA": {
+  "e": "17605594IA",
+  "p": "7165_IA"
+ },
+ "HAWKINSVILLE NATURAL GAS SYSTEM|GA": {
+  "e": "17605604GA",
+  "p": "7175_GA"
+ },
+ "HAWLEY, CITY OF|MN": {
+  "e": "17605607MN",
+  "p": "7180_MN"
+ },
+ "HEMPHILL, CITY OF|TX": {
+  "e": "17605670TX",
+  "p": "7205_TX"
+ },
+ "HEMPSTEAD GAS DEPT, CITY OF|TX": {
+  "e": "17619671TX",
+  "p": "7210_TX"
+ },
+ "HENNING, TOWN OF|TN": {
+  "e": "17600178TN",
+  "p": "7225_TN"
+ },
+ "HICKMAN, CITY OF|KY": {
+  "e": "17605766KY",
+  "p": "7255_KY"
+ },
+ "HOLLY SPRINGS, CITY OF|MS": {
+  "e": "17605931MS"
+ },
+ "HONESDALE GAS CO|PA": {
+  "p": "7340_PA"
+ },
+ "HORNBECK, TOWN OF|LA": {
+  "e": "17619708LA",
+  "p": "7360_LA"
+ },
+ "HOWARD, CITY OF|KS": {
+  "e": "17619821KS",
+  "p": "7610_KS"
+ },
+ "HUMBOLDT, CITY OF|KS": {
+  "e": "17606198KS",
+  "p": "7645_KS"
+ },
+ "IGNACIO, TOWN OF|CO": {
+  "e": "17619818CO",
+  "p": "8020_CO"
+ },
+ "IOLA, CITY OF|KS": {
+  "e": "17606340KS",
+  "p": "8220_KS"
+ },
+ "IOTA, TOWN OF|LA": {
+  "e": "17606341LA",
+  "p": "8230_LA"
+ },
+ "JASONVILLE, CITY OF|IN": {
+  "e": "17606497IN",
+  "p": "9120_IN"
+ },
+ "JASPER, CITY OF|IN": {
+  "e": "17606498IN",
+  "p": "9140_IN"
+ },
+ "JAY UTIL ITY AUTHORITY|OK": {
+  "e": "17601989OK"
+ },
+ "JENA, TOWN OF|LA": {
+  "e": "17606516LA",
+  "p": "9210_LA"
+ },
+ "JOHNSON COUNTY GAS COMPANY INC|KY": {
+  "e": "17672629KY",
+  "p": "9260_KY"
+ },
+ "KAPLAN, CITY OF|LA": {
+  "e": "17606729LA",
+  "p": "10060_LA"
+ },
+ "KARNAK MUNICIPAL GAS UTILITY|IL": {
+  "p": "10070_IL"
+ },
+ "KENNETT BOARD OF PUBLIC WORKS|MO": {
+  "e": "17681218MO",
+  "p": "10156_MO"
+ },
+ "KEYES UTILITY AUTHORITY|OK": {
+  "e": "17606866OK"
+ },
+ "KINGS MOUNTAIN, CITY OF|NC": {
+  "e": "17606920NC",
+  "p": "10270_NC"
+ },
+ "KOUNTZE, CITY OF|TX": {
+  "e": "17607010TX",
+  "p": "10330_TX"
+ },
+ "KROTZ SPRINGS, CITY OF|LA": {
+  "e": "17607026LA",
+  "p": "10340_LA"
+ },
+ "KUTTAWA, CITY OF|KY": {
+  "e": "17619899KY",
+  "p": "10350_KY"
+ },
+ "LAFAYETTE, CITY OF|TN": {
+  "e": "17608097TN",
+  "p": "11064_TN"
+ },
+ "LAGRANGE, CITY OF|GA": {
+  "e": "17608114GA",
+  "p": "11080_GA"
+ },
+ "LAKIN, CITY OF|KS": {
+  "e": "17695326KS"
+ },
+ "LANETT, CITY OF|AL": {
+  "e": "17608183AL",
+  "p": "11216_AL"
+ },
+ "LAPEL MUN. WATER & GAS|IN": {
+  "e": "17608201IN"
+ },
+ "LAS CRUCES MUNICIPAL GAS|NM": {
+  "e": "17608222NM"
+ },
+ "LEBO, CITY OF|KS": {
+  "e": "17619808KS",
+  "p": "11344_KS"
+ },
+ "LEITCHFIELD UTILITY|KY": {
+  "e": "17608331KY",
+  "p": "11368_KY"
+ },
+ "LEONVILLE, TOWN OF|LA": {
+  "e": "17608370LA",
+  "p": "11392_LA"
+ },
+ "LEWISPORT, CITY OF|KY": {
+  "e": "17608417KY",
+  "p": "11410_KY"
+ },
+ "LIBERTY, TOWN OF|MS": {
+  "e": "17608445MS",
+  "p": "11480_MS"
+ },
+ "LINDEN, TOWN OF|TN": {
+  "e": "17608374TN",
+  "p": "11520_TN"
+ },
+ "LINTON, CITY OF|IN": {
+  "e": "17608389IN",
+  "p": "11536_IN"
+ },
+ "LIVINGSTON, CITY OF|AL": {
+  "e": "17608514AL",
+  "p": "11595_AL"
+ },
+ "LIVONIA GAS & WATER POWER|LA": {
+  "e": "17622023LA",
+  "p": "11606_LA"
+ },
+ "LOBELVILLE, CITY OF|TN": {
+  "e": "17608530TN",
+  "p": "11624_TN"
+ },
+ "LORETTO, CITY OF|TN": {
+  "e": "17600183TN",
+  "p": "11752_TN"
+ },
+ "LOS YBANEZ, CITY OF|TX": {
+  "e": "17648970TX",
+  "p": "11780_TX"
+ },
+ "LOUISBURG, CITY OF|KS": {
+  "e": "17608627KS",
+  "p": "11784_KS"
+ },
+ "LOXLEY, TOWN OF|AL": {
+  "e": "17608660AL",
+  "p": "11864_AL"
+ },
+ "LUMPKIN, CITY OF|GA": {
+  "e": "17608675GA"
+ },
+ "LYONS, CITY OF|KS": {
+  "e": "17617863KS",
+  "p": "11944_KS"
+ },
+ "LYONS, CITY OF|NE": {
+  "e": "17619692NE",
+  "p": "11952_NE"
+ },
+ "LYTLE, CITY OF|TX": {
+  "e": "17608723TX"
+ },
+ "MADISON, CITY OF|GA": {
+  "e": "17608788GA",
+  "p": "12024_GA"
+ },
+ "MADISON, CITY OF|MO": {
+  "e": "17629014MO",
+  "p": "12012_MO"
+ },
+ "MADISONVILLE, TOWN OF|LA": {
+  "e": "17608795LA",
+  "p": "12036_LA"
+ },
+ "MANILLA, CITY OF|IA": {
+  "e": "17608856IA",
+  "p": "12090_IA"
+ },
+ "MARINGOUIN, TOWN OF|LA": {
+  "e": "17608925LA",
+  "p": "12162_LA"
+ },
+ "MASON NATURAL GAS SYSTEM|TN": {
+  "e": "17647047TN",
+  "p": "12222_TN"
+ },
+ "MCFARLAND, CITY OF|KS": {
+  "e": "17609246KS",
+  "p": "12276_KS"
+ },
+ "METCALFE NATURAL GAS SYSTEM|MS": {
+  "e": "17628002MS"
+ },
+ "MGTC INC|WY": {
+  "e": "17619745WY"
+ },
+ "MILLEN, CITY OF|GA": {
+  "e": "17609519GA",
+  "p": "12522_GA"
+ },
+ "MITCHELL COUNTY UTILITY COMPANY|TX": {
+  "e": "17648150TX",
+  "p": "12618_TX"
+ },
+ "MONA, CITY OF|UT": {
+  "e": "17674414UT",
+  "p": "30509_UT"
+ },
+ "MONROE CITY GAS DEPARTMENT|MO": {
+  "e": "17617878MO"
+ },
+ "MONROE UTILITIES, CITY OF|GA": {
+  "e": "17609776GA",
+  "p": "22229_GA"
+ },
+ "MONROE, CITY OF|NC": {
+  "e": "17609733NC",
+  "p": "12672_NC"
+ },
+ "MONTGOMERY CITY GAS COMPANY|MO": {
+  "e": "17618625MO",
+  "p": "12744_MO"
+ },
+ "MONTICELLO, CITY OF|GA": {
+  "e": "17609769GA",
+  "p": "12756_GA"
+ },
+ "MONTPELIER, VILLAGE OF|LA": {
+  "e": "17609775LA",
+  "p": "12758_LA"
+ },
+ "MOREAUVILLE, VILLAGE OF|LA": {
+  "e": "17609803LA",
+  "p": "12768_LA"
+ },
+ "MORGANTOWN, CITY OF|KY": {
+  "e": "17609824KY",
+  "p": "12780_KY"
+ },
+ "MORTON, CITY OF|TX": {
+  "e": "17609850TX",
+  "p": "12798_TX"
+ },
+ "MULBERRY MUNICIPAL GAS SYSTEM|KS": {
+  "e": "17620301KS"
+ },
+ "MUNFORD, CITY OF|TN": {
+  "e": "17647043TN",
+  "p": "12697_TN"
+ },
+ "MURRAY, CITY OF|KY": {
+  "e": "17609958KY",
+  "p": "12918_KY"
+ },
+ "NAVAJO TRIBAL UTILITY AUTHORITY|UT": {
+  "e": "17619833UT",
+  "p": "13160_UT"
+ },
+ "NEODESHA, CITY OF|KS": {
+  "e": "17610132KS",
+  "p": "13210_KS"
+ },
+ "NEW HARMONY MUN. GAS UTILITY|IN": {
+  "e": "17610173IN",
+  "p": "13280_IN"
+ },
+ "NEW ROADS, CITY OF|LA": {
+  "e": "17610191LA",
+  "p": "13370_LA"
+ },
+ "NEWTON, CITY OF|TX": {
+  "e": "17610196TX",
+  "p": "13460_TX"
+ },
+ "NICOR GAS COMPANY|IL": {
+  "e": "17610322IL",
+  "p": "13710_IL"
+ },
+ "NORWICH PUB UTILITIES|CT": {
+  "e": "17610359CT",
+  "p": "13860_CT"
+ },
+ "OBERLIN, TOWN OF|LA": {
+  "e": "17619727LA",
+  "p": "14035_LA"
+ },
+ "OBION, TOWN OF|TN": {
+  "e": "17610395TN",
+  "p": "14040_TN"
+ },
+ "OCILLA, CITY OF|GA": {
+  "e": "17610410GA",
+  "p": "14070_GA"
+ },
+ "OLIVE HILL, CITY OF|KY": {
+  "e": "17610491KY",
+  "p": "14280_KY"
+ },
+ "ORONOGO MUN GAS CO|MO": {
+  "e": "17609922MO"
+ },
+ "ORWELL NATURAL GAS|OH": {
+  "e": "17695242OH",
+  "p": "13635_OH"
+ },
+ "ORWELL NATURAL GAS|PA": {
+  "e": "17672380PA",
+  "p": "22070_PA"
+ },
+ "PALMER, CITY OF|KS": {
+  "e": "17603004KS",
+  "p": "15070_KS"
+ },
+ "PALMETTO, VILLAGE OF|LA": {
+  "e": "17610638LA",
+  "p": "15077_LA"
+ },
+ "PARIS, CITY OF|MO": {
+  "e": "17617881MO",
+  "p": "15119_MO"
+ },
+ "PASCAGOULA, CITY OF|MS": {
+  "e": "17610761MS"
+ },
+ "PEARSALL, CITY OF|TX": {
+  "e": "17610818TX",
+  "p": "15189_TX"
+ },
+ "PELHAM, CITY OF|GA": {
+  "e": "17610847GA",
+  "p": "15203_GA"
+ },
+ "PERHAM, CITY OF|MN": {
+  "e": "17610948MN",
+  "p": "15371_MN"
+ },
+ "PERRYVILLE, CITY OF|MO": {
+  "e": "17610975MO",
+  "p": "15413_MO"
+ },
+ "PICAYUNE, CITY OF|MS": {
+  "e": "17617909MS",
+  "p": "15497_MS"
+ },
+ "PINELAND, CITY OF|TX": {
+  "e": "17616592TX",
+  "p": "15581_TX"
+ },
+ "PITTSBURG GAS COMPANY|IL": {
+  "e": "17600040IL"
+ },
+ "PLATTSBURG, CITY OF|MO": {
+  "e": "17611216MO",
+  "p": "15686_MO"
+ },
+ "PONCA PUBLIC UTILITIES|NE": {
+  "e": "17611267NE",
+  "p": "15742_NE"
+ },
+ "PORT ALLEN, CITY OF|LA": {
+  "e": "17611284LA",
+  "p": "15763_LA"
+ },
+ "PORT BARRE, TOWN OF|LA": {
+  "e": "17611285LA",
+  "p": "15770_LA"
+ },
+ "PRESTON, CITY OF|IA": {
+  "e": "17619048IA",
+  "p": "15848_IA"
+ },
+ "PURE UTILITIES|TX": {
+  "e": "17695244TX",
+  "p": "18649_TX"
+ },
+ "QUINCY, CITY OF|FL": {
+  "e": "17611576FL",
+  "p": "16010_FL"
+ },
+ "QUITMAN, CITY OF|GA": {
+  "e": "17613082GA",
+  "p": "16020_GA"
+ },
+ "RALEIGH GAS CO|MS": {
+  "p": "17040_MS"
+ },
+ "RED BAY WATER & GAS|AL": {
+  "e": "17611343AL",
+  "p": "17130_AL"
+ },
+ "RENSSELAER GAS UTIL. DEPT.|IN": {
+  "e": "17619004IN",
+  "p": "17230_IN"
+ },
+ "RICHMOND UTILITY BOARD|KY": {
+  "e": "17611529KY",
+  "p": "17390_KY"
+ },
+ "RIPLEY, CITY OF|MS": {
+  "e": "17611568MS",
+  "p": "17480_MS"
+ },
+ "ROBSTOWN UTILITY SYSTEM|TX": {
+  "e": "17616593TX"
+ },
+ "ROCK RAPIDS MUNICIPAL UTILITIES|IA": {
+  "e": "17673904IA",
+  "p": "17583_IA"
+ },
+ "ROCKFORD, TOWN OF|AL": {
+  "e": "17611652AL",
+  "p": "17590_AL"
+ },
+ "ROMA, CITY OF|TX": {
+  "e": "17619704TX"
+ },
+ "ROZEL MUNICIPAL GAS|KS": {
+  "e": "17622749KS",
+  "p": "17730_KS"
+ },
+ "SABULA, CITY OF|IA": {
+  "e": "17600187IA",
+  "p": "18016_IA"
+ },
+ "SAVANNAH, CITY OF|TN": {
+  "e": "17611930TN",
+  "p": "18124_TN"
+ },
+ "SAWYER, CITY OF|KS": {
+  "e": "17621922KS",
+  "p": "18132_KS"
+ },
+ "SCRIBNER MUNICIPAL GAS|NE": {
+  "e": "17695282NE",
+  "p": "31483_NE"
+ },
+ "SEALY, CITY OF|TX": {
+  "e": "17619676TX",
+  "p": "18160_TX"
+ },
+ "SENATOBIA, CITY OF|MS": {
+  "e": "17621923MS",
+  "p": "18178_MS"
+ },
+ "SHANNON, TOWN OF|MS": {
+  "e": "17612215MS",
+  "p": "18224_MS"
+ },
+ "SHARON, CITY OF|KS": {
+  "e": "17612219KS",
+  "p": "18228_KS"
+ },
+ "SHEFFIELD UTILITIES|AL": {
+  "e": "17612242AL",
+  "p": "18252_AL"
+ },
+ "SHELBINA, CITY OF|MO": {
+  "e": "17629047MO",
+  "p": "18256_MO"
+ },
+ "SHELBY, CITY OF|NC": {
+  "e": "17612244NC",
+  "p": "18264_NC"
+ },
+ "SHELLMAN, CITY OF|GA": {
+  "e": "17621807GA",
+  "p": "18288_GA"
+ },
+ "SHUQUALAK, TOWN OF|MS": {
+  "e": "17612353MS"
+ },
+ "SIMMESPORT, TOWN OF|LA": {
+  "e": "17612387LA",
+  "p": "18328_LA"
+ },
+ "SIMS MUNICIPAL GAS SYSTEM, VILLAGE OF|IL": {
+  "e": "17600036IL",
+  "p": "18332_IL"
+ },
+ "SLAUGHTER, TOWN OF|LA": {
+  "e": "17612520LA",
+  "p": "18352_LA"
+ },
+ "SLICK, TOWN OF|OK": {
+  "e": "17674461OK",
+  "p": "18360_OK"
+ },
+ "SOCORRO, CITY OF|NM": {
+  "e": "17612625NM",
+  "p": "18380_NM"
+ },
+ "SOUTH EASTERN INDIANA NATURAL|IN": {
+  "e": "17618055IN",
+  "p": "18464_IN"
+ },
+ "SOUTHEASTERN NATURAL GAS CO|OH": {
+  "e": "17613398OH",
+  "p": "18465_OH"
+ },
+ "SOUTHERN PUBLIC SVC CO|WV": {
+  "e": "17612746WV",
+  "p": "18520_WV"
+ },
+ "SPARTA, CITY OF|GA": {
+  "e": "17612806GA",
+  "p": "18564_GA"
+ },
+ "SPEARMAN, CITY OF|TX": {
+  "e": "17612816TX"
+ },
+ "ST JOSEPH MUNICIPAL NATURAL GAS|LA": {
+  "e": "17622060LA"
+ },
+ "ST. LAWRENCE GAS|NY": {
+  "e": "17611894NY"
+ },
+ "STARKE, CITY OF|FL": {
+  "e": "17612933FL",
+  "p": "18620_FL"
+ },
+ "STERLING NATURAL GAS, INC.|TX": {
+  "p": "17058_TX"
+ },
+ "STINNETT, CITY OF|TX": {
+  "e": "17613031TX",
+  "p": "18648_TX"
+ },
+ "STOCKDALE, CITY OF|TX": {
+  "e": "17613038TX",
+  "p": "18652_TX"
+ },
+ "SUMITON, TOWN OF|AL": {
+  "e": "17621927AL",
+  "p": "18708_AL"
+ },
+ "SUNDOWN, CITY OF|TX": {
+  "e": "17619859TX",
+  "p": "18728_TX"
+ },
+ "SWEENY, CITY OF|TX": {
+  "e": "17617849TX",
+  "p": "18764_TX"
+ },
+ "SWISSVALE OIL & GAS CO.|PA": {
+  "e": "17613343PA"
+ },
+ "SYLACAUGA UTIL BOARD|AL": {
+  "e": "17613346AL",
+  "p": "18784_AL"
+ },
+ "SYLVANIA, CITY OF|GA": {
+  "e": "17618619GA",
+  "p": "18792_GA"
+ },
+ "SYLVIA, TOWN OF|KS": {
+  "e": "17613349KS"
+ },
+ "TALLAHASSEE MUNICIPAL GAS SYSTEM|FL": {
+  "e": "17613382FL",
+  "p": "19030_FL"
+ },
+ "TAMMS MUNICIPAL GAS SYSTEM|IL": {
+  "p": "19070_IL"
+ },
+ "TANGIPAHOA, PARISH OF|LA": {
+  "p": "19090_LA"
+ },
+ "TEXAS WESTERN MUNICIPAL GAS CORPORATION|TX": {
+  "e": "17648162TX",
+  "p": "19340_TX"
+ },
+ "THOMASVILLE UTILITIES|GA": {
+  "e": "17613604GA",
+  "p": "19380_GA"
+ },
+ "THOMSON, CITY OF|GA": {
+  "e": "17613620GA",
+  "p": "19390_GA"
+ },
+ "TIFTON NATURAL GAS SYSTEM|GA": {
+  "e": "17613694GA",
+  "p": "19450_GA"
+ },
+ "TIPTON, CITY OF|IA": {
+  "e": "17618620IA",
+  "p": "19470_IA"
+ },
+ "TOMBALL, CITY OF|TX": {
+  "e": "17648202TX",
+  "p": "19520_TX"
+ },
+ "TRIMBLE GAS DEPT.|TN": {
+  "e": "17613830TN"
+ },
+ "TROY, TOWN OF|TN": {
+  "e": "17613863TN",
+  "p": "19710_TN"
+ },
+ "TWO HARBORS, CITY OF|MN": {
+  "e": "17613952MN",
+  "p": "12903_MN"
+ },
+ "UNION POINT, CITY OF|GA": {
+  "e": "17614041GA"
+ },
+ "UNION, CITY OF|SC": {
+  "e": "17613992SC",
+  "p": "20170_SC"
+ },
+ "UNITED CITIES GAS COMPANY|KS": {
+  "e": "17641129KS",
+  "p": "6720_KS"
+ },
+ "UVALDE GAS SYSTEM|TX": {
+  "e": "17619717TX",
+  "p": "20320_TX"
+ },
+ "VANCEBURG ELECTRIC PLANT BOARD|KY": {
+  "e": "17614220KY",
+  "p": "21120_KY"
+ },
+ "VERONA NATURAL GAS CO.|OH": {
+  "p": "30633_OH"
+ },
+ "VIDALIA, CITY OF|LA": {
+  "e": "17614298LA",
+  "p": "21240_LA"
+ },
+ "VIENNA, CITY OF|GA": {
+  "e": "17621806GA",
+  "p": "21250_GA"
+ },
+ "VINA NATURAL GAS, TOWN OF|AL": {
+  "e": "17619825AL",
+  "p": "21300_AL"
+ },
+ "VIRGINIA PUBLIC UTILITIES|MN": {
+  "e": "17614329MN",
+  "p": "21340_MN"
+ },
+ "WADLEY, CITY OF|AL": {
+  "e": "17614445AL",
+  "p": "22014_AL"
+ },
+ "WALNUT, TOWN OF|MS": {
+  "e": "17614498MS"
+ },
+ "WARNER ROBINS, CITY OF|GA": {
+  "e": "17600048GA",
+  "p": "22154_GA"
+ },
+ "WARREN, CITY OF|MN": {
+  "e": "17617908MN",
+  "p": "22168_MN"
+ },
+ "WASHINGTON, TOWN OF|LA": {
+  "e": "17619703LA",
+  "p": "6240_LA"
+ },
+ "WAVELAND, CITY OF|MS": {
+  "e": "17614658MS",
+  "p": "22259_MS"
+ },
+ "WEST BEND MUNICIPAL GAS|IA": {
+  "e": "17614680IA"
+ },
+ "WEST POINT, CITY OF|GA": {
+  "e": "17614704GA",
+  "p": "22427_GA"
+ },
+ "WESTERN LEWIS-RECTORVILLE GAS|KY": {
+  "e": "17621093KY",
+  "p": "22468_KY"
+ },
+ "WETMORE, CITY OF|KS": {
+  "e": "17620079KS",
+  "p": "22532_KS"
+ },
+ "WHEATON, CITY OF|MO": {
+  "e": "17695476MO",
+  "p": "30561_MO"
+ },
+ "WHITE CASTLE MUNICIPAL GAS|LA": {
+  "e": "17622069LA",
+  "p": "22546_LA"
+ },
+ "WHITE DEER, CITY OF|TX": {
+  "e": "17614813TX",
+  "p": "22553_TX"
+ },
+ "WHITTEMORE MUNICIPAL GAS|IA": {
+  "e": "17614849IA"
+ },
+ "WICKLIFFE, CITY OF|KY": {
+  "e": "17614860KY",
+  "p": "22602_KY"
+ },
+ "WILLIAMSPORT, VILLAGE OF|OH": {
+  "e": "17614928OH"
+ },
+ "WILLOW, TOWN OF|OK": {
+  "e": "17614941OK",
+  "p": "22665_OK"
+ },
+ "WILSON ENERGY|NC": {
+  "e": "17614947NC",
+  "p": "22679_NC"
+ },
+ "WINDER, CITY OF|GA": {
+  "e": "17614975GA",
+  "p": "22707_GA"
+ },
+ "WINFIELD, CITY OF|KS": {
+  "e": "17614984KS",
+  "p": "22725_KS"
+ },
+ "WINNSBORO, TOWN OF|SC": {
+  "e": "17614999SC",
+  "p": "22735_SC"
+ },
+ "WISCONSIN PUBLIC SERVICE CORP|MI": {
+  "p": "22791_MI"
+ },
+ "WRENS, CITY OF|GA": {
+  "e": "17615121GA",
+  "p": "22903_GA"
+ },
+ "YORK, CITY OF|AL": {
+  "e": "17622778AL"
+ }
+}

@@ -62,15 +62,15 @@ STATE = next((a.upper() for a in sys.argv[1:]
               if len(a) == 2 and a.isalpha()), "NH")
 
 HERE     = os.path.dirname(os.path.abspath(__file__))
-EIA_SRC  = os.path.join(HERE, "../../../resources/eia176/processed/all_data_176_labeled.csv")
-GEOJSON  = os.path.join(HERE, "eia176_phmsa_for_mapping.geojson")
+EIA_SRC  = os.path.join(HERE, "../../../../resources/eia176/processed/all_data_176_labeled.csv")
+GEOJSON  = os.path.join(HERE, "..", "intermediate", "eia176_phmsa_for_mapping.geojson")
 # the pre-drop merge: the only file that still holds EIA-PHMSA matches lacking geometry
-MERGED   = os.path.join(HERE, "eia176_geojson_merged.geojson")
-POLY_MAP = os.path.join(HERE, "poly_map.json")
-ID_MAP   = os.path.join(HERE, "id_map.json")
-PREDECESSOR_MAP       = os.path.join(HERE, "predecessor_map.json")
-PHMSA_PREDECESSOR_MAP = os.path.join(HERE, "phmsa_predecessor_map.json")
-OUT_FILE = os.path.join(HERE, f"utility_data_{STATE}.csv")
+MERGED   = os.path.join(HERE, "..", "intermediate", "eia176_geojson_merged.geojson")
+POLY_MAP = os.path.join(HERE, "..", "final", "poly_map.json")
+ID_MAP   = os.path.join(HERE, "..", "inputs", "id_map.json")
+PREDECESSOR_MAP       = os.path.join(HERE, "..", "inputs", "predecessor_map.json")
+PHMSA_PREDECESSOR_MAP = os.path.join(HERE, "..", "inputs", "phmsa_predecessor_map.json")
+OUT_FILE = os.path.join(HERE, "..", "final", "downloads", f"utility_data_{STATE}.csv")
 
 # ── Columns ───────────────────────────────────────────────────────────────────
 # Identity and provenance first, then EIA, then PHMSA. The PHMSA blocks are the panel's
@@ -790,7 +790,7 @@ def check(out, phmsa):
     #    CO/NE/WY system. This file refuses to apportion and carries the whole-system figure
     #    flagged combined_report=yes, so the two cannot match by construction. They are
     #    checked separately below.
-    ref = pd.read_csv(os.path.join(HERE, "phmsa_all_years.csv"), low_memory=False,
+    ref = pd.read_csv(os.path.join(HERE, "..", "intermediate", "phmsa_all_years.csv"), low_memory=False,
                       usecols=["OPERATOR_ID", "STOP", "REPORT_YEAR", "MMILES_TOTAL",
                                "NUM_SRVCS_TOTAL", "COMBINED_REPORT", "SPLIT_ESTIMATE"])
     ref = ref[(ref["STOP"].astype(str).str.strip() == STATE)

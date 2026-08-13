@@ -26,7 +26,7 @@ EIA_CSV = os.path.join(GD, "resources/eia176/processed/all_data_176_labeled.csv"
 
 
 def load_build_module():
-    p = os.path.join(MAPD, "s06_build_phmsa_timeseries.py")
+    p = os.path.join(MAPD, "scripts/s06_build_phmsa_timeseries.py")
     spec = importlib.util.spec_from_file_location("bpt", p)
     m = importlib.util.module_from_spec(spec)
     sys.modules["bpt"] = m
@@ -35,11 +35,11 @@ def load_build_module():
 
 
 def build_reach():
-    gj = json.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
-    idmap = json.load(open(os.path.join(MAPD, "id_map.json")))
+    gj = json.load(open(os.path.join(MAPD, "intermediate/eia176_phmsa_for_mapping.geojson")))
+    idmap = json.load(open(os.path.join(MAPD, "inputs/id_map.json")))
     rev = {v: k for k, v in idmap.items()}
     pmap = {}
-    pp = os.path.join(MAPD, "poly_map.json")
+    pp = os.path.join(MAPD, "final/poly_map.json")
     if os.path.exists(pp):
         pmap = json.load(open(pp))
 

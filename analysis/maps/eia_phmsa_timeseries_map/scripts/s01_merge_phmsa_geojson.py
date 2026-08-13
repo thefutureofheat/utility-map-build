@@ -32,7 +32,7 @@ from rapidfuzz import process, fuzz
 # Paths
 # ---------------------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES  = os.path.normpath(os.path.join(HERE, "../../../resources"))
+RES  = os.path.normpath(os.path.join(HERE, "../../../../resources"))
 
 # Inputs are raw source data; outputs land HERE, in the map build. This script performs a
 # cross-source merge — territory geometry joined to PHMSA attributes by state and fuzzy name
@@ -45,13 +45,13 @@ COUNTIES_GEOJSON = os.path.join(RES, "utility_territories/raw/counties.geojson")
 PHMSA_CSV        = os.path.join(RES, "phmsa_gd_annual/raw/"
                                      "annual_gas_distribution_2010_present/GD AR 2024.csv")
 
-OUT_LOCATION      = os.path.join(HERE, "gas_territories_with_location.geojson")
-OUT_MERGED        = os.path.join(HERE, "gas_territories_phmsa_2024.geojson")
-OUT_FUZZY_REVIEW  = os.path.join(HERE, "fuzzy_matches_review.csv")
+OUT_LOCATION      = os.path.join(HERE, "..", "intermediate", "gas_territories_with_location.geojson")
+OUT_MERGED        = os.path.join(HERE, "..", "intermediate", "gas_territories_phmsa_2024.geojson")
+OUT_FUZZY_REVIEW  = os.path.join(HERE, "..", "inputs", "fuzzy_matches_review.csv")
 FUZZY_REVIEW_CSV  = OUT_FUZZY_REVIEW  # same file — written first run, read on subsequent runs
 # Permanent ledger of rejected pairs — never overwritten, only appended.
 # Ensures rejections survive across reruns even if the pair drops out of the fuzzy log.
-REJECTIONS_LEDGER = os.path.join(HERE, "fuzzy_rejections_ledger.csv")
+REJECTIONS_LEDGER = os.path.join(HERE, "..", "inputs", "fuzzy_rejections_ledger.csv")
 
 FUZZY_THRESHOLD        = 75   # minimum similarity score (0-100) to accept a name match
 FUZZY_REVIEW_THRESHOLD = 95   # matches below this score are flagged for manual review

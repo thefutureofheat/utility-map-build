@@ -31,12 +31,12 @@ EIA_CT = [f"{s} {k} [CT]" for s in ("Residential", "Commercial", "Industrial")
 
 
 def load():
-    gj = json.load(open(os.path.join(MAPD, "eia176_phmsa_for_mapping.geojson")))
-    pmap = json.load(open(os.path.join(MAPD, "poly_map.json")))
-    idmap = json.load(open(os.path.join(MAPD, "id_map.json")))
+    gj = json.load(open(os.path.join(MAPD, "intermediate/eia176_phmsa_for_mapping.geojson")))
+    pmap = json.load(open(os.path.join(MAPD, "final/poly_map.json")))
+    idmap = json.load(open(os.path.join(MAPD, "inputs/id_map.json")))
     rev = {v: k for k, v in idmap.items()}
-    eia = json.load(open(os.path.join(MAPD, "eia_timeseries.json")))
-    ph = json.load(open(os.path.join(MAPD, "phmsa_timeseries.json")))
+    eia = json.load(open(os.path.join(MAPD, "final/eia_timeseries.json")))
+    ph = json.load(open(os.path.join(MAPD, "final/phmsa_timeseries.json")))
     return gj, pmap, rev, eia, ph
 
 

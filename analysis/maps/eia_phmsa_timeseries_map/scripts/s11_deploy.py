@@ -35,36 +35,36 @@ Usage:
 import hashlib, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.join(HERE, "utility-map")
+REPO = os.path.join(HERE, "..", "utility-map")
 DOCS = os.path.join(REPO, "docs")
 
 # docs/ filename -> source filename here, or None when docs/ is the only copy
 MANIFEST = {
-    "index.html":                 "eia_phmsa_map.html",
-    "phmsa_timeseries.json":      "phmsa_timeseries.json",
-    "eia_timeseries.json":        "eia_timeseries.json",
-    "poly_map.json":              "poly_map.json",
-    "id_map.json":                "id_map.json",
-    "incidents.json":             "incidents.json",
+    "index.html":                 "../eia_phmsa_map.html",
+    "phmsa_timeseries.json":      "../final/phmsa_timeseries.json",
+    "eia_timeseries.json":        "../final/eia_timeseries.json",
+    "poly_map.json":              "../final/poly_map.json",
+    "id_map.json":                "../inputs/id_map.json",
+    "incidents.json":             "../final/incidents.json",
     # provenance — not fetched by the map, published so the data can be audited
-    "predecessor_map.json":       "predecessor_map.json",
-    "phmsa_predecessor_map.json": "phmsa_predecessor_map.json",
+    "predecessor_map.json":       "../inputs/predecessor_map.json",
+    "phmsa_predecessor_map.json": "../inputs/phmsa_predecessor_map.json",
     # Data Download, one file per state. Served by an <a download>, deliberately NOT
     # fetch()ed: fetched_by_map() below reads the fetch() argument literally, so the template
     # string a per-state fetch would need — `utility_data_${st}.csv` — could never match a
     # MANIFEST key, and every deploy would fail.
     # Adding a state means a line here AND its code in READY_STATES in eia_phmsa_map.html.
-    "utility_data_NH.csv":        "utility_data_NH.csv",
-    "utility_data_WY.csv":        "utility_data_WY.csv",
-    "utility_data_AR.csv":        "utility_data_AR.csv",
+    "utility_data_NH.csv":        "../final/downloads/utility_data_NH.csv",
+    "utility_data_WY.csv":        "../final/downloads/utility_data_WY.csv",
+    "utility_data_AR.csv":        "../final/downloads/utility_data_AR.csv",
     # Column definitions for the download above. Linked from the panel, not fetched.
-    "DATA_DICTIONARY.md":         "DATA_DICTIONARY.md",
+    "DATA_DICTIONARY.md":         "../DATA_DICTIONARY.md",
     # State-level energy-burden denominators. Was docs-only, because the only thing that
     # wrote it was smi-panel/merge_into_affordability.py editing the deployed copy in place
     # through a hardcoded absolute path — so docs/ WAS the only copy, and half its contents
     # had no build script anywhere. s09_build_affordability.py now rebuilds it from the three
     # resources/ panels, so it is an ordinary from_source entry like everything else.
-    "affordability.json":         "affordability.json",
+    "affordability.json":         "../final/affordability.json",
 }
 
 

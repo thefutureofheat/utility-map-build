@@ -40,12 +40,12 @@ import sys
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES  = os.path.normpath(os.path.join(HERE, "../../../resources"))
+RES  = os.path.normpath(os.path.join(HERE, "../../../../resources"))
 MINWAGE = os.path.join(RES, "minwage-income-panel/processed/income_minwage_panel.csv")
 SMI     = os.path.join(RES, "smi-panel/processed/smi_panel.csv")
 FPL     = os.path.join(RES, "smi-panel/processed/fpl_panel.csv")
-OUT     = os.path.join(HERE, "affordability.json")
-DEPLOYED = os.path.join(HERE, "utility-map/docs/affordability.json")
+OUT     = os.path.join(HERE, "..", "final", "affordability.json")
+DEPLOYED = os.path.join(HERE, "..", "utility-map/docs/affordability.json")
 
 # The ASPE table the FPL panel is built from covers the 48 contiguous states and DC only.
 # Alaska and Hawaii have separate, higher guidelines published in per-year Federal Register

@@ -54,10 +54,10 @@ import glob
 import pandas as pd
 
 HERE       = os.path.dirname(os.path.abspath(__file__))
-DIR_2010   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present")
-DIR_2004   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009")
-DIR_1970   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003")
-OUT_DIR    = HERE
+DIR_2010   = os.path.join(HERE, "../../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present")
+DIR_2004   = os.path.join(HERE, "../../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009")
+DIR_1970   = os.path.join(HERE, "../../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003")
+OUT_DIR    = os.path.join(HERE, "..", "intermediate")
 OUT_FILE   = os.path.join(OUT_DIR, "phmsa_all_years.csv")
 
 # ── Drop columns we don't need ────────────────────────────────────────────────
