@@ -62,7 +62,7 @@ STATE = next((a.upper() for a in sys.argv[1:]
               if len(a) == 2 and a.isalpha()), "NH")
 
 HERE     = os.path.dirname(os.path.abspath(__file__))
-EIA_SRC  = os.path.join(HERE, "../../../resources/all_ng_data/processed/all_data_176_labeled.csv")
+EIA_SRC  = os.path.join(HERE, "../../../resources/eia176/processed/all_data_176_labeled.csv")
 GEOJSON  = os.path.join(HERE, "eia176_phmsa_for_mapping.geojson")
 # the pre-drop merge: the only file that still holds EIA-PHMSA matches lacking geometry
 MERGED   = os.path.join(HERE, "eia176_geojson_merged.geojson")

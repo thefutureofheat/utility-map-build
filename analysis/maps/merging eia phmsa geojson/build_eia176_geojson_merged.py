@@ -339,7 +339,7 @@ def safe(v):
 
 # ── 1. Load & filter EIA 176 ──────────────────────────────────────────────────
 print("Loading EIA 176 data...")
-df = pd.read_csv(os.path.join(HERE, "../../../resources/all_ng_data/processed/all_data_176_labeled.csv"))
+df = pd.read_csv(os.path.join(HERE, "../../../resources/eia176/processed/all_data_176_labeled.csv"))
 latest_year = df["YEAR"].max()
 df = df[df["YEAR"] == latest_year].copy()
 print(f"  Filtered to year {latest_year}: {len(df):,} rows, {df['ID'].nunique()} companies")

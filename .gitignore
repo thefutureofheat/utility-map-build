@@ -8,13 +8,13 @@ analysis/maps/eia_phmsa_timeseries_map/suggested_predecessors.csv
 analysis/maps/eia_phmsa_timeseries_map/*.geojson
 analysis/maps/eia_phmsa_timeseries_map/phmsa_all_years.csv
 analysis/maps/merging eia phmsa geojson/*.geojson
-resources/all_ng_data/processed/all_data_176_labeled.csv
+resources/eia176/processed/all_data_176_labeled.csv
 
 # Raw EIA bulk download CSVs (~50–200 MB each)
-resources/all_ng_data/all_data_176.csv
-resources/all_ng_data/all_company_176.csv
-resources/all_ng_data/all_other_176.csv
-resources/all_ng_data/all_data_191.csv
+resources/eia176/raw/all_data_176.csv
+resources/eia176/raw/all_company_176.csv
+resources/eia176/raw/all_other_176.csv
+resources/eia176/raw/all_data_191.csv
 
 # PHMSA annual Excel files
 resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present/

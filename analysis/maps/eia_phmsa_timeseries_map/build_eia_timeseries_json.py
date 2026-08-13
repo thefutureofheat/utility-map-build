@@ -33,7 +33,7 @@ import pandas as pd
 
 HERE           = os.path.dirname(os.path.abspath(__file__))
 PREDECESSOR_MAP = os.path.join(HERE, "predecessor_map.json")
-SRC      = os.path.join(HERE, "../../../resources/all_ng_data/processed/all_data_176_labeled.csv")
+SRC      = os.path.join(HERE, "../../../resources/eia176/processed/all_data_176_labeled.csv")
 OUT_DIR  = HERE
 OUT_FILE = os.path.join(OUT_DIR, "eia_timeseries.json")
 

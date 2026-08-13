@@ -74,7 +74,7 @@ utonly <- merged %>% filter(match_type == "no_match")
 
 # Merge with EIA data
 # examine Claude's fuzzy merge with EIA data
-merged3 <- sf::st_read("all_ng_data/processed/eia176_geojson_merged.geojson")
+merged3 <- sf::st_read("eia176/processed/eia176_geojson_merged.geojson")
 results3 <- merged3 %>% sf::st_drop_geometry() %>% 
   select(Name, EIA_state, geo_NAME, geo_LOCATION, phmsa_OPERATOR_NAME, geo_phmsa_STOP, phmsa_MMILES_TOTAL) %>% 
   mutate(eia = !is.na(merged3$Name)) %>% 
@@ -136,17 +136,17 @@ salesvol <- sales %>%
   filter(totalsales_vol > 10000000) %>% 
   filter(!(geo | phmsa)) 
   
-plottingdat <- merged3 <- sf::st_read("all_ng_data/processed/eia176_phmsa_for_mapping.geojson")
+plottingdat <- merged3 <- sf::st_read("eia176/processed/eia176_phmsa_for_mapping.geojson")
 
 
 
 
-eia176 <- read.csv("all_ng_data/processed/all_data_176_labeled.csv")
+eia176 <- read.csv("eia176/processed/all_data_176_labeled.csv")
 unique(eia176$YEAR) # 28 unique years, 1997-2024
 
-fullphmsa <- read.csv("all_ng_data/processed/phmsa_all_years.csv")
+fullphmsa <- read.csv("eia176/processed/phmsa_all_years.csv")
 
-phmsatimeseries <- sf::st_read("all_ng_data/processed/phmsa_timeseries.json")
+phmsatimeseries <- sf::st_read("eia176/processed/phmsa_timeseries.json")
 
 eiacheck <- eia176 %>% filter(YEAR == 2010) %>% 
   filter(LINE >= 1010 & LINE <= 1060) %>% filter(ATYPE == "VL") %>% 

@@ -16,11 +16,12 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "..")
+RAW_DIR  = os.path.join(HERE, "..", "raw")
+OUT_DIR  = os.path.join(HERE, "..", "processed")
 
-data     = pd.read_csv(os.path.join(DATA_DIR, "all_data_176.csv"))
-crosswalk= pd.read_csv(os.path.join(DATA_DIR, "line_crosswalk.csv"))
-company  = pd.read_csv(os.path.join(DATA_DIR, "all_company_176.csv"))
+data     = pd.read_csv(os.path.join(RAW_DIR, "all_data_176.csv"))
+crosswalk= pd.read_csv(os.path.join(RAW_DIR, "line_crosswalk.csv"))
+company  = pd.read_csv(os.path.join(RAW_DIR, "all_company_176.csv"))
 
 # Merge line descriptions
 data = data.merge(crosswalk, on="LINE", how="left")
@@ -45,7 +46,7 @@ cols = ["YEAR", "ID", "Name", "ATYPE", "ATYPE_Label", "RKEY", "AREA1", "LINE", "
 remaining = [c for c in data.columns if c not in cols]
 data = data[cols + remaining]
 
-out = os.path.join(HERE, "all_data_176_labeled.csv")
+out = os.path.join(OUT_DIR, "all_data_176_labeled.csv")
 data.to_csv(out, index=False)
 print(f"Saved {len(data):,} rows → {out}")
 
