@@ -37,8 +37,8 @@ import pandas as pd
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "..", "data", "aspe_prior_guidelines.html")
-OUT   = os.path.join(HERE, "..", "data", "fpl_panel.csv")
+CACHE = os.path.join(HERE, "..", "raw", "aspe_prior_guidelines.html")
+OUT   = os.path.join(HERE, "..", "processed", "fpl_panel.csv")
 URL   = ("https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/"
          "prior-hhs-poverty-guidelines-federal-register-references")
 

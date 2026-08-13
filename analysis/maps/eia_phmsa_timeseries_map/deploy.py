@@ -59,8 +59,12 @@ MANIFEST = {
     "utility_data_AR.csv":        "utility_data_AR.csv",
     # Column definitions for the download above. Linked from the panel, not fetched.
     "DATA_DICTIONARY.md":         "DATA_DICTIONARY.md",
-    # state-level affordability series; built elsewhere, docs/ is authoritative
-    "affordability.json":         None,
+    # State-level energy-burden denominators. Was docs-only, because the only thing that
+    # wrote it was smi-panel/merge_into_affordability.py editing the deployed copy in place
+    # through a hardcoded absolute path — so docs/ WAS the only copy, and half its contents
+    # had no build script anywhere. build_affordability.py now rebuilds it from the three
+    # resources/ panels, so it is an ordinary from_source entry like everything else.
+    "affordability.json":         "affordability.json",
 }
 
 

@@ -1,65 +1,51 @@
-# State-Year Minimum Wage & Income Panel
+# minwage-income-panel — state minimum wage and per-capita income
 
-A state-year panel (50 states + DC, 1990–present) combining effective minimum
-wage and per-capita personal income.
+Two of the denominators the map uses to express a household's gas bill as a burden: how many
+hours at the state minimum wage pay the annual bill, and what share of per-capita income it
+represents.
 
-## Files
+**Sources**, both fetched live from APIs rather than downloaded files:
 
-- `code/build_income_minwage_panel.R` — builds the panel end-to-end
-- `data/income_minwage_panel.csv` — output panel
+| series | provider | dataset |
+|---|---|---|
+| state minimum wage | FRED (St. Louis Fed) | state minimum wage series |
+| per-capita personal income | BEA | SAINC1, LineCode 3 |
 
-## Columns
+## Layout
 
-| Column | Description |
-|---|---|
-| `state` | Two-letter state abbreviation (50 states + DC) |
-| `year` | Calendar year |
-| `min_wage_effective` | Effective minimum wage in dollars/hour: the greater of the state rate and the federal floor |
-| `min_wage_source` | `"state"` if the state rate binds, `"federal_floor"` if the federal minimum binds (including all years for states with no state minimum wage law) |
-| `income_per_capita` | Per-capita personal income, nominal dollars |
-
-## Sources
-
-### Minimum wage — FRED (Federal Reserve Bank of St. Louis)
-
-- API: [FRED API](https://fred.stlouisfed.org/docs/api/fred/), via the `fredr` R package
-- Series pattern: `STTMINWG{ST}` per state (e.g. `STTMINWGCA` for California, `STTMINWGDC` for DC), and `STTMINWGFG` for the federal minimum wage floor
-- States without their own FRED series (no state minimum wage law, or no series coverage) use the federal floor for every year
-- Requires env var `FRED_API_KEY`
-
-### Income — BEA (U.S. Bureau of Economic Analysis)
-
-- API: [BEA Regional API](https://apps.bea.gov/api/signup/), Regional dataset
-- Table: `SAINC1` (State Annual Personal Income Summary), LineCode 3 (per-capita personal income)
-- Single source for the full 1990–present range
-- Requires env var `BEA_API_KEY`
-
-## Methodology note
-
-`income_per_capita` is BEA per-capita personal income — a **mean**, individual-level
-measure that includes non-wage income (dividends, rent, transfer payments, etc.).
-It is **not** median household income.
-
-A median-household-income series (e.g. Census ACS `B19013_001E`) exists only from
-2005 onward. Splicing it to a second pre-2005 source (BEA per-capita income, with
-or without a household-size adjustment) was evaluated but dropped: it required
-combining a per-capita and a household-level measure, backcasting via a limited
-Decennial Census (1990 household size data is not available through the Census
-API), and stitching two data sources at an arbitrary splice point. The single-source
-BEA series was chosen instead for simplicity and full historical coverage, at the
-cost of measuring mean per-capita income rather than median household income.
-
-## Coverage
-
-- Years: 1990 through the most recent year common to both sources (reported by
-  the script's console summary at build time; currently through 2025)
-- Geography: 50 states + DC. Territories (Guam, Puerto Rico, U.S. Virgin Islands)
-  are excluded.
-
-## Running
-
-```bash
-export FRED_API_KEY=...
-export BEA_API_KEY=...
-Rscript code/build_income_minwage_panel.R
 ```
+processed/   the built panel
+scripts/     1_build_income_minwage_panel.R
+```
+
+No `raw/`: both series come from APIs, so there is nothing downloaded to keep. The tradeoff
+is that the panel is only reproducible while those APIs are up and your keys work.
+
+### processed/
+
+`income_minwage_panel.csv` — one row per (state, year), 1990 onward:
+`state, year, min_wage_effective, min_wage_source, income_per_capita`.
+
+`min_wage_effective` is the effective average for the year, so a state that raised its wage
+mid-year carries a fractional cent — Nevada 2024 is 12.006, Michigan 2025 is 10.563. Do not
+round it when consuming; the map does not.
+
+`min_wage_source` records whether the binding wage was the state's own or the federal floor.
+
+### scripts/
+
+`1_build_income_minwage_panel.R` — requires `FRED_API_KEY` and `BEA_API_KEY` in the
+environment and refuses to run without them. Run it from this `scripts/` folder; it writes
+to `../processed/`.
+
+**Income measure caveat**, from the script's own header: BEA per-capita personal income is a
+mean at the individual level, not a median at the household level. It runs higher than a
+household-median measure, so burdens computed against it look correspondingly lower. The 60%
+state-median-income figure in `../smi-panel/` is the household-level alternative, and is the
+better denominator where both are available.
+
+## Who consumes this
+
+`analysis/maps/eia_phmsa_timeseries_map/build_affordability.py` reads
+`processed/income_minwage_panel.csv` and supplies slots 0 and 1 of `affordability.json`.
+Nothing else reads this folder.

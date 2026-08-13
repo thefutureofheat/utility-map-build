@@ -130,7 +130,8 @@ panel <- state_xwalk |>
 
 # ---- 4. Write output -----------------------------------------------------
 
-out_dir <- "data"
+# Relative to this script's folder, so run it from scripts/.
+out_dir <- "../processed"
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 out_path <- file.path(out_dir, "income_minwage_panel.csv")
 write.csv(panel, out_path, row.names = FALSE)

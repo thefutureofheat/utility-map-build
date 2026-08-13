@@ -33,8 +33,8 @@ import re
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW  = os.path.join(HERE, "..", "data", "h08_raw.xlsx")
-OUT  = os.path.join(HERE, "..", "data", "smi_panel.csv")
+RAW  = os.path.join(HERE, "..", "raw", "h08_raw.xlsx")
+OUT  = os.path.join(HERE, "..", "processed", "smi_panel.csv")
 
 # 50 states + DC; the table also carries a United States row, which we drop
 ABBR = {
