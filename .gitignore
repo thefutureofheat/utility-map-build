@@ -17,9 +17,9 @@ resources/eia176/raw/all_other_176.csv
 resources/eia176/raw/all_data_191.csv
 
 # PHMSA annual Excel files
-resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present/
-resources/Gas Distribution Infrastructure/annual_gas_distribution_2004_2009/
-resources/Gas Distribution Infrastructure/annual_gas_distribution_1970_2003/
+resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present/
+resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009/
+resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003/
 
 # Energymap pipeline data (large GeoJSON and cache files)
 resources/energymap/data/

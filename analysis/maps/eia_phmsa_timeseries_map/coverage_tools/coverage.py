@@ -21,7 +21,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAPD = os.path.join(HERE, "..")
 GD = os.path.abspath(os.path.join(MAPD, "../../.."))
-PHD = os.path.join(GD, "resources/Gas Distribution Infrastructure")
+PHD = os.path.join(GD, "resources/phmsa_gd_annual")
 EIA_CSV = os.path.join(GD, "resources/eia176/processed/all_data_176_labeled.csv")
 
 

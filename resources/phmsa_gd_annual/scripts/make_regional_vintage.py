@@ -11,8 +11,10 @@ import matplotlib.ticker as mticker
 import openpyxl
 from PIL import Image
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-DIR  = os.path.join(BASE, 'annual_gas_distribution_2010_present')
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW  = os.path.join(HERE, '..', 'raw')
+OUT  = os.path.join(HERE, '..', 'outputs')
+DIR  = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 
 # ── region definitions ────────────────────────────────────────────────────────
 
@@ -169,7 +171,7 @@ fig.text(0.99, 0.01, 'Source: PHMSA Annual Report Data (Form 7100.1-1)',
          ha='right', fontsize=8, color='#777777')
 
 plt.tight_layout()
-out1 = os.path.join(BASE, 'outputs', 'pipe_vintage_regional_2024.png')
+out1 = os.path.join(OUT, 'pipe_vintage_regional_2024.png')
 plt.savefig(out1, dpi=150, bbox_inches='tight')
 plt.close()
 print(f'\nSaved → {out1}')
@@ -234,7 +236,7 @@ for yr in years:
 
 pause_frames = [frames[-1]] * 6
 
-out_gif = os.path.join(BASE, 'outputs', 'pipe_vintage_regional_animation.gif')
+out_gif = os.path.join(OUT, 'pipe_vintage_regional_animation.gif')
 frames[0].save(
     out_gif,
     save_all=True,

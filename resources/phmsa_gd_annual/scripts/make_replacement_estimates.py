@@ -23,8 +23,10 @@ import matplotlib.ticker as mticker
 import matplotlib.patches as mpatches
 import openpyxl
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-DIR  = os.path.join(BASE, 'annual_gas_distribution_2010_present')
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW  = os.path.join(HERE, '..', 'raw')
+OUT  = os.path.join(HERE, '..', 'outputs')
+DIR  = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 
 # ── constants ─────────────────────────────────────────────────────────────────
 
@@ -343,7 +345,7 @@ ax_bot.spines[['top','right']].set_visible(False)
 fig1.text(0.99, 0.01, 'Source: PHMSA Annual Report Data (Form 7100.1-1)',
           ha='right', fontsize=8, color='#666666')
 plt.tight_layout()
-out1 = os.path.join(BASE, 'outputs', 'aggregate_replacement_additions.png')
+out1 = os.path.join(OUT, 'aggregate_replacement_additions.png')
 plt.savefig(out1, dpi=150, bbox_inches='tight')
 plt.close()
 print(f'\nSaved → {out1}')
@@ -397,7 +399,7 @@ fig2.text(0.0, 0.5, 'Miles per year', va='center', rotation='vertical', fontsize
 fig2.text(0.99, 0.005, 'Source: PHMSA Annual Report Data',
           ha='right', fontsize=7.5, color='#666666')
 plt.tight_layout()
-out2 = os.path.join(BASE, 'outputs', 'utility_r_vs_a_panel.png')
+out2 = os.path.join(OUT, 'utility_r_vs_a_panel.png')
 plt.savefig(out2, dpi=150, bbox_inches='tight')
 plt.close()
 print(f'Saved → {out2}')
@@ -462,7 +464,7 @@ ax.spines[['top','right']].set_visible(False)
 fig3.text(0.99, 0.01, 'Source: PHMSA Annual Report Data (Form 7100.1-1)',
           ha='right', fontsize=8, color='#666666')
 plt.tight_layout()
-out3 = os.path.join(BASE, 'outputs', 'utility_r_vs_a_scatter.png')
+out3 = os.path.join(OUT, 'utility_r_vs_a_scatter.png')
 plt.savefig(out3, dpi=150, bbox_inches='tight')
 plt.close()
 print(f'Saved → {out3}')
@@ -506,7 +508,7 @@ ax.spines[['top','right']].set_visible(False)
 fig4.text(0.99, 0.01, 'Source: PHMSA Annual Report Data (Form 7100.1-1)',
           ha='right', fontsize=8, color='#666666')
 plt.tight_layout()
-out4 = os.path.join(BASE, 'outputs', 'aggregate_vintage_decomp.png')
+out4 = os.path.join(OUT, 'aggregate_vintage_decomp.png')
 plt.savefig(out4, dpi=150, bbox_inches='tight')
 plt.close()
 print(f'Saved → {out4}')

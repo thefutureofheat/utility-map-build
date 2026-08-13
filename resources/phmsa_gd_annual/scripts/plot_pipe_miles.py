@@ -8,7 +8,9 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW  = os.path.join(HERE, '..', 'raw')
+OUT  = os.path.join(HERE, '..', 'outputs')
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -60,7 +62,7 @@ def _load_xls_sheet_7x(ws, data_start, yr_col, totals):
 
 
 def load_1970_1989():
-    path = os.path.join(BASE, 'annual_gas_distribution_1970_2003',
+    path = os.path.join(RAW, 'annual_gas_distribution_1970_2003',
                         'annual_gas_distribution_1970_1989.xls')
     wb = xlrd.open_workbook(path)
     rows = []
@@ -236,21 +238,21 @@ frames = []
 frames.append(load_1970_1989())
 
 # 1990-2003
-dir1 = os.path.join(BASE, 'annual_gas_distribution_1970_2003')
+dir1 = os.path.join(RAW, 'annual_gas_distribution_1970_2003')
 for yr in range(1990, 2004):
     p = os.path.join(dir1, f'annual_gas_distribution_{yr}.xlsx')
     if os.path.exists(p):
         frames.append(load_xlsx_old(p))
 
 # 2004-2009
-dir2 = os.path.join(BASE, 'annual_gas_distribution_2004_2009')
+dir2 = os.path.join(RAW, 'annual_gas_distribution_2004_2009')
 for yr in range(2004, 2010):
     p = os.path.join(dir2, f'annual_gas_distribution_{yr}.xlsx')
     if os.path.exists(p):
         frames.append(load_xlsx_2004(p))
 
 # 2010-2016 xlsx (use xlsx for these; CSVs start from 2017)
-dir3 = os.path.join(BASE, 'annual_gas_distribution_2010_present')
+dir3 = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 for yr in range(2010, 2017):
     p = os.path.join(dir3, f'annual_gas_distribution_{yr}.xlsx')
     if os.path.exists(p):
@@ -327,7 +329,7 @@ ax.annotate('Source: PHMSA Annual Report Data (Form 7100.1-1)',
             ha='right', va='bottom', fontsize=8, color='#555555')
 
 plt.tight_layout()
-out_path = os.path.join(BASE, 'outputs', 'pipe_miles_by_type.png')
+out_path = os.path.join(OUT, 'pipe_miles_by_type.png')
 plt.savefig(out_path, dpi=150, bbox_inches='tight')
 print(f'\nSaved → {out_path}')
 
@@ -372,6 +374,6 @@ ax2.annotate('Source: PHMSA Annual Report Data (Form 7100.1-1)',
              ha='right', va='bottom', fontsize=8, color='#555555')
 
 plt.tight_layout()
-out_path2 = os.path.join(BASE, 'outputs', 'pipe_miles_by_type_1990_present.png')
+out_path2 = os.path.join(OUT, 'pipe_miles_by_type_1990_present.png')
 plt.savefig(out_path2, dpi=150, bbox_inches='tight')
 print(f'Saved → {out_path2}')

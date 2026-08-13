@@ -39,7 +39,7 @@ GAS_GEOJSON   = os.path.join(REPO, "base/gas_territories.geojson")
 COUNTIES_GEOJSON = os.path.join(REPO, "base/counties.geojson")
 PHMSA_CSV = os.path.normpath(os.path.join(
     BASE,
-    "../../resources/Gas Distribution Infrastructure/"
+    "../../resources/phmsa_gd_annual/"
     "annual_gas_distribution_2010_present/GD AR 2024.csv"
 ))
 OUT_LOCATION      = os.path.join(REPO, "base/gas_territories_with_location.geojson")

@@ -14,8 +14,10 @@ import matplotlib.ticker as mticker
 import openpyxl
 from PIL import Image
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-DIR  = os.path.join(BASE, 'annual_gas_distribution_2010_present')
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW  = os.path.join(HERE, '..', 'raw')
+OUT  = os.path.join(HERE, '..', 'outputs')
+DIR  = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 
 DCD_COLS = [
     'MMILES_BY_DCD_PRE1940',
@@ -205,7 +207,7 @@ def make_frame(yr, save_path=None):
 
 # ── 2024 static snapshot ──────────────────────────────────────────────────────
 
-out_snap = os.path.join(BASE, 'outputs', 'pipe_vintage_top20_2024.png')
+out_snap = os.path.join(OUT, 'pipe_vintage_top20_2024.png')
 make_frame(2024, save_path=out_snap)
 print(f'\nSaved → {out_snap}')
 
@@ -220,7 +222,7 @@ for yr in years:
 
 pause = [frames[-1]] * 6
 
-out_gif = os.path.join(BASE, 'outputs', 'pipe_vintage_top20_animation.gif')
+out_gif = os.path.join(OUT, 'pipe_vintage_top20_animation.gif')
 frames[0].save(
     out_gif,
     save_all=True,

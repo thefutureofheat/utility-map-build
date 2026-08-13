@@ -15,7 +15,11 @@ Sources
 
 Output
 ------
-  ../../all_ng_data/processed/phmsa_all_years.csv
+  ./phmsa_all_years.csv  (beside this script, in the map build folder)
+
+Inputs come from resources/phmsa_gd_annual/raw/. The consolidation lives here rather
+than in that data folder because build_phmsa_timeseries_json.py and
+build_state_download.py both import this module for dedup() and the loaders.
 
 Column naming
 -------------
@@ -50,9 +54,9 @@ import glob
 import pandas as pd
 
 HERE       = os.path.dirname(os.path.abspath(__file__))
-DIR_2010   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present")
-DIR_2004   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_2004_2009")
-DIR_1970   = os.path.join(HERE, "../../../resources/Gas Distribution Infrastructure/annual_gas_distribution_1970_2003")
+DIR_2010   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present")
+DIR_2004   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009")
+DIR_1970   = os.path.join(HERE, "../../../resources/phmsa_gd_annual/raw/annual_gas_distribution_1970_2003")
 OUT_DIR    = HERE
 OUT_FILE   = os.path.join(OUT_DIR, "phmsa_all_years.csv")
 

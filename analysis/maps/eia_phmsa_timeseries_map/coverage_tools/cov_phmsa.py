@@ -10,7 +10,7 @@ import pandas as pd
 
 GD = "/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.com/Shared drives/Intern & Fellow Projects/Kiera"
 MAPD = f"{GD}/analysis/maps/eia_phmsa_timeseries_map"
-PHD = f"{GD}/resources/Gas Distribution Infrastructure"
+PHD = f"{GD}/resources/phmsa_gd_annual"
 
 spec = importlib.util.spec_from_file_location("bpt", f"{MAPD}/build_phmsa_timeseries.py")
 m = importlib.util.module_from_spec(spec); sys.modules["bpt"] = m

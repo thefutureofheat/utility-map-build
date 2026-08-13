@@ -12,8 +12,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-DIR  = os.path.join(BASE, 'annual_gas_distribution_2010_present')
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW  = os.path.join(HERE, '..', 'raw')
+OUT  = os.path.join(HERE, '..', 'outputs')
+DIR  = os.path.join(RAW, 'annual_gas_distribution_2010_present')
 
 DCD_COLS = [
     'MMILES_BY_DCD_PRE1940',
@@ -105,7 +107,7 @@ ax1.annotate('Source: PHMSA Annual Report Data (Form 7100.1-1)',
              ha='right', va='bottom', fontsize=8, color='#555555')
 
 plt.tight_layout()
-out1 = os.path.join(BASE, 'pipe_vintage_2024_snapshot.png')
+out1 = os.path.join(OUT, 'pipe_vintage_2024_snapshot.png')
 plt.savefig(out1, dpi=150, bbox_inches='tight')
 print(f'\nSaved → {out1}')
 
@@ -139,7 +141,7 @@ ax2.annotate('Source: PHMSA Annual Report Data (Form 7100.1-1)',
              ha='right', va='bottom', fontsize=8, color='#555555')
 
 plt.tight_layout()
-out2 = os.path.join(BASE, 'pipe_vintage_cohort_tracking.png')
+out2 = os.path.join(OUT, 'pipe_vintage_cohort_tracking.png')
 plt.savefig(out2, dpi=150, bbox_inches='tight')
 print(f'Saved → {out2}')
 
@@ -217,6 +219,6 @@ ax3.annotate('Source: PHMSA Annual Report Data (Form 7100.1-1)',
              ha='right', va='bottom', fontsize=8, color='#555555')
 
 plt.tight_layout()
-out3 = os.path.join(BASE, 'pipe_replacement_inferred.png')
+out3 = os.path.join(OUT, 'pipe_replacement_inferred.png')
 plt.savefig(out3, dpi=150, bbox_inches='tight')
 print(f'Saved → {out3}')

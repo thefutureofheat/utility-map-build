@@ -1,4 +1,4 @@
-# Natural Gas Distribution Infrastructure Maps
+# Natural phmsa_gd_annual Maps
 
 Interactive Leaflet maps visualizing US natural gas utility territories, pipe infrastructure age and materials, and sales data. Data comes from EIA Form 176 and PHMSA Annual Gas Distribution Reports.
 
@@ -59,7 +59,7 @@ Kiera/
 ├── resources/
 │   ├── energymap/
 │   │   └── serve.py                              # run this to start the local server
-│   ├── Gas Distribution Infrastructure/
+│   ├── phmsa_gd_annual/
 │   │   ├── annual_gas_distribution_2004_2009/    ← download from PHMSA
 │   │   └── annual_gas_distribution_2010_present/ ← download from PHMSA
 │   └── all_ng_data/
@@ -77,8 +77,8 @@ Kiera/
 **PHMSA annual Excel files:**
 1. Go to the [PHMSA data portal](https://www.phmsa.dot.gov/data-and-statistics/pipeline/gas-distribution-gas-gathering-gas-transmission-hazardous-liquids)
 2. Download "Annual Report — Gas Distribution" Excel files for all available years
-3. Place files from **2010–present** in `resources/Gas Distribution Infrastructure/annual_gas_distribution_2010_present/`
-4. Place files from **2004–2009** in `resources/Gas Distribution Infrastructure/annual_gas_distribution_2004_2009/`
+3. Place files from **2010–present** in `resources/phmsa_gd_annual/raw/annual_gas_distribution_2010_present/`
+4. Place files from **2004–2009** in `resources/phmsa_gd_annual/raw/annual_gas_distribution_2004_2009/`
 
 **EIA Form 176 bulk data:**
 1. Go to [EIA bulk download](https://www.eia.gov/naturalgas/ngqs/)

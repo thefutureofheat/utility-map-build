@@ -13,7 +13,7 @@ geometries <- sf::st_read("energymap/data/base/gas_territories_with_location.geo
 geometries <- sf::st_read("energymap/data/processed/gas_territories.geojson")
 
 # load in PHMSA 2024 data
-phmsa <- read.csv("Gas Distribution Infrastructure/annual_gas_distribution_2010_present/GD AR 2024.csv")
+phmsa <- read.csv("phmsa_gd_annual/raw/annual_gas_distribution_2010_present/GD AR 2024.csv")
 
 # merge by operator name and check for failed matches
 geometries_small <- geometries %>% mutate(name = NAME) %>% mutate(geom = TRUE) %>% select(name, geom)
