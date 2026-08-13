@@ -40,35 +40,35 @@ in the folder's README.
 ```
 resources/                          map build                        deployed
 ──────────                          ─────────                        ────────
-eia176/processed ─────────────────> build_eia_timeseries_json ──────> eia_timeseries.json
-                 └───────────────-> build_state_download ───────────> utility_data_<ST>.csv
+eia176/processed ─────────────────> s08_build_eia_timeseries_json ──────> eia_timeseries.json
+                 └───────────────-> s10_build_state_download ───────────> utility_data_<ST>.csv
                                        ^
-phmsa_gd_annual/raw ──────────────> build_phmsa_timeseries
+phmsa_gd_annual/raw ──────────────> s06_build_phmsa_timeseries
                                        └─> phmsa_all_years.csv
-                                              └─> build_phmsa_timeseries_json ─> phmsa_timeseries.json
+                                              └─> s07_build_phmsa_timeseries_json ─> phmsa_timeseries.json
 
 utility_territories/raw ──┐
-phmsa_gd_annual/raw (2024)┴───────> merge_phmsa_geojson
+phmsa_gd_annual/raw (2024)┴───────> s01_merge_phmsa_geojson
                                        └─> gas_territories_phmsa_2024.geojson
-                                              ├─> build_eia176_geojson_merged ─> eia176_geojson_merged.geojson
-                                              └─> build_eia176_phmsa_for_mapping
+                                              ├─> s02_build_eia176_geojson_merged ─> eia176_geojson_merged.geojson
+                                              └─> s03_build_eia176_phmsa_for_mapping
                                                      └─> eia176_phmsa_for_mapping.geojson
-                                                            ├─> build_tiles ──> utilities.pmtiles  (R2, not the repo)
-                                                            └─> build_poly_map ─> poly_map.json
+                                                            ├─> s04_build_tiles ──> utilities.pmtiles  (R2, not the repo)
+                                                            └─> s05_build_poly_map ─> poly_map.json
 
-citygate_annual/raw ──────────────> 1_build_citygate_table ────────> CITYGATE_PRICE, inline in index.html
+citygate_annual/raw ──────────────> s01_build_citygate_table ────────> CITYGATE_PRICE, inline in index.html
 
 minwage-income-panel/processed ─┐
-smi-panel/processed ────────────┴─> build_affordability ───────────> affordability.json
+smi-panel/processed ────────────┴─> s09_build_affordability ───────────> affordability.json
 ```
 
-The map build lives in `../analysis/maps/eia_phmsa_timeseries_map/`. `deploy.py` copies the
+The map build lives in `../analysis/maps/eia_phmsa_timeseries_map/`. `s11_deploy.py` copies the
 deployed column into `utility-map/docs/`, checking its MANIFEST against the map's actual
-`fetch()` calls and refusing to ship a partial set. `verify_deploy.py` then confirms the live
+`fetch()` calls and refusing to ship a partial set. `s12_verify_deploy.py` then confirms the live
 site serves exactly what `origin/main` holds.
 
 The 280 MB vector tileset is the exception: it is served from Cloudflare R2, not the repo,
-and is uploaded by hand after `build_tiles.py`.
+and is uploaded by hand after `s04_build_tiles.py`.
 
 ## Refreshing
 
@@ -76,8 +76,8 @@ Each folder's README has the detail. In dependency order:
 
 1. Replace files in the relevant `raw/`, run that folder's `scripts/`.
 2. Run the map build scripts that depend on it (see the diagram).
-3. `python3 deploy.py --write`, commit and push from `utility-map/`.
-4. `python3 verify_deploy.py` — exit 0 means the live site matches.
+3. `python3 s11_deploy.py --write`, commit and push from `utility-map/`.
+4. `python3 s12_verify_deploy.py` — exit 0 means the live site matches.
 
 Only `utility_territories/` forces a tileset rebuild and re-upload; everything else is a
 data-file deploy.
@@ -104,7 +104,7 @@ own; collected here so the pattern's limits are visible:
   `../analysis/maps/merging eia phmsa geojson/merging_utilities.R` that reads it and filters
   to a single year, which is not what produced the deployed file. So `incidents.json` is a
   file the map fetches on every load with no reproducible build. `affordability.json` had the
-  same problem and now has `build_affordability.py`; this one still needs the equivalent.
+  same problem and now has `s09_build_affordability.py`; this one still needs the equivalent.
 - `HOSTING_LARGE_MAPS.md` — how to host a map whose tiles are too large for git, using
   GitHub Pages plus Cloudflare R2. This is the pattern the utility map's tileset uses, so it
   is the document to read before touching tile hosting.

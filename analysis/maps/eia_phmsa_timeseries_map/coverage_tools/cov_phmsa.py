@@ -12,7 +12,7 @@ GD = "/Users/kieramurray/Library/CloudStorage/GoogleDrive-kiera@thefutureofheat.
 MAPD = f"{GD}/analysis/maps/eia_phmsa_timeseries_map"
 PHD = f"{GD}/resources/phmsa_gd_annual"
 
-spec = importlib.util.spec_from_file_location("bpt", f"{MAPD}/build_phmsa_timeseries.py")
+spec = importlib.util.spec_from_file_location("bpt", f"{MAPD}/s06_build_phmsa_timeseries.py")
 m = importlib.util.module_from_spec(spec); sys.modules["bpt"] = m
 spec.loader.exec_module(m)
 

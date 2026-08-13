@@ -12,7 +12,7 @@ This is a different EIA product from Form 176; it is not part of `../eia176/`.
 
 ```
 raw/       the workbook exactly as EIA published it
-scripts/   1_build_citygate_table.py
+scripts/   s01_build_citygate_table.py
 ```
 
 There is no `processed/`. The one derived artifact is a table embedded directly in the
@@ -26,12 +26,12 @@ citygate series, so 50 entries cover the 49 remaining states plus DC.
 
 ### scripts/
 
-`1_build_citygate_table.py` rewrites the `CITYGATE_PRICE` literal **in place** inside
+`s01_build_citygate_table.py` rewrites the `CITYGATE_PRICE` literal **in place** inside
 `analysis/maps/eia_phmsa_timeseries_map/eia_phmsa_map.html`.
 
 ```
-python3 scripts/1_build_citygate_table.py --check   # report what would change
-python3 scripts/1_build_citygate_table.py           # rewrite it
+python3 scripts/s01_build_citygate_table.py --check   # report what would change
+python3 scripts/s01_build_citygate_table.py           # rewrite it
 ```
 
 Re-running it is safe: a second run leaves the file byte-identical. It refuses to write if
@@ -62,5 +62,5 @@ monthly data.
 ## Refreshing
 
 EIA updates the annual series once a year. Replace the workbook in `raw/`, run the script,
-then deploy the map (`python3 deploy.py --write` from the map build folder, then
-`verify_deploy.py`). Nothing else consumes this folder.
+then deploy the map (`python3 s11_deploy.py --write` from the map build folder, then
+`s12_verify_deploy.py`). Nothing else consumes this folder.

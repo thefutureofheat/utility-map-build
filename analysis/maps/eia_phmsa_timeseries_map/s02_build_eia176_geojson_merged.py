@@ -1,5 +1,5 @@
 """
-build_eia176_geojson_merged.py
+s02_build_eia176_geojson_merged.py
 
 Merges EIA Form 176 (2024, pivoted) with gas_territories_phmsa_2024.geojson.
 Output is a complete GeoJSON with four feature types:
@@ -17,7 +17,7 @@ Matching strategy:
   Both passes apply curated false-positive rejection lists.
 
 Run from any directory:
-    python3 processed/build_eia176_geojson_merged.py
+    python3 processed/s02_build_eia176_geojson_merged.py
 
 Requirements: pandas, rapidfuzz
 """
@@ -29,7 +29,7 @@ from collections import defaultdict
 
 HERE     = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "..")
-GEOJSON  = os.path.join(HERE, "../eia_phmsa_timeseries_map/gas_territories_phmsa_2024.geojson")
+GEOJSON  = os.path.join(HERE, "gas_territories_phmsa_2024.geojson")
 
 PASS1_THRESHOLD = 80  # EIA → PHMSA
 PASS2_THRESHOLD = 75  # PHMSA → EIA (reverse pass for unmatched PHMSA operators)

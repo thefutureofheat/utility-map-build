@@ -15,7 +15,7 @@ represents.
 
 ```
 processed/   the built panel
-scripts/     1_build_income_minwage_panel.R
+scripts/     s01_build_income_minwage_panel.R
 ```
 
 No `raw/`: both series come from APIs, so there is nothing downloaded to keep. The tradeoff
@@ -34,7 +34,7 @@ round it when consuming; the map does not.
 
 ### scripts/
 
-`1_build_income_minwage_panel.R` — requires `FRED_API_KEY` and `BEA_API_KEY` in the
+`s01_build_income_minwage_panel.R` — requires `FRED_API_KEY` and `BEA_API_KEY` in the
 environment and refuses to run without them. Run it from this `scripts/` folder; it writes
 to `../processed/`.
 
@@ -46,6 +46,6 @@ better denominator where both are available.
 
 ## Who consumes this
 
-`analysis/maps/eia_phmsa_timeseries_map/build_affordability.py` reads
+`analysis/maps/eia_phmsa_timeseries_map/s09_build_affordability.py` reads
 `processed/income_minwage_panel.csv` and supplies slots 0 and 1 of `affordability.json`.
 Nothing else reads this folder.

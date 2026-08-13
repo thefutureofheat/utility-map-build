@@ -24,7 +24,7 @@ unexplained change to poly_map.json a hard failure instead.
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAPD = os.path.join(HERE, "..")
+MAPD = HERE   # was HERE/".." when this lived in coverage_tools/
 
 # Researched successions that beat name_map's place-token guess. Each replaces a
 # territory_match entry that pointed at the pre-merger operator, or at a same-named

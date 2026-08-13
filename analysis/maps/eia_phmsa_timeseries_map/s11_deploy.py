@@ -25,12 +25,12 @@ Direction is per file, because it is not uniform:
                 verified present and never overwritten
 
 Not handled here: utilities.pmtiles. It is served from R2, not from docs/, and is built by
-build_tiles.py and uploaded separately — 280 MB does not belong in the repo.
+s04_build_tiles.py and uploaded separately — 280 MB does not belong in the repo.
 
 Usage:
-    python3 deploy.py            # report what would change
-    python3 deploy.py --write    # copy
-    python3 deploy.py --write --commit
+    python3 s11_deploy.py            # report what would change
+    python3 s11_deploy.py --write    # copy
+    python3 s11_deploy.py --write --commit
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 
@@ -62,7 +62,7 @@ MANIFEST = {
     # State-level energy-burden denominators. Was docs-only, because the only thing that
     # wrote it was smi-panel/merge_into_affordability.py editing the deployed copy in place
     # through a hardcoded absolute path — so docs/ WAS the only copy, and half its contents
-    # had no build script anywhere. build_affordability.py now rebuilds it from the three
+    # had no build script anywhere. s09_build_affordability.py now rebuilds it from the three
     # resources/ panels, so it is an ordinary from_source entry like everything else.
     "affordability.json":         "affordability.json",
 }
@@ -157,7 +157,7 @@ def main():
         print(f"\nCopied. Review and commit in {REPO}")
 
 
-# Guarded so MANIFEST can be imported. verify_deploy.py checks the live site against it,
+# Guarded so MANIFEST can be imported. s12_verify_deploy.py checks the live site against it,
 # and duplicating the file list there would let the two drift apart.
 if __name__ == "__main__":
     main()

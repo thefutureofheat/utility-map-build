@@ -40,11 +40,11 @@ the raw panel, because raw line codes are unreadable.
 
 ### scripts/
 
-`1_build_labeled_panel.py` — reads `raw/`, writes `processed/all_data_176_labeled.csv`.
+`s01_build_labeled_panel.py` — reads `raw/`, writes `processed/all_data_176_labeled.csv`.
 Run it after replacing the raw download:
 
 ```
-python3 scripts/1_build_labeled_panel.py
+python3 scripts/s01_build_labeled_panel.py
 ```
 
 ## Refreshing
@@ -59,9 +59,9 @@ years; that is EIA revising, not an error.
 
 | consumer | reads |
 |---|---|
-| `build_eia_timeseries_json.py` (map build) | `processed/all_data_176_labeled.csv` |
-| `build_state_download.py` (map build) | same |
-| `build_eia176_geojson_merged.py` (map build) | same |
+| `s08_build_eia_timeseries_json.py` (map build) | `processed/all_data_176_labeled.csv` |
+| `s10_build_state_download.py` (map build) | same |
+| `s02_build_eia176_geojson_merged.py` (map build) | same |
 | `coverage_tools/coverage.py` | same |
 
 All four take the **labelled panel**, filtered to `RKEY=1` (main utility totals; `RKEY>1`

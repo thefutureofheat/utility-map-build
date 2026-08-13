@@ -35,9 +35,9 @@ what any column means. The 2010-present directory has two, for form revisions 5-
 
 Turning 29 annual files into one long-format table is single-source processing, so by the
 convention of these folders it would belong in a `processed/` directory here. It lives in
-the map build instead — `analysis/maps/eia_phmsa_timeseries_map/build_phmsa_timeseries.py`,
+the map build instead — `analysis/maps/eia_phmsa_timeseries_map/s06_build_phmsa_timeseries.py`,
 writing `phmsa_all_years.csv` beside itself — because two other map-build scripts **import
-that module**: `build_phmsa_timeseries_json.py` and `build_state_download.py` both need its
+that module**: `s07_build_phmsa_timeseries_json.py` and `s10_build_state_download.py` both need its
 `dedup()` and its loaders with `collapse=False`. Moving it here would mean either
 duplicating the loader logic or adding `sys.path` manipulation to the map build.
 
@@ -55,9 +55,9 @@ the new file into `raw/annual_gas_distribution_2010_present/`, then rebuild the 
 
 | consumer | reads |
 |---|---|
-| `build_phmsa_timeseries.py` (map build) | all three `raw/` directories |
-| `build_state_download.py` (map build) | same, via that module, pre-deduplication |
-| `merge_phmsa_geojson.py` (map build) | the latest year only, for territory attributes |
+| `s06_build_phmsa_timeseries.py` (map build) | all three `raw/` directories |
+| `s10_build_state_download.py` (map build) | same, via that module, pre-deduplication |
+| `s01_merge_phmsa_geojson.py` (map build) | the latest year only, for territory attributes |
 | `coverage_tools/` | all three |
 
 ## Gotchas

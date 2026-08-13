@@ -27,9 +27,9 @@ against is a stale FILE, not a corrupted one, and every deploy so far has change
 length. Pass --hash to fetch bodies and compare md5 when that matters.
 
 Usage:
-    python3 verify_deploy.py                 # check once
-    python3 verify_deploy.py --wait          # poll until it matches, or time out
-    python3 verify_deploy.py --hash          # download and compare md5 as well
+    python3 s12_verify_deploy.py                 # check once
+    python3 s12_verify_deploy.py --wait          # poll until it matches, or time out
+    python3 s12_verify_deploy.py --hash          # download and compare md5 as well
 """
 import hashlib
 import subprocess
@@ -38,7 +38,7 @@ import time
 import urllib.error
 import urllib.request
 
-from deploy import MANIFEST, REPO
+from s11_deploy import MANIFEST, REPO
 
 BASE = "https://thefutureofheat.github.io/utility-map"
 WAIT_TIMEOUT_S = 600
@@ -90,7 +90,7 @@ def check(do_hash):
         if want is None:
             # MANIFEST declares this file as deployed, but origin/main has no copy — so it
             # was never committed, or never pushed. Silently skipping would hide exactly the
-            # drift deploy.py's MANIFEST exists to prevent.
+            # drift s11_deploy.py's MANIFEST exists to prevent.
             lines.append(f"  {name:<28} NOT IN origin/main — declared but never pushed")
             ok = False
             continue

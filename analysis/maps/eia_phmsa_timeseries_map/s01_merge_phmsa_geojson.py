@@ -1,5 +1,5 @@
 """
-merge_phmsa_geojson.py
+s01_merge_phmsa_geojson.py
 
 Two-step pipeline:
   1. Add a LOCATION column to gas_territories.geojson indicating the US state
@@ -11,7 +11,7 @@ Two-step pipeline:
 
 Outputs, all written beside this script in the map build folder:
   gas_territories_with_location.geojson   -- step 1 result
-  gas_territories_phmsa_2024.geojson      -- step 2 result, consumed by build_eia176_phmsa_for_mapping.py
+  gas_territories_phmsa_2024.geojson      -- step 2 result, consumed by s03_build_eia176_phmsa_for_mapping.py
   fuzzy_matches_review.csv                -- fuzzy matches flagged for review
 
 Fuzzy matches are scored 0-100. Matches below FUZZY_REVIEW_THRESHOLD are written

@@ -39,8 +39,8 @@ by running the same dedup() over a copy and matching on a row id. The primary ro
 therefore byte-for-byte the filing the map's panel shows; the rest are 'additional' and
 carry blank EIA columns, so no EIA figure is ever duplicated across them.
 
-Usage:  python3 build_state_download.py            # writes utility_data_NH.csv
-        python3 build_state_download.py --check    # rebuild and diff, write nothing
+Usage:  python3 s10_build_state_download.py            # writes utility_data_NH.csv
+        python3 s10_build_state_download.py --check    # rebuild and diff, write nothing
 """
 import glob
 import json
@@ -50,14 +50,14 @@ import sys
 
 import pandas as pd
 
-import build_phmsa_timeseries as bp
-import build_tiles as bt
-from build_eia_timeseries_json import KEEP_LINES
+import s06_build_phmsa_timeseries as bp
+import s04_build_tiles as bt
+from s08_build_eia_timeseries_json import KEEP_LINES
 
 # The state to build, as the first two-letter argument. Defaults to the pilot.
-#   python3 build_state_download.py          -> NH
-#   python3 build_state_download.py WY       -> WY
-#   python3 build_state_download.py WY --check
+#   python3 s10_build_state_download.py          -> NH
+#   python3 s10_build_state_download.py WY       -> WY
+#   python3 s10_build_state_download.py WY --check
 STATE = next((a.upper() for a in sys.argv[1:]
               if len(a) == 2 and a.isalpha()), "NH")
 
@@ -337,7 +337,7 @@ def load_pairing():
 
     NOT from id_map.json alone, which was the first version of this and was wrong.
     id_map is derived from the tileset geojson, and that file is written by
-    build_eia176_phmsa_for_mapping.py, whose first act is "Drops all features without
+    s03_build_eia176_phmsa_for_mapping.py, whose first act is "Drops all features without
     geometry". So a utility matched across EIA and PHMSA but never matched to a territory
     polygon cannot appear in it. Nationally there are 176 such utilities, 96 of them with
     at least 1,000 customers or 50 miles of main. Pairing from id_map would emit each of
@@ -980,7 +980,7 @@ def main():
 
     out.to_csv(OUT_FILE, index=False)
     print(f"\nWrote {OUT_FILE} ({os.path.getsize(OUT_FILE)/1024:.0f} KB)")
-    print("Deploy it with:  python3 deploy.py --write")
+    print("Deploy it with:  python3 s11_deploy.py --write")
 
 
 if __name__ == "__main__":

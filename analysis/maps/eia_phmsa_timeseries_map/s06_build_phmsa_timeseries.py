@@ -1,5 +1,5 @@
 """
-build_phmsa_timeseries.py
+s06_build_phmsa_timeseries.py
 
 Consolidates PHMSA annual gas distribution reports from 1997–2024 into a
 single long-format CSV with one row per (OPERATOR_ID, STOP, REPORT_YEAR).
@@ -18,8 +18,8 @@ Output
   ./phmsa_all_years.csv  (beside this script, in the map build folder)
 
 Inputs come from resources/phmsa_gd_annual/raw/. The consolidation lives here rather
-than in that data folder because build_phmsa_timeseries_json.py and
-build_state_download.py both import this module for dedup() and the loaders.
+than in that data folder because s07_build_phmsa_timeseries_json.py and
+s10_build_state_download.py both import this module for dedup() and the loaders.
 
 Column naming
 -------------
@@ -33,7 +33,7 @@ supplementals) and appear across multiple COMMODITY types.  We keep
 only Natural Gas (2010+) and resolve supplemental revisions by keeping
 the row with the highest SUPPLEMENTAL_NUMBER per (OPERATOR_ID, STOP, YEAR).
 
-The loaders take collapse=True so that build_state_download.py can ask for the rows
+The loaders take collapse=True so that s10_build_state_download.py can ask for the rows
 BEFORE that pick, which is the only place the discarded filings still exist — this CSV
 records their existence in N_REPORTS but not their figures. Nothing else passes the
 argument, so the output here is unchanged.

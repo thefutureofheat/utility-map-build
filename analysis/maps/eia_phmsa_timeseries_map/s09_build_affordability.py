@@ -24,14 +24,14 @@ built slots 0 and 1 from the minimum-wage panel, and smi-panel/merge_into_afford
 appended slots 2 to 4 by editing the deployed docs/affordability.json in place, through a
 hardcoded absolute Google Drive path. The first step existed nowhere in the tree — a
 deployed file the map fetches, with no reproducible build. The second wrote straight into
-the deploy repo, bypassing deploy.py and its MANIFEST check.
+the deploy repo, bypassing s11_deploy.py and its MANIFEST check.
 
-This replaces both. It writes affordability.json beside the map source, deploy.py copies it
+This replaces both. It writes affordability.json beside the map source, s11_deploy.py copies it
 into docs/ like every other data file, and the whole thing is reproducible from the panels.
 
 Usage:
-    python3 build_affordability.py           # write affordability.json
-    python3 build_affordability.py --check    # compare against the deployed copy, write nothing
+    python3 s09_build_affordability.py           # write affordability.json
+    python3 s09_build_affordability.py --check    # compare against the deployed copy, write nothing
 """
 import json
 import os
@@ -112,7 +112,7 @@ def main():
     with open(OUT, "w") as f:
         json.dump(aff, f, separators=(",", ":"))
     print(f"\nWrote {os.path.relpath(OUT)} ({os.path.getsize(OUT)/1024:.0f} KB)")
-    print("Deploy with:  python3 deploy.py --write")
+    print("Deploy with:  python3 s11_deploy.py --write")
 
 
 if __name__ == "__main__":

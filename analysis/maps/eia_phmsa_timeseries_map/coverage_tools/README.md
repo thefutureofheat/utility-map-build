@@ -9,10 +9,10 @@ Run them from anywhere; paths are resolved relative to this file.
 
 | script | when to run |
 |---|---|
-| `build_poly_map.py` | **whenever `name_map.json` changes.** Regenerates `poly_map.json`, the runtime table the map uses to resolve a polygon's EIA id and PHMSA key. Then copy `poly_map.json` into the deployment repo's `docs/` and push. |
+| `s05_build_poly_map.py` | **whenever `name_map.json` changes.** Regenerates `poly_map.json`, the runtime table the map uses to resolve a polygon's EIA id and PHMSA key. Then copy `poly_map.json` into the deployment repo's `docs/` and push. |
 
-The other generators live one level up: `build_phmsa_timeseries.py`,
-`build_phmsa_timeseries_json.py`, `build_eia_timeseries_json.py`.
+The other generators live one level up: `s06_build_phmsa_timeseries.py`,
+`s07_build_phmsa_timeseries_json.py`, `s08_build_eia_timeseries_json.py`.
 Predecessor backfill is driven by `predecessor_map.json` (EIA) and
 `phmsa_predecessor_map.json`; edit those, then re-run the matching
 `build_*_timeseries_json.py`.
@@ -33,7 +33,7 @@ Predecessor backfill is driven by `predecessor_map.json` (EIA) and
 |---|---|
 | `mvt.py` | Decodes a Mapbox Vector Tile and prints a feature's properties. Use with `pmtiles tile <url> z x y > t.mvt` to see what is *actually* baked into the live tileset — this is how the `geo_nomatch` filter bug was found. |
 | `rangeserver.py` | `python3 rangeserver.py <port> <dir>` — static server that honours HTTP Range. Python's `http.server` does not, and PMTiles is entirely range requests, so it fails silently without this. |
-| `../deploy.py` | Publishes the map: copies every deployed file into `utility-map/docs/`. Verifies MANIFEST against what `index.html` actually fetches, so adding a `fetch()` without adding the file fails the deploy — that drift left the predecessor maps stale through eight merge changes. `--write` to copy, `--commit` to commit. Does not handle `utilities.pmtiles`, which is served from R2 and uploaded separately after `build_tiles.py`. |
+| `../s11_deploy.py` | Publishes the map: copies every deployed file into `utility-map/docs/`. Verifies MANIFEST against what `index.html` actually fetches, so adding a `fetch()` without adding the file fails the deploy — that drift left the predecessor maps stale through eight merge changes. `--write` to copy, `--commit` to commit. Does not handle `utilities.pmtiles`, which is served from R2 and uploaded separately after `s04_build_tiles.py`. |
 
 ## Two traps worth remembering
 

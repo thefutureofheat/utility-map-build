@@ -21,9 +21,9 @@ cross-source merge**, so all of it happens in the map build rather than here:
 
 | product | built by | why it is not here |
 |---|---|---|
-| `gas_territories_with_location.geojson` | `merge_phmsa_geojson.py` (map build) | joins territories to county boundaries to derive a state |
+| `gas_territories_with_location.geojson` | `s01_merge_phmsa_geojson.py` (map build) | joins territories to county boundaries to derive a state |
 | `gas_territories_phmsa_2024.geojson` | same script, step 2 | joins territory geometry to PHMSA operator attributes by state and fuzzy name match |
-| `eia176_phmsa_for_mapping.geojson` | `build_eia176_phmsa_for_mapping.py` | adds the full PHMSA column set; this is what the vector tileset is built from |
+| `eia176_phmsa_for_mapping.geojson` | `s03_build_eia176_phmsa_for_mapping.py` | adds the full PHMSA column set; this is what the vector tileset is built from |
 
 All three land in `analysis/maps/eia_phmsa_timeseries_map/`.
 
@@ -51,7 +51,7 @@ see `analysis/maps/eia_phmsa_timeseries_map/README.md` before starting.
 
 | consumer | reads |
 |---|---|
-| `merge_phmsa_geojson.py` (map build) | both layers |
+| `s01_merge_phmsa_geojson.py` (map build) | both layers |
 | `energymap/scripts/2_join_utilities.py` | both layers |
 | `energymap/scripts/5_join_gas_financials.py` | `gas_territories.geojson` |
 

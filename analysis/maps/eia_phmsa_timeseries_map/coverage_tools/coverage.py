@@ -26,7 +26,7 @@ EIA_CSV = os.path.join(GD, "resources/eia176/processed/all_data_176_labeled.csv"
 
 
 def load_build_module():
-    p = os.path.join(MAPD, "build_phmsa_timeseries.py")
+    p = os.path.join(MAPD, "s06_build_phmsa_timeseries.py")
     spec = importlib.util.spec_from_file_location("bpt", p)
     m = importlib.util.module_from_spec(spec)
     sys.modules["bpt"] = m

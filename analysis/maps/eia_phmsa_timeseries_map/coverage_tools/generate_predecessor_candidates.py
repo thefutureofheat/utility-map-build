@@ -7,7 +7,7 @@ ends shortly before the other begins, suggesting a rename or acquisition.
 
 Outputs suggested_predecessors.csv for manual review.  Once you've verified
 which pairs are correct, add them to predecessor_map.json and re-run
-build_eia_timeseries_json.py to backfill the historical data.
+s08_build_eia_timeseries_json.py to backfill the historical data.
 
 Usage (from repo root):
     python3 "analysis/maps/eia_phmsa_timeseries_map/generate_predecessor_candidates.py"

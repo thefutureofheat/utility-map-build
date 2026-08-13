@@ -43,22 +43,22 @@ deliberately left null downstream rather than approximated from a multiplier.
 ### scripts/
 
 ```
-python3 scripts/1_build_smi_panel.py     # h08_raw.xlsx     -> processed/smi_panel.csv
-python3 scripts/2_build_fpl_panel.py     # ASPE page/cache  -> processed/fpl_panel.csv
+python3 scripts/s01_build_smi_panel.py     # h08_raw.xlsx     -> processed/smi_panel.csv
+python3 scripts/s02_build_fpl_panel.py     # ASPE page/cache  -> processed/fpl_panel.csv
 ```
 
 ## Who consumes this
 
-`analysis/maps/eia_phmsa_timeseries_map/build_affordability.py` reads both panels and
+`analysis/maps/eia_phmsa_timeseries_map/s09_build_affordability.py` reads both panels and
 supplies slots 2 to 4 of `affordability.json`. Nothing else reads this folder.
 
 ## old/
 
 `merge_into_affordability.py` is retired. It appended slots 2 to 4 by editing the **deployed**
 `utility-map/docs/affordability.json` in place, through a hardcoded absolute Google Drive
-path — bypassing `deploy.py` and its MANIFEST check, and leaving the map's copy of the file
+path — bypassing `s11_deploy.py` and its MANIFEST check, and leaving the map's copy of the file
 authored in place rather than built. Worse, whatever produced slots 0 and 1 existed nowhere
 in the tree, so half of a deployed file had no reproducible build at all.
 
-`build_affordability.py` replaces it and rebuilds the whole file from the three panels. Its
+`s09_build_affordability.py` replaces it and rebuilds the whole file from the three panels. Its
 output was verified byte-identical to the deployed copy, so the reconstruction is exact.

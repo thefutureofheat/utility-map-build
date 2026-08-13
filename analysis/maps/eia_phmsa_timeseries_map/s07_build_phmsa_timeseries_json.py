@@ -220,7 +220,7 @@ def main():
     print(f"\nBuilding JSON for {len(out):,} operator-state keys ...")
 
     # ── Predecessor backfill (multi-pass until stable) ────────────────────────
-    # Same mechanism as build_eia_timeseries_json.py: successor operators that
+    # Same mechanism as s08_build_eia_timeseries_json.py: successor operators that
     # took over a territory (mergers, sales, name changes) get missing years
     # backfilled from their predecessor's data.
     if os.path.exists(PREDECESSOR_MAP):

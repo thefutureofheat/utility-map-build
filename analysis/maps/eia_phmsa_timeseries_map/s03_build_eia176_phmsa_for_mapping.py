@@ -1,5 +1,5 @@
 """
-build_eia176_phmsa_for_mapping.py
+s03_build_eia176_phmsa_for_mapping.py
 
 Post-processes eia176_geojson_merged.geojson to produce
 eia176_phmsa_for_mapping.geojson, which:
@@ -14,7 +14,7 @@ a given PHMSA operator carry identical phmsa_* values (the operator's
 aggregate totals), so we take the first matching row per operator key.
 
 Run from any directory:
-    python3 processed/build_eia176_phmsa_for_mapping.py
+    python3 processed/s03_build_eia176_phmsa_for_mapping.py
 """
 
 import os, json

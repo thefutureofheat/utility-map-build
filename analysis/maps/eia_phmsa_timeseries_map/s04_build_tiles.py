@@ -28,7 +28,7 @@ Taken verbatim from the existing tileset's own `generator_options` metadata rath
 guessed, so a rebuild cannot silently change generalisation or zoom range. Read them back
 any time with:  pmtiles show utilities.pmtiles
 
-Usage:  python3 build_tiles.py [--keep-temp]
+Usage:  python3 s04_build_tiles.py [--keep-temp]
 """
 import json, os, subprocess, sys
 
@@ -94,7 +94,7 @@ def main():
           "to the R2 bucket behind TILES_BASE, replacing utilities.pmtiles.")
 
 
-# Guarded so fid() can be imported. build_state_download.py needs the FID baked here, and
+# Guarded so fid() can be imported. s10_build_state_download.py needs the FID baked here, and
 # recomputing it there would let the download's FID drift from the tileset's.
 if __name__ == "__main__":
     main()
